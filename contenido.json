@@ -1,0 +1,612 @@
+{
+  "productos": [
+    {
+      "id": "fudge",
+      "seccion": "carta",
+      "grupo": "tortas",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta de chocolate y fudge",
+      "titulo": "Chocolate",
+      "titulo_em": "y fudge",
+      "descripcion": "Bizcocho húmedo, fudge y cacao amargo. 12 porciones.",
+      "precio": 92.5,
+      "imagen_url": "img/torta-chocolate.jpg",
+      "imagen_alt": "Porción de torta en capas con cacao y salsa de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 653,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": "La más pedida",
+      "descripcion_larga": "Tres capas de bizcocho de cacao, húmedas y densas, rellenas y cubiertas con fudge de chocolate amargo.",
+      "datos": [
+        [
+          "Porciones",
+          "12"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Cacao amargo 70%",
+        "Fudge de chocolate",
+        "Mantequilla",
+        "Harina de trigo",
+        "Huevos de granja",
+        "Azúcar rubia",
+        "Leche fresca"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": "Se conserva 3 días refrigerada."
+    },
+    {
+      "id": "rosas",
+      "seccion": "carta",
+      "grupo": "tortas",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Torta de rosas",
+      "titulo": "Torta",
+      "titulo_em": "de rosas",
+      "descripcion": "Vainilla y crema batida, decorada a mano. Ideal para cumpleaños.",
+      "precio": 110,
+      "imagen_url": "img/torta-cumpleanos.jpg",
+      "imagen_alt": "Torta cubierta de rosas de crema en tonos pastel",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 869,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": "Para cumpleaños",
+      "descripcion_larga": "Bizcocho de vainilla relleno de manjar, cubierto de rosas de crema batida hechas a mano con boquilla.",
+      "datos": [
+        [
+          "Porciones",
+          "14"
+        ],
+        [
+          "Tamaño",
+          "26 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Bizcocho de vainilla",
+        "Crema batida",
+        "Manjar blanco",
+        "Vainilla natural",
+        "Colorantes vegetales",
+        "Huevos",
+        "Harina de trigo"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": "Podemos escribir un mensaje y cambiar los colores."
+    },
+    {
+      "id": "moka",
+      "seccion": "carta",
+      "grupo": "tortas",
+      "orden": 3,
+      "activo": true,
+      "nombre": "Torta moka",
+      "titulo": "Torta",
+      "titulo_em": "moka",
+      "descripcion": "Bizcocho de cacao y crema de café. 10 porciones.",
+      "precio": 85,
+      "imagen_url": "img/torta-cremino.jpg",
+      "imagen_alt": "Porción de torta de chocolate con crema de café",
+      "imagen_pos": "50% 80%",
+      "imagen_w": 1280,
+      "imagen_h": 1195,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Bizcocho de cacao en dos pisos con una crema suave de café pasado, espolvoreado con azúcar impalpable.",
+      "datos": [
+        [
+          "Porciones",
+          "10"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Bizcocho de cacao",
+        "Crema de café",
+        "Café pasado",
+        "Mantequilla",
+        "Azúcar impalpable",
+        "Huevos"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "avellana",
+      "seccion": "carta",
+      "grupo": "tortas",
+      "orden": 4,
+      "activo": true,
+      "nombre": "Torta de avellana",
+      "titulo": "Choco",
+      "titulo_em": "avellana",
+      "descripcion": "Bizcocho de avellana, relleno de praliné y cobertura de chocolate.",
+      "precio": 88.9,
+      "imagen_url": "img/torta-chocolate-entera.jpg",
+      "imagen_alt": "Porción de torta de avellana con cobertura de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 956,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Bizcocho de avellana tostada con capa de praliné y una cobertura fina de chocolate de leche.",
+      "datos": [
+        [
+          "Porciones",
+          "12"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Harina de avellana",
+        "Praliné",
+        "Chocolate de leche",
+        "Mantequilla",
+        "Huevos",
+        "Azúcar"
+      ],
+      "alergenos": "frutos secos, gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "cupcake",
+      "seccion": "carta",
+      "grupo": "mostrador",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Cupcake de frambuesa",
+      "titulo": "Cupcake",
+      "titulo_em": "frambuesa",
+      "descripcion": "Vainilla con crema de frambuesa.",
+      "precio": 7.9,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada de frambuesa",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": "Del día",
+      "descripcion_larga": "Bizcocho esponjoso de vainilla con un remolino de crema de frambuesa natural.",
+      "datos": [
+        [
+          "Unidad",
+          "1"
+        ],
+        [
+          "Tamaño",
+          "7 cm"
+        ],
+        [
+          "Listo",
+          "Hoy"
+        ]
+      ],
+      "ingredientes": [
+        "Bizcocho de vainilla",
+        "Crema de frambuesa",
+        "Frambuesas",
+        "Mantequilla",
+        "Azúcar"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": "Pide 6 o más con 24 h de aviso."
+    },
+    {
+      "id": "caracola",
+      "seccion": "carta",
+      "grupo": "mostrador",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Caracolas y empanadas dulces",
+      "titulo": "Caracolas",
+      "titulo_em": "y dulces",
+      "descripcion": "Canela, pasas y manjar. Precio por unidad.",
+      "precio": 5.5,
+      "imagen_url": "img/vitrina.jpg",
+      "imagen_alt": "Plato con caracolas de canela y empanadas dulces",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 889,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": "Del día",
+      "descripcion_larga": "Masa hojaldrada enrollada con canela y pasas, y empanadas dulces rellenas de manjar.",
+      "datos": [
+        [
+          "Unidad",
+          "1"
+        ],
+        [
+          "Variedad",
+          "Mixta"
+        ],
+        [
+          "Listo",
+          "Hoy"
+        ]
+      ],
+      "ingredientes": [
+        "Masa hojaldrada",
+        "Canela",
+        "Pasas",
+        "Manjar blanco",
+        "Glaseado"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "frutas",
+      "seccion": "carta",
+      "grupo": "tartas",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Tarta de frutas",
+      "titulo": "Tarta",
+      "titulo_em": "de frutas",
+      "descripcion": "Crema pastelera y fruta de estación. 8 porciones.",
+      "precio": 84.5,
+      "imagen_url": "img/tarta-frutas.jpg",
+      "imagen_alt": "Tarta cubierta de kiwi, durazno, frambuesas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 640,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Masa sablée crocante, crema pastelera de vainilla y fruta de estación con brillo de damasco.",
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Masa sablée",
+        "Crema pastelera",
+        "Kiwi",
+        "Durazno",
+        "Frambuesas",
+        "Uvas",
+        "Brillo de damasco"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": "La fruta cambia según la temporada."
+    },
+    {
+      "id": "tropical",
+      "seccion": "carta",
+      "grupo": "tartas",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Tarta tropical",
+      "titulo": "Tarta",
+      "titulo_em": "tropical",
+      "descripcion": "Plátano, piña, kiwi y fresas sobre masa sablée.",
+      "precio": 79,
+      "imagen_url": "img/tarta-frutas-2.jpg",
+      "imagen_alt": "Tarta con plátano, kiwi, piña, fresas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 1238,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Una base de masa sablée con crema pastelera, coronada con fruta tropical recién cortada.",
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Masa sablée",
+        "Crema pastelera",
+        "Plátano",
+        "Piña",
+        "Kiwi",
+        "Fresas",
+        "Uvas"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "x-paneton",
+      "seccion": "temporada",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Panetón de la casa",
+      "titulo": "Panetón",
+      "titulo_em": "de la casa",
+      "descripcion": "Masa madre con fruta confitada, cáscara de naranja y mantequilla real, en cajita navideña lista para regalar.",
+      "precio": 65,
+      "imagen_url": "img/torta-chocolate-entera.jpg",
+      "imagen_alt": "Panetón artesanal de la casa, listo para la cena de Navidad",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 956,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Lo más vendido",
+      "descripcion_larga": "Panetón de masa madre, esponjoso y aromático, con fruta confitada, cáscara de naranja y mantequilla real. Viene en cajita navideña lista para regalar.",
+      "datos": [
+        [
+          "Peso",
+          "1 kg"
+        ],
+        [
+          "Porciones",
+          "10"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Masa madre",
+        "Fruta confitada",
+        "Cáscara de naranja",
+        "Mantequilla",
+        "Huevos de granja",
+        "Pasas",
+        "Vainilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": "Se conserva 7 días en su caja, en un lugar fresco."
+    },
+    {
+      "id": "x-moka",
+      "seccion": "temporada",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta moka de Nochebuena",
+      "titulo": "Moka",
+      "titulo_em": "de Nochebuena",
+      "descripcion": "Bizcocho de cacao, crema de café y un toque de canela. 10 porciones.",
+      "precio": 90,
+      "imagen_url": "img/torta-cremino.jpg",
+      "imagen_alt": "Porción de torta moka con crema de café",
+      "imagen_pos": "50% 80%",
+      "imagen_w": 1280,
+      "imagen_h": 1195,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": "Nochebuena",
+      "descripcion_larga": "Bizcocho de cacao en capas con crema de café y un toque de canela, espolvoreado con azúcar impalpable.",
+      "datos": [
+        [
+          "Porciones",
+          "10"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Bizcocho de cacao",
+        "Crema de café",
+        "Canela",
+        "Mantequilla",
+        "Azúcar impalpable",
+        "Huevos"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "x-frutas",
+      "seccion": "temporada",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Tarta festiva de frutas",
+      "titulo": "Tarta",
+      "titulo_em": "festiva",
+      "descripcion": "Crema pastelera y fruta fresca sobre masa sablée. 8 porciones.",
+      "precio": 88,
+      "imagen_url": "img/tarta-frutas.jpg",
+      "imagen_alt": "Tarta cubierta de kiwi, durazno, frambuesas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 640,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Masa sablée crocante, crema pastelera de vainilla y fruta fresca con brillo de damasco.",
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Masa sablée",
+        "Crema pastelera",
+        "Kiwi",
+        "Durazno",
+        "Frambuesas",
+        "Uvas",
+        "Brillo de damasco"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": "La fruta cambia según la temporada."
+    },
+    {
+      "id": "x-cupcakes",
+      "seccion": "temporada",
+      "grupo": "mesa",
+      "orden": 3,
+      "activo": true,
+      "nombre": "Cupcakes de Nochebuena (x6)",
+      "titulo": "Cupcakes",
+      "titulo_em": "x6",
+      "descripcion": "Caja de seis, decorados para la cena. Ideales para regalar.",
+      "precio": 42,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada",
+      "imagen_pos": "30% 50%",
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Seis cupcakes de vainilla con crema suave, decorados a mano y empacados en caja para regalar.",
+      "datos": [
+        [
+          "Unidades",
+          "6"
+        ],
+        [
+          "Tamaño",
+          "7 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Bizcocho de vainilla",
+        "Crema de mantequilla",
+        "Frambuesa",
+        "Huevos",
+        "Azúcar"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "x-canela",
+      "seccion": "temporada",
+      "grupo": "mesa",
+      "orden": 4,
+      "activo": true,
+      "nombre": "Caracolas de canela (x8)",
+      "titulo": "Caracolas",
+      "titulo_em": "de canela",
+      "descripcion": "Canela, pasas y glaseado. Caja de ocho unidades.",
+      "precio": 36,
+      "imagen_url": "img/vitrina.jpg",
+      "imagen_alt": "Plato con caracolas de canela",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 889,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": "Masa hojaldrada enrollada con canela y pasas, terminada con un glaseado suave. Caja de ocho unidades.",
+      "datos": [
+        [
+          "Unidades",
+          "8"
+        ],
+        [
+          "Variedad",
+          "Canela"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Masa hojaldrada",
+        "Canela",
+        "Pasas",
+        "Mantequilla",
+        "Glaseado"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    }
+  ],
+  "temporada": {
+    "id": 1,
+    "activa": true,
+    "fecha_inicio": null,
+    "fecha_fin": null,
+    "nombre_menu": "Navidad",
+    "etiqueta": "Edición navideña",
+    "titulo": "Endulza tu",
+    "titulo_em": "Navidad",
+    "texto": "Tortas, panetón y postres para compartir en familia. Agrégalos a tu pedido igual que el resto de la carta; las tortas navideñas se encargan con anticipación.",
+    "fantasma": "navidad",
+    "destacados_titulo": "Lo más vendido",
+    "destacados_nota": "Edición limitada",
+    "mesa_titulo": "Más para tu mesa",
+    "mesa_nota": "Con 48 h de aviso",
+    "guirnalda_url": "img/guirnalda.svg",
+    "adorno_url": "img/adorno.svg",
+    "color_principal": null,
+    "color_acento": null,
+    "color_fondo": null
+  }
+}
