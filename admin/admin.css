@@ -110,6 +110,33 @@ dialog::backdrop{background:rgba(58,31,43,.45)}
 .toast{position:fixed;left:50%;bottom:26px;z-index:100;transform:translateX(-50%);max-width:calc(100% - 32px);padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:600;box-shadow:0 14px 40px -12px rgba(58,31,43,.6)}
 .toast.err{background:var(--bad)}
 
+/* temporadas */
+.elige-temp{max-width:340px}
+.bar .hint{flex:1;min-width:260px;margin:0}
+.temps{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:22px}
+.temp{display:flex;flex-direction:column;border-radius:22px;background:var(--paper);border:1.5px solid var(--line);overflow:hidden}
+.temp__arte{position:relative;height:104px;overflow:hidden}
+.temp__arte .g{position:absolute;left:-30%;top:0;width:160%;max-width:none}
+.temp__arte .a{position:absolute;right:14px;bottom:6px;width:54px;height:54px}
+.temp__cuerpo{display:flex;flex-direction:column;gap:4px;flex:1;padding:14px 16px 16px}
+.temp__cuerpo h3{font:500 21px var(--f-display)}
+.temp__cuerpo .sub{font-size:13px;color:var(--ink-soft)}
+.estado{align-self:flex-start;margin-top:4px;padding:3px 11px;border-radius:99px;background:rgba(58,31,43,.08);font-size:12px;font-weight:600}
+.estado.ahora{background:#D8ECDD;color:#1F4B3A}
+.estado.ojo{background:#FBE7A6}
+.temp__acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.temp__acc .check{flex-basis:100%;margin:4px 0}
+.temp__acc .btn{padding:0 13px}
+.disenos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.diseno{position:relative;margin:0;border-radius:14px;overflow:hidden;cursor:pointer;color:#FBF6EE;font-size:13px;min-height:84px;justify-content:flex-end;padding:10px 12px;border:3px solid transparent}
+.diseno input{position:absolute;opacity:0;pointer-events:none}
+.diseno .g{position:absolute;left:-45%;top:0;width:190%;max-width:none}
+.diseno span{position:relative}
+.diseno:has(input:checked){border-color:var(--rose-deep);box-shadow:0 0 0 2px var(--paper) inset}
+.diseno:has(input:checked) span::before{content:"✓ "}
+.diseno:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.acciones{display:flex;gap:10px;margin-top:24px}
+
 @media (max-width:640px){
   .top{padding:10px 14px}
   .view{padding:20px 14px 80px}

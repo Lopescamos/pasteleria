@@ -39,7 +39,7 @@
     <strong class="brand">Velma <em>· panel</em></strong>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="productos" aria-selected="true">Productos</button>
-      <button role="tab" data-tab="temporada" aria-selected="false">Temporada</button>
+      <button role="tab" data-tab="temporada" aria-selected="false">Temporadas</button>
       <button role="tab" data-tab="cuenta" aria-selected="false">Cuenta</button>
     </nav>
     <span class="who" id="who"></span>
@@ -56,35 +56,62 @@
       </div>
       <button class="btn btn--main" id="nuevo" type="button">+ Nuevo producto</button>
     </div>
-    <p class="hint" id="aviso-temporada" hidden>Los productos de temporada solo se ven en la página mientras la temporada esté activa (pestaña “Temporada”).</p>
+    <label class="elige-temp" id="elige-temporada" hidden>¿De qué temporada?<select id="sel-temporada"></select></label>
     <div id="lista"></div>
   </section>
 
   <!-- temporada -->
   <section class="view" id="view-temporada" hidden>
-    <form class="panel" id="form-temporada">
-      <h2>Edición de temporada</h2>
-      <p class="hint">Cambia textos, fotos y colores. Activa la temporada para que aparezca en la página; con fechas, se enciende y se apaga sola.</p>
+    <div id="temp-vista-lista">
+      <div class="bar">
+        <p class="hint">Cada fecha ya trae sus colores, guirnalda y adorno. Escribe los textos, agrega sus productos y actívala: se enciende y se apaga sola.</p>
+        <button class="btn btn--main" id="nueva-temporada" type="button">+ Nueva temporada</button>
+      </div>
+      <div class="temps" id="temporadas"></div>
+    </div>
+
+    <form class="panel" id="form-temporada" hidden>
+      <div class="bar">
+        <h2 id="temp-titulo">Temporada</h2>
+        <button class="btn btn--ghost btn--sm" type="button" id="temp-volver">← Volver</button>
+      </div>
+
+      <label>¿Qué fecha es? <small>(así saldrá en el menú)</small><input name="nombre_menu" maxlength="24" required placeholder="San Valentín" autocomplete="off"></label>
+
+      <fieldset>
+        <legend>Diseño</legend>
+        <p class="hint" id="temp-reconocida" role="status"></p>
+        <div class="disenos" id="disenos"></div>
+        <label class="check"><input type="checkbox" name="animacion"> Con animación de fondo (nieve, corazones, pétalos…)</label>
+      </fieldset>
 
       <fieldset>
         <legend>Cuándo se muestra</legend>
-        <label class="check"><input type="checkbox" name="activa"> Temporada activa</label>
-        <div class="row2">
-          <label>Desde (opcional)<input type="date" name="fecha_inicio"></label>
-          <label>Hasta (opcional)<input type="date" name="fecha_fin"></label>
+        <label class="check"><input type="checkbox" name="activa"> Activada</label>
+        <label>Fechas
+          <select name="cuando">
+            <option value="auto"></option>
+            <option value="anual">Elegir fechas, y repetir cada año</option>
+            <option value="unica">Elegir fechas, solo una vez</option>
+            <option value="siempre">Sin fechas: mientras esté activada</option>
+          </select>
+        </label>
+        <div class="row2" id="temp-fechas">
+          <label>Desde<input type="date" name="fecha_inicio"></label>
+          <label>Hasta<input type="date" name="fecha_fin"></label>
         </div>
+        <p class="hint" id="temp-cuando"></p>
       </fieldset>
 
       <fieldset>
         <legend>Textos</legend>
-        <label>Nombre en el menú<input name="nombre_menu" maxlength="24" required placeholder="Navidad"></label>
-        <label>Rótulo pequeño<input name="etiqueta" maxlength="40" placeholder="Edición navideña"></label>
+        <label>Rótulo pequeño<input name="etiqueta" maxlength="40" placeholder="Edición de San Valentín"></label>
         <div class="row2">
-          <label>Título<input name="titulo" maxlength="40" required placeholder="Endulza tu"></label>
-          <label>Título en cursiva<input name="titulo_em" maxlength="30" placeholder="Navidad"></label>
+          <label>Título<input name="titulo" maxlength="40" required placeholder="Dilo con"></label>
+          <label>Título en cursiva<input name="titulo_em" maxlength="30" placeholder="algo dulce"></label>
         </div>
         <label>Texto de presentación<textarea name="texto" rows="3" maxlength="320"></textarea></label>
-        <label>Palabra grande de fondo<input name="fantasma" maxlength="16" placeholder="navidad"></label>
+        <label>Palabra grande de fondo<input name="fantasma" maxlength="16" placeholder="amor"></label>
         <div class="row2">
           <label>Primer grupo (título)<input name="destacados_titulo" maxlength="40"></label>
           <label>Primer grupo (etiqueta)<input name="destacados_nota" maxlength="40"></label>
@@ -95,36 +122,37 @@
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend>Decoración (el tamaño es fijo, la foto se ajusta sola)</legend>
+      <details class="more-info">
+        <summary>Cambiar imágenes o colores del diseño (opcional)</summary>
+        <p class="hint">No hace falta: el diseño ya los trae. El tamaño es fijo y la imagen se ajusta sola.</p>
         <div class="row2">
           <div class="img-slot" data-slot="guirnalda_url">
             <span class="slot-title">Guirnalda superior <small>1440 × 160</small></span>
             <img class="slot-prev slot-prev--wide" alt="">
             <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
-            <button class="btn btn--ghost btn--sm" type="button" data-reset>Usar la de siempre</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-reset>Usar la del diseño</button>
           </div>
           <div class="img-slot" data-slot="adorno_url">
             <span class="slot-title">Adorno <small>160 × 160</small></span>
             <img class="slot-prev" alt="">
             <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
-            <button class="btn btn--ghost btn--sm" type="button" data-reset>Usar el de siempre</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-reset>Usar el del diseño</button>
           </div>
         </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Colores</legend>
         <div class="row3">
-          <div class="color-slot" data-color="color_fondo"><span>Fondo de la sección</span><input type="color" value="#1f4b3a"><button class="btn btn--ghost btn--sm" type="button" data-reset>Por defecto</button></div>
-          <div class="color-slot" data-color="color_principal"><span>Color principal</span><input type="color" value="#2f6b4f"><button class="btn btn--ghost btn--sm" type="button" data-reset>Por defecto</button></div>
-          <div class="color-slot" data-color="color_acento"><span>Color de acento</span><input type="color" value="#e5b96b"><button class="btn btn--ghost btn--sm" type="button" data-reset>Por defecto</button></div>
+          <div class="color-slot" data-color="color_fondo"><span>Fondo de la sección</span><input type="color" value="#1f4b3a"><button class="btn btn--ghost btn--sm" type="button" data-reset>Usar el del diseño</button></div>
+          <div class="color-slot" data-color="color_principal"><span>Color principal</span><input type="color" value="#2f6b4f"><button class="btn btn--ghost btn--sm" type="button" data-reset>Usar el del diseño</button></div>
+          <div class="color-slot" data-color="color_acento"><span>Color de acento</span><input type="color" value="#e5b96b"><button class="btn btn--ghost btn--sm" type="button" data-reset>Usar el del diseño</button></div>
         </div>
-        <p class="hint">“Por defecto” vuelve al verde y dorado navideños.</p>
-      </fieldset>
+        <p class="hint">Si un color no deja leer bien el texto, la página lo ajusta un poco.</p>
+      </details>
 
       <p class="error" id="temp-error" role="alert" hidden></p>
-      <button class="btn btn--main" type="submit">Guardar temporada</button>
+      <div class="acciones">
+        <button class="btn btn--danger" type="button" id="borrar-temporada">Eliminar</button>
+        <span class="grow"></span>
+        <button class="btn btn--main" type="submit">Guardar temporada</button>
+      </div>
     </form>
   </section>
 
@@ -154,6 +182,7 @@
         </label>
         <label>Grupo<select name="grupo"></select></label>
       </div>
+      <label id="lbl-temporada">¿De qué temporada?<select name="temporada_id"></select></label>
 
       <label>Nombre completo <small>(sale en el mensaje de WhatsApp)</small><input name="nombre" maxlength="80" required placeholder="Torta de chocolate y fudge"></label>
       <div class="row2">
@@ -208,6 +237,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="../js/supabase-config.js"></script>
+<script src="../js/temporadas.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
