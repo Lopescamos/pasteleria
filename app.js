@@ -462,4 +462,275 @@ function syncXmas() {
   } else xmasScroll(true);
 }
 
+/* =========================================================
+   ANIMACIONES (Web Animations API)
+   ========================================================= */
+let live = [];
+const anim = (el, kf, o, clear) => {
+  if (!el) return null;
+  const a = el.animate(kf, Object.assign({ fill: 'both' }, o));
+  live.push(a);
+  if (clear) a.onfinish = () => {
+    el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = '';
+    a.cancel(); live = live.filter(x => x !== a);
+  };
+  return a;
+};
+const commitAll = () => { live.forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); live = []; };
+
+/* curva de llegada: rápida al principio, se asienta despacio */
+function curve(from) {
+  const kf = [];
+  for (let k = 0; k <= 54; k++) {
+    const t = k / 54 * 1.8;
+    let f = t < .47 ? 1 - 1.506 * t : .293 * Math.exp(-(t - .47) / .232);
+    if (k === 54) f = 0;
+    kf.push({ offset: k / 54, transform: `translateY(${(f * from).toFixed(2)}px)`, opacity: 1 });
+  }
+  return kf;
+}
+const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
+
+/* ---------- escena 0: entrada y salida propias ---------- */
+const hero = $('.s-hero');
+const lines = $$('.h1 .mask > span'), script = $('.script', hero), intro = $('.intro');
+const arch = $('.arch'), circle = $('.circle'), badge0 = $('.badge', hero);
+const caps = $$('.caps .mi'), letters = $$('.word i'), word = $('.word');
+const links = $$('.links a'), logo = $('.nav .logo'), navPill = $('.nav .pill'), glyphs = $('.glyphs'), dots = $('.dots');
+
+function heroIn(base, full) {
+  const A = (el, kf, d, dur, ease) => anim(el, kf, { delay: base + d, duration: dur, easing: ease }, true);
+  const T = from => [{ transform: from }, { transform: 'none' }];
+  if (full) {
+    links.forEach((l, i) => A(l, T('translateY(-110%)'), 120 + i * 80, 420, COUT));
+    A(logo, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], 80, 500, COUT);
+    A(navPill, [{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], 520, 600, SPR);
+    A(glyphs, [{ opacity: 0, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], 700, 500, COUT);
+    A(dots, [{ opacity: 0 }, { opacity: 1 }], 900, 400, 'linear');
+    A($('.blobs'), [{ transform: 'scale(1.25)', opacity: 0 }, { transform: 'none', opacity: 1 }], 0, 1600, QOUT);
+  }
+  lines.forEach((l, i) => A(l, T('translateY(105%)'), 260 + i * 110, 1000, COUT));
+  A(script, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)' }], 900, 900, COUT);
+  A(intro, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 520, 800, COUT);
+  A(arch, [{ opacity: 0, transform: 'translateY(60px) scale(.92)' }, { opacity: 1, transform: 'none' }], 200, 1300, QOUT);
+  A(circle, [{ opacity: 0, transform: 'scale(.4) rotate(-40deg)' }, { opacity: 1, transform: 'none' }], 560, 1000, SPR);
+  A(badge0, [{ opacity: 0, transform: 'scale(.3) rotate(90deg)' }, { opacity: 1, transform: 'none' }], 760, 900, SPR);
+  caps.forEach((c, i) => A(c, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 820 + i * 110, 600, COUT));
+  [0, 90, 210, 160, 290].forEach((d, i) =>
+    A(letters[i], [{ opacity: 0, transform: 'translateY(.32em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], 520 + d, 1000, SPR));
+}
+function heroOut() {
+  const A = (el, kf, d, dur, ease) => anim(el, kf, { delay: d, duration: dur, easing: ease });
+  lines.forEach((l, i) => A(l, { transform: 'translateY(-105%)' }, i * 50, 380, CIN));
+  A(script, { opacity: 0, clipPath: 'inset(0 0 0 100%)' }, 0, 300, CIN);
+  A(intro, { opacity: 0, transform: 'translateY(-14px)' }, 40, 300, CIN);
+  caps.forEach((c, i) => A(c, { opacity: 0, transform: 'translateY(14px)' }, i * 30, 260, CIN));
+  A(badge0, { opacity: 0, transform: 'scale(.3) rotate(-120deg)' }, 60, 420, CIN);
+  A(circle, { transform: `translate(${innerWidth * .3}px, -40px) rotate(40deg)` }, 120, 620, CIN);
+  A(arch, { transform: `translateY(${-innerHeight}px) rotate(-6deg)` }, 160, 700, CIN);
+  const D = innerHeight - word.getBoundingClientRect().top + 40;
+  letters.forEach((l, i) => A(l, { transform: `translateY(${D}px) rotate(${i % 2 ? 10 : -10}deg)` }, i * 60, 520, CIN));
+}
+
+/* ---------- resto de escenas: entrada y salida genéricas ---------- */
+function sceneIn(sc, dir, base) {
+  const H = innerHeight;
+  const els = $$('.ui', sc).filter(el => !el.closest('.scroller') || inView(el));
+  els.forEach((el, i) => {
+    anim(el, curve(dir * H * .9), { delay: base + Math.min(i, 8) * 70, duration: 1700, easing: 'linear' }, true);
+    if (el.classList.contains('card')) el.classList.add('seen');
+  });
+  $$('.split', sc).forEach(t => $$('.ch', t).forEach((c, j) =>
+    anim(c, [{ opacity: 0, transform: `translateY(${dir * .7}em) rotate(${dir * 10}deg)` }, { opacity: 1, transform: 'none' }],
+      { delay: base + 180 + Math.min(j, 20) * 28, duration: 900, easing: SPR }, true)));
+}
+function sceneOut(sc, dir) {
+  const H = innerHeight;
+  const els = $$('.ui', sc).filter(el => !el.closest('.scroller') || inView(el));
+  els.forEach((el, i) => anim(el, { transform: `translateY(${-dir * H * .28}px)`, opacity: 0 },
+    { delay: Math.min(i, 8) * 35, duration: 520, easing: CIN }));
+  $$('.split', sc).forEach(t => $$('.ch', t).forEach((c, j) =>
+    anim(c, { opacity: 0, transform: `translateY(${-dir * .6}em) rotate(${-dir * 12}deg)` },
+      { delay: Math.min(j, 20) * 14, duration: 380, easing: CIN })));
+}
+function cleanScene(sc) {
+  [sc, ...$$('.ui, .ch, .mask > span, .word i, .mi', sc)].forEach(el => {
+    el.getAnimations().forEach(a => { if (!(a instanceof CSSAnimation)) a.cancel(); });
+    el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = '';
+  });
+  live = live.filter(a => a.playState !== 'idle');
+}
+
+/* =========================================================
+   ESCENAS (solo escritorio)
+   ========================================================= */
+const stage = $('.stage'), scenes = $$('.scene');
+/* cualquier escena con un .scroller dentro (la carta, la edición navideña…) se desplaza por dentro */
+const scrollers = new Map(scenes.map(sc => [sc, $('.scroller', sc)]).filter(([, el]) => el));
+const curScroller = () => scrollers.get(scenes[cur]);
+const tint = $('.tint'), blobs = $('.blobs');
+const push = $('.push'), pushBar = $('.push .bar');
+let cur = 0, lock = true;
+const BLOB_POSE = ['none', 'translate(-4%,-6%) rotate(10deg) scale(1.08)', 'translate(5%,3%) rotate(-12deg)', 'translate(-3%,5%) rotate(18deg) scale(1.1)', 'translate(4%,-4%) rotate(-6deg) scale(.95)', 'translate(-5%,4%) rotate(8deg) scale(1.05)'];
+
+const mark = n => {
+  $$('.dots button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.go === n)));
+  links.forEach(a => a.setAttribute('aria-current', String(+a.dataset.go === n)));
+};
+function onEnter(i, dir) {
+  const sc = scrollers.get(scenes[i]);
+  if (sc) sc.scrollTop = dir < 0 ? sc.scrollHeight : 0;
+  if (RM) $$('.card', scenes[i]).forEach(c => c.classList.add('seen'));
+  if (scenes[i].classList.contains('s-obr')) playVideo(); else stopVideo();
+  xmasSet(scenes[i] === xmasScene);
+}
+function go(to) {
+  if (lock || !DESK.matches || to === cur || to < 0 || to >= scenes.length) return;
+  const from = cur, dir = to > from ? 1 : -1, A = scenes[from], B = scenes[to];
+  setPush(0);
+  if (RM) {
+    A.classList.remove('on'); B.classList.add('on'); onEnter(to, dir);
+    document.body.classList.toggle('at-foot', to === scenes.length - 1);
+    tint.style.background = B.dataset.tint; cur = to; mark(to); return;
+  }
+  lock = true; mark(to);
+  document.body.classList.toggle('at-foot', to === scenes.length - 1);
+  commitAll();
+  if (from === 0) heroOut(); else sceneOut(A, dir);
+  B.classList.add('on');
+  onEnter(to, dir);
+  if (to === 0) heroIn(520, false); else sceneIn(B, dir, 300);
+  anim(tint, [{ background: getComputedStyle(tint).backgroundColor }, { background: B.dataset.tint }], { delay: 150, duration: 1100, easing: COUT });
+  anim(blobs, [{ transform: BLOB_POSE[from] }, { transform: BLOB_POSE[to] }], { delay: 100, duration: 1800, easing: QOUT });
+  setTimeout(() => { A.classList.remove('on'); cleanScene(A); }, 900);
+  setTimeout(() => { cur = to; lock = false; history.replaceState(null, '', '#' + B.id); }, 1500);
+}
+
+/* ---------- empujar en el borde de la carta para pasar de escena ---------- */
+const NEED = 280;
+let pushAmt = 0, pushDir = 0, pushTimer = 0, lastInner = 0;
+function setPush(p, dir) {
+  const sc = scenes[cur], hb = $('.next-hint .bar', sc);
+  if (hb) hb.style.setProperty('--p', dir > 0 ? p : 0);
+  pushBar.style.setProperty('--p', p);
+  push.classList.toggle('show', p > 0.02);
+  push.classList.toggle('top', dir < 0);
+  push.classList.toggle('bottom', dir > 0);
+  $('.push__t').textContent = dir < 0 ? 'Sigue subiendo para ' + (sc.dataset.prev || 'volver') : 'Sigue bajando para ' + (sc.dataset.next || 'continuar');
+}
+function pushEdge(dir, amount) {
+  if (pushDir !== dir) { pushAmt = 0; pushDir = dir; }
+  pushAmt += amount;
+  setPush(Math.min(1, pushAmt / NEED), dir);
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => { pushAmt = 0; setPush(0, dir); }, 900);
+  if (pushAmt >= NEED) { pushAmt = 0; clearTimeout(pushTimer); go(cur + dir); }
+}
+const canScroll = dir => {
+  const sc = curScroller();
+  return !!sc && (dir > 0 ? sc.scrollTop + sc.clientHeight < sc.scrollHeight - 2 : sc.scrollTop > 1);
+};
+
+/* ---------- rueda del ratón / trackpad ---------- */
+let lastWheel = 0, armed = true;
+addEventListener('wheel', e => {
+  if (pm.id) { if (!e.target.closest('.pm__panel')) e.preventDefault(); return; }
+  if (!DESK.matches) return;
+  const now = performance.now(), gap = now - lastWheel; lastWheel = now;
+  if (Math.abs(e.deltaY) < 2 || e.target.closest('.tray__panel')) return;
+  const dir = e.deltaY > 0 ? 1 : -1;
+  const sc = curScroller();
+  if (sc && !lock) {
+    if (canScroll(dir)) {
+      if (!sc.contains(e.target)) { e.preventDefault(); sc.scrollBy(0, e.deltaY); }
+      lastInner = now; pushAmt = 0; return;
+    }
+    e.preventDefault();
+    if (now - lastInner < 300) return;                         // es la inercia del scroll de la carta
+    pushEdge(dir, Math.min(Math.abs(e.deltaY), 300));
+    return;
+  }
+  e.preventDefault();
+  if (lock) { armed = false; return; }
+  if (!armed && gap < 200) return;                               // sigue siendo el mismo gesto
+  armed = true;
+  go(cur + dir);
+}, { passive: false });
+
+/* ---------- toque (pantallas táctiles grandes) ---------- */
+let ty = null, fired = false;
+addEventListener('touchstart', e => { ty = e.touches[0].clientY; fired = false; }, { passive: true });
+addEventListener('touchmove', e => {
+  if (pm.id || !DESK.matches || ty === null || fired) return;
+  const dy = ty - e.touches[0].clientY, dir = dy > 0 ? 1 : -1;
+  if (canScroll(dir)) return;
+  e.preventDefault();
+  if (Math.abs(dy) > 60) { fired = true; go(cur + dir); }
+}, { passive: false });
+addEventListener('touchend', () => { ty = null; }, { passive: true });
+
+/* ---------- teclado ---------- */
+addEventListener('keydown', e => {
+  if (pm.id || !DESK.matches || e.target.closest('input, textarea, select')) return;
+  const down = ['ArrowDown', 'PageDown', ' '].includes(e.key), up = ['ArrowUp', 'PageUp'].includes(e.key);
+  if (e.key === 'Home') { e.preventDefault(); go(0); return; }
+  if (e.key === 'End') { e.preventDefault(); go(scenes.length - 1); return; }
+  if (!down && !up) return;
+  if (e.key === ' ' && e.target.closest('button, a')) return;
+  e.preventDefault();
+  const dir = down ? 1 : -1;
+  if (canScroll(dir)) {
+    const sc = curScroller();
+    sc.scrollBy({ top: dir * (e.key.startsWith('Page') || e.key === ' ' ? sc.clientHeight * .8 : 90), behavior: RM ? 'auto' : 'smooth' });
+    return;
+  }
+  go(cur + dir);
+});
+
+/* ---------- enlaces del menú, puntos y botones “ir a” ---------- */
+$$('[data-go]').forEach(el => el.addEventListener('click', e => {
+  if (!DESK.matches) return;
+  e.preventDefault();
+  go(+el.dataset.go);
+}));
+/* categorías de la carta: deslizan dentro de la carta */
+$$('.chip').forEach(c => c.addEventListener('click', e => {
+  const g = $(c.getAttribute('href'));
+  if (!g) return;
+  e.preventDefault();
+  const sc = scrollers.get(c.closest('.scene'));
+  if (DESK.matches && sc) sc.scrollTo({ top: g.offsetTop - 110, behavior: RM ? 'auto' : 'smooth' });
+  else g.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+}));
+/* el foco del teclado que entra en otra escena la abre */
+scenes.forEach((sc, i) => sc.addEventListener('focusin', () => { if (DESK.matches && i !== cur && !lock) go(i); }));
+
+/* ---------- tarjetas que aparecen al desplazarse dentro de cada escena ---------- */
+let cardIOs = [];
+function setupCardIO() {
+  cardIOs.forEach(o => o.disconnect()); cardIOs = [];
+  if (!DESK.matches) { cards.forEach(c => c.classList.add('seen')); return; }
+  if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('seen')); return; }
+  scrollers.forEach((sc, scene) => {
+    const io = new IntersectionObserver((es, obs) => es.forEach(en => {
+      if (!en.isIntersecting || en.target.classList.contains('seen')) return;
+      en.target.classList.add('seen');
+      obs.unobserve(en.target);
+      if (!RM) {
+        const i = [...en.target.parentElement.children].indexOf(en.target);
+        anim(en.target, [{ opacity: 0, transform: 'translateY(50px) rotate(2deg)' }, { opacity: 1, transform: 'none' }], { delay: i * 90, duration: 900, easing: COUT }, true);
+      }
+    }), { root: sc, threshold: .2 });
+    cardIOs.push(io);
+    $$('.card', scene).forEach(c => { if (!c.classList.contains('seen')) io.observe(c); });
+  });
+}
+setupCardIO();
+
+/* la edición navideña esconde el adorno colgante cuando se desplaza por dentro */
+const xmasScroller = scrollers.get(xmasScene);
+xmasScroller.addEventListener('scroll', () => {
+  if (DESK.matches) xmasScene.classList.toggle('xmas-scrolled', xmasScroller.scrollTop > 60);
+}, { passive: true });
+
 })();
