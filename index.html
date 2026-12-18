@@ -209,6 +209,92 @@
     </div>
   </section>
 
+  <!-- ================= 2 · NAVIDAD (temporada) =================
+       Decoraciones intercambiables por temporada (mismo tamaño, solo cambia el archivo):
+         - img/guirnalda.svg  →  banner superior (1440×160)
+         - img/adorno.svg     →  cuadrado (160×160)
+       Los productos usan el mismo sistema que La carta (data-id, modal, pedido por WhatsApp). -->
+  <section class="scene s-xmas" id="navidad" data-tint="#FFF6EF" data-prev="volver a la carta" data-next="ver cómo pedir" aria-labelledby="t-xmas">
+    <div class="ghost ui" aria-hidden="true">navidad</div>
+    <img class="xmas-garland" src="img/guirnalda.svg" width="1440" height="160" alt="" aria-hidden="true">
+    <img class="xmas-ornament" src="img/adorno.svg" width="160" height="160" alt="" aria-hidden="true">
+
+    <div class="scroller" tabindex="-1">
+      <div class="menu-head ui">
+        <div>
+          <p class="lbl">Edición navideña</p>
+          <h2 class="h2 disp split" id="t-xmas">Endulza tu<br><em>Navidad</em></h2>
+        </div>
+        <div>
+          <p class="para">Tortas, panetón y postres para compartir en familia. Agrégalos a tu pedido igual que el resto de la carta; las tortas navideñas se encargan con anticipación.</p>
+          <nav class="chips" aria-label="Secciones navideñas">
+            <a class="chip" href="#g-vendido">Lo más vendido</a>
+            <a class="chip" href="#g-mesa">Más para tu mesa</a>
+          </nav>
+        </div>
+      </div>
+
+      <section class="group" id="g-vendido" aria-labelledby="gx1">
+        <div class="group-head ui"><span class="num">01</span><h3 id="gx1">Lo más vendido</h3><span class="note">Edición limitada</span></div>
+        <article class="card card--feature ui" data-id="x-paneton" data-name="Panetón de la casa" data-price="65.00">
+          <button class="ph" type="button" data-open><img src="img/torta-chocolate-entera.jpg" width="1280" height="956" alt="Panetón artesanal de la casa, listo para la cena de Navidad" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+          <div class="cb">
+            <p class="kicker">Especial de temporada</p>
+            <h4>Panetón <em>de la casa</em></h4>
+            <p class="desc">Masa madre con fruta confitada, cáscara de naranja y mantequilla real, en cajita navideña lista para regalar.</p>
+            <ul class="feat-facts">
+              <li><b>1 kg</b><span>Peso</span></li>
+              <li><b>10</b><span>Porciones</span></li>
+              <li><b>48 h</b><span>Aviso</span></li>
+            </ul>
+            <div class="buy"><span class="price">S/ 65.00</span><div class="qty"></div></div>
+          </div>
+          <div class="feat-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="58" fill="#E5B96B"/>
+              <g class="ring">
+                <path id="ring4" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/>
+                <text><textPath href="#ring4" textLength="268">MÁS VENDIDO ✦ EDICIÓN LIMITADA ✦</textPath></text>
+              </g>
+              <path d="M60 44q2 14 16 16q-14 2-16 16q-2-14-16-16q14-2 16-16z" fill="#1E3B2F"/>
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <section class="group" id="g-mesa" aria-labelledby="gx2">
+        <div class="group-head ui"><span class="num">02</span><h3 id="gx2">Más para tu mesa</h3><span class="note">Con 48 h de aviso</span></div>
+        <div class="grid">
+          <article class="card ui" data-id="x-moka" data-name="Torta moka de Nochebuena" data-price="90.00">
+            <button class="ph" type="button" data-open><img src="img/torta-cremino.jpg" width="1280" height="1195" alt="Porción de torta moka con crema de café" loading="lazy" decoding="async" style="object-position:50% 80%"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Moka <em>de Nochebuena</em></h4><p class="desc">Bizcocho de cacao, crema de café y un toque de canela. 10 porciones.</p><div class="buy"><span class="price">S/ 90.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="x-frutas" data-name="Tarta festiva de frutas" data-price="88.00">
+            <button class="ph" type="button" data-open><img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Tarta <em>festiva</em></h4><p class="desc">Crema pastelera y fruta fresca sobre masa sablée. 8 porciones.</p><div class="buy"><span class="price">S/ 88.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="x-cupcakes" data-name="Cupcakes de Nochebuena (x6)" data-price="42.00">
+            <button class="ph" type="button" data-open><img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada" loading="lazy" decoding="async" style="object-position:30% 50%"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Cupcakes <em>x6</em></h4><p class="desc">Caja de seis, decorados para la cena. Ideales para regalar.</p><div class="buy"><span class="price">S/ 42.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="x-canela" data-name="Caracolas de canela (x8)" data-price="36.00">
+            <button class="ph" type="button" data-open><img src="img/vitrina.jpg" width="1280" height="889" alt="Plato con caracolas de canela" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Caracolas <em>de canela</em></h4><p class="desc">Canela, pasas y glaseado. Caja de ocho unidades.</p><div class="buy"><span class="price">S/ 36.00</span><div class="qty"></div></div></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="next-hint" aria-hidden="true">
+        <strong>¿Listo para encargar?</strong>
+        <span>Sigue bajando para ver cómo pedir</span>
+        <svg class="arrow"><use href="#i-down"/></svg>
+        <span class="bar"><i></i></span>
+      </div>
+    </div>
+
+    <div class="snow" aria-hidden="true"></div>
+  </section>
+
   </main>
 
 </div>
