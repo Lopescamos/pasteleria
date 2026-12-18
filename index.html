@@ -131,6 +131,84 @@
     </div>
   </section>
 
+  <!-- ================= 1 · LA CARTA (scroll propio) ================= -->
+  <section class="scene s-menu" id="carta" data-tint="#FCE9EE" data-prev="volver al inicio" data-next="ver la edición navideña" aria-labelledby="t-carta">
+    <div class="scroller" tabindex="-1">
+      <div class="menu-head ui">
+        <div>
+          <p class="lbl">La carta</p>
+          <h2 class="h2 disp split" id="t-carta">Nuestra <em>carta</em></h2>
+        </div>
+        <div>
+          <p class="para">Agrega lo que quieras y envía el pedido por WhatsApp. Las tortas enteras se encargan con 48 horas de aviso; lo del mostrador sale cada mañana.</p>
+          <nav class="chips" aria-label="Categorías">
+            <a class="chip" href="#g-tortas">Tortas enteras</a>
+            <a class="chip" href="#g-mostrador">Del mostrador</a>
+            <a class="chip" href="#g-tartas">Tartas</a>
+          </nav>
+        </div>
+      </div>
+
+      <section class="group" id="g-tortas" aria-labelledby="gt1">
+        <div class="group-head ui"><span class="num">01</span><h3 id="gt1">Tortas enteras</h3><span class="note">Con 48 h de aviso</span></div>
+        <div class="grid">
+          <article class="card ui" data-id="fudge" data-name="Torta de chocolate y fudge" data-price="92.50">
+            <button class="ph" type="button" data-open><img src="img/torta-chocolate.jpg" width="960" height="653" alt="Porción de torta en capas con cacao y salsa de chocolate" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Chocolate <em>y fudge</em></h4><p class="desc">Bizcocho húmedo, fudge y cacao amargo. 12 porciones.</p><div class="buy"><span class="price">S/ 92.50</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="rosas" data-name="Torta de rosas" data-price="110.00">
+            <button class="ph" type="button" data-open><img src="img/torta-cumpleanos.jpg" width="1280" height="869" alt="Torta cubierta de rosas de crema en tonos pastel" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Torta <em>de rosas</em></h4><p class="desc">Vainilla y crema batida, decorada a mano. Ideal para cumpleaños.</p><div class="buy"><span class="price">S/ 110.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="moka" data-name="Torta moka" data-price="85.00">
+            <button class="ph" type="button" data-open><img src="img/torta-cremino.jpg" width="1280" height="1195" alt="Porción de torta de chocolate con crema de café" loading="lazy" decoding="async" style="object-position:50% 80%"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Torta <em>moka</em></h4><p class="desc">Bizcocho de cacao y crema de café. 10 porciones.</p><div class="buy"><span class="price">S/ 85.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="avellana" data-name="Torta de avellana" data-price="88.90">
+            <button class="ph" type="button" data-open><img src="img/torta-chocolate-entera.jpg" width="1280" height="956" alt="Porción de torta de avellana con cobertura de chocolate" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Choco <em>avellana</em></h4><p class="desc">Bizcocho de avellana, relleno de praliné y cobertura de chocolate.</p><div class="buy"><span class="price">S/ 88.90</span><div class="qty"></div></div></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="groups-pair">
+        <section class="group" id="g-mostrador" aria-labelledby="gt2">
+          <div class="group-head ui"><span class="num">02</span><h3 id="gt2">Del mostrador</h3><span class="note">Cada mañana</span></div>
+          <div class="grid">
+            <article class="card ui" data-id="cupcake" data-name="Cupcake de frambuesa" data-price="7.90">
+              <button class="ph" type="button" data-open><img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada de frambuesa" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Cupcake <em>frambuesa</em></h4><p class="desc">Vainilla con crema de frambuesa.</p><div class="buy"><span class="price">S/ 7.90</span><div class="qty"></div></div></div>
+            </article>
+            <article class="card ui" data-id="caracola" data-name="Caracolas y empanadas dulces" data-price="5.50">
+              <button class="ph" type="button" data-open><img src="img/vitrina.jpg" width="1280" height="889" alt="Plato con caracolas de canela y empanadas dulces" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Caracolas <em>y dulces</em></h4><p class="desc">Canela, pasas y manjar. Precio por unidad.</p><div class="buy"><span class="price">S/ 5.50</span><div class="qty"></div></div></div>
+            </article>
+          </div>
+        </section>
+        <section class="group" id="g-tartas" aria-labelledby="gt3">
+          <div class="group-head ui"><span class="num">03</span><h3 id="gt3">Tartas</h3><span class="note">Con 48 h de aviso</span></div>
+          <div class="grid">
+            <article class="card ui" data-id="frutas" data-name="Tarta de frutas" data-price="84.50">
+              <button class="ph" type="button" data-open><img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Tarta <em>de frutas</em></h4><p class="desc">Crema pastelera y fruta de estación. 8 porciones.</p><div class="buy"><span class="price">S/ 84.50</span><div class="qty"></div></div></div>
+            </article>
+            <article class="card ui" data-id="tropical" data-name="Tarta tropical" data-price="79.00">
+              <button class="ph" type="button" data-open><img src="img/tarta-frutas-2.jpg" width="1280" height="1238" alt="Tarta con plátano, kiwi, piña, fresas y uvas" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Tarta <em>tropical</em></h4><p class="desc">Plátano, piña, kiwi y fresas sobre masa sablée.</p><div class="buy"><span class="price">S/ 79.00</span><div class="qty"></div></div></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="next-hint" aria-hidden="true">
+        <strong>¿Ya elegiste?</strong>
+        <span>Sigue bajando para ver la edición navideña</span>
+        <svg class="arrow"><use href="#i-down"/></svg>
+        <span class="bar"><i></i></span>
+      </div>
+    </div>
+  </section>
+
   </main>
 
 </div>
