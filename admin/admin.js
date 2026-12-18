@@ -29,6 +29,8 @@ let temporada = null;
 let seccion = 'carta';
 let editando = null;     // producto abierto en el editor (null = nuevo)
 let fotoNueva = null;    // imagen ya procesada, pendiente de subir
+let fotoLista = Promise.resolve(true); // termina cuando la foto elegida está procesada (false = falló)
+let turnoFoto = 0;       // descarta fotos de un editor que ya se cerró
 
 try { sesion = JSON.parse(localStorage.getItem(SESION)); } catch (e) { sesion = null; }
 
@@ -261,7 +263,7 @@ function pintarDatos(datos) {
 }
 
 function abrirEditor(p) {
-  editando = p || null; fotoNueva = null;
+  editando = p || null; fotoNueva = null; fotoLista = Promise.resolve(true); turnoFoto++;
   mostrarError('#prod-error', '');
   $('#dlg-titulo').textContent = p ? 'Editar producto' : 'Nuevo producto';
   $('#borrar').hidden = !p;
@@ -282,13 +284,24 @@ function abrirEditor(p) {
 $('#nuevo').addEventListener('click', () => abrirEditor(null));
 $$('[data-cerrar]', dlg).forEach(b => b.addEventListener('click', () => dlg.close()));
 
-$('#slot-foto input[type=file]').addEventListener('change', async e => {
+$('#slot-foto input[type=file]').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
-  try {
-    fotoNueva = await procesar(f);
-    $('#slot-foto .slot-prev').src = URL.createObjectURL(fotoNueva.blob);
-    mostrarError('#prod-error', '');
-  } catch (err) { fotoNueva = null; e.target.value = ''; mostrarError('#prod-error', err.message); }
+  const turno = ++turnoFoto;
+  fotoLista = (async () => {
+    try {
+      const r = await procesar(f);
+      if (turno !== turnoFoto) return true;
+      fotoNueva = r;
+      $('#slot-foto .slot-prev').src = URL.createObjectURL(r.blob);
+      mostrarError('#prod-error', '');
+      return true;
+    } catch (err) {
+      if (turno !== turnoFoto) return true;
+      fotoNueva = null; e.target.value = ''; mostrarError('#prod-error', err.message);
+      fotoLista = Promise.resolve(true);
+      return false;
+    }
+  })();
 });
 
 const slug = s => limpio(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'producto';
@@ -301,6 +314,10 @@ function idLibre(nombre) {
 fp.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('#guardar'); mostrarError('#prod-error', '');
+  btn.disabled = true;
+  const lista = await fotoLista;   // si la foto aún se está procesando, se espera
+  btn.disabled = false;
+  if (!lista || !dlg.open) return;
   const nombre = limpio(fp.nombre.value), precio = parseFloat(fp.precio.value);
   if (!nombre || !limpio(fp.titulo.value) || !limpio(fp.descripcion.value)) return mostrarError('#prod-error', 'Completa nombre, título y descripción.');
   if (!(precio >= 0)) return mostrarError('#prod-error', 'Escribe un precio válido.');
@@ -355,6 +372,7 @@ const ft = $('#form-temporada');
 const CAMPOS_TEXTO = ['nombre_menu', 'etiqueta', 'titulo', 'titulo_em', 'texto', 'fantasma', 'destacados_titulo', 'destacados_nota', 'mesa_titulo', 'mesa_nota'];
 let fotosTemp = {};   // clave → imagen procesada | null (restablecer)
 let coloresTemp = {}; // clave → '#rrggbb' | null
+const procesando = {}; // clave → promesa de la foto que se está procesando (false = falló)
 
 function pintarTemporada() {
   const t = temporada || { activa: false };
@@ -376,15 +394,26 @@ function pintarTemporada() {
 
 $$('.img-slot[data-slot]', ft).forEach(s => {
   const k = s.dataset.slot, caja = k === 'guirnalda_url' ? [2880, 320] : [320, 320];
-  $('input[type=file]', s).addEventListener('change', async e => {
+  let turno = 0;
+  $('input[type=file]', s).addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
-    try {
-      const r = await procesar(f, { caja, tipo: 'image/png' });
-      fotosTemp[k] = r; $('.slot-prev', s).src = URL.createObjectURL(r.blob); mostrarError('#temp-error', '');
-    } catch (err) { e.target.value = ''; mostrarError('#temp-error', err.message); }
+    const mio = ++turno;
+    procesando[k] = (async () => {
+      try {
+        const r = await procesar(f, { caja, tipo: 'image/png' });
+        if (mio !== turno) return true;
+        fotosTemp[k] = r; $('.slot-prev', s).src = URL.createObjectURL(r.blob); mostrarError('#temp-error', '');
+        return true;
+      } catch (err) {
+        if (mio !== turno) return true;
+        e.target.value = ''; mostrarError('#temp-error', err.message);
+        delete procesando[k];
+        return false;
+      }
+    })();
   });
   $('[data-reset]', s).addEventListener('click', () => {
-    fotosTemp[k] = null; $('input[type=file]', s).value = ''; $('.slot-prev', s).src = urlVisible(DEFECTO[k]);
+    turno++; fotosTemp[k] = null; $('input[type=file]', s).value = ''; $('.slot-prev', s).src = urlVisible(DEFECTO[k]);
   });
 });
 $$('.color-slot', ft).forEach(s => {
@@ -397,6 +426,7 @@ ft.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = $('button[type=submit]', ft); mostrarError('#temp-error', ''); btn.disabled = true;
   try {
+    if ((await Promise.all(Object.values(procesando))).includes(false)) return;
     if (ft.fecha_inicio.value && ft.fecha_fin.value && ft.fecha_fin.value < ft.fecha_inicio.value) throw new Error('La fecha “Hasta” no puede ser anterior a “Desde”.');
     if (ft.activa.checked && !limpio(ft.nombre_menu.value)) throw new Error('Escribe el nombre que saldrá en el menú.');
     const fila = { id: 1, activa: ft.activa.checked, fecha_inicio: ft.fecha_inicio.value || null, fecha_fin: ft.fecha_fin.value || null };
