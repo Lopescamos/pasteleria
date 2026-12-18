@@ -19,7 +19,7 @@
   /* colores que se mezclan hacia claro cuando sube --xmas (0→1, lo mueve app.js) */
   --fg:color-mix(in srgb,var(--ink) calc((1 - var(--xmas,0)) * 100%),#FBF6EE calc(var(--xmas,0) * 100%));
   --fg-soft:color-mix(in srgb,var(--ink-soft) calc((1 - var(--xmas,0)) * 100%),rgba(251,246,238,.8) calc(var(--xmas,0) * 100%));
-  --accent-x:color-mix(in srgb,var(--rose-deep) calc((1 - var(--xmas,0)) * 100%),#E5B96B calc(var(--xmas,0) * 100%));
+  --accent-x:color-mix(in srgb,var(--rose-deep) calc((1 - var(--xmas,0)) * 100%),var(--xm-accent,#E5B96B) calc(var(--xmas,0) * 100%));
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:var(--cream);color:var(--ink);scroll-behavior:smooth}
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .tint{position:absolute;inset:0;background:var(--cream)}
 .blobs{position:absolute;inset:-10%}
-.xmas-wash{position:absolute;inset:0;opacity:min(1,calc(var(--xmas,0) * 4));background:radial-gradient(70% 55% at 88% 6%,rgba(255,255,255,.1),transparent 70%),radial-gradient(120% 100% at 50% 100%,#1F4B3A 0%,#17392D 50%,#0F2B21 100%);-webkit-mask-image:radial-gradient(ellipse 150% 135% at 50% 108%,#000 0,#000 calc(var(--xmas,0) * 135% - 22%),transparent calc(var(--xmas,0) * 135% + 18%));mask-image:radial-gradient(ellipse 150% 135% at 50% 108%,#000 0,#000 calc(var(--xmas,0) * 135% - 22%),transparent calc(var(--xmas,0) * 135% + 18%))}
+.xmas-wash{position:absolute;inset:0;opacity:min(1,calc(var(--xmas,0) * 4));background:radial-gradient(70% 55% at 88% 6%,rgba(255,255,255,.1),transparent 70%),radial-gradient(120% 100% at 50% 100%,var(--xm-bg,#1F4B3A) 0%,var(--xm-bg2,#17392D) 50%,var(--xm-bg3,#0F2B21) 100%);-webkit-mask-image:radial-gradient(ellipse 150% 135% at 50% 108%,#000 0,#000 calc(var(--xmas,0) * 135% - 22%),transparent calc(var(--xmas,0) * 135% + 18%));mask-image:radial-gradient(ellipse 150% 135% at 50% 108%,#000 0,#000 calc(var(--xmas,0) * 135% - 22%),transparent calc(var(--xmas,0) * 135% + 18%))}
 .blob{position:absolute;border-radius:50%;filter:blur(60px);background:color-mix(in srgb,var(--bc) calc((1 - var(--xmas,0)) * 100%),#fff calc(var(--xmas,0) * 100%));opacity:calc(.8 - var(--xmas,0) * .62);animation:drift 18s ease-in-out infinite alternate}
 .b1{width:46vw;height:46vw;left:48%;top:6%;--bc:var(--rose)}
 .b2{width:40vw;height:40vw;left:-6%;top:52%;--bc:var(--pistachio);animation-duration:22s;animation-delay:-6s}
@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    Fondo, círculos, nav y textos se mezclan con esa variable, así nada cambia de golpe. */
 .s-xmas{
   position:relative;padding-top:150px;
-  --rose:#EADFC2;--rose-deep:#2F6B4F;--pistachio:#BCD3BE;--butter:#F2E2B5;--lavender:#D3E4E1;--peach:#FBF6EE;
+  --rose:#EADFC2;--rose-deep:var(--xm-main,#2F6B4F);--pistachio:#BCD3BE;--butter:#F2E2B5;--lavender:#D3E4E1;--peach:#FBF6EE;
   --xline:color-mix(in srgb,var(--line) calc((1 - var(--xmas,0)) * 100%),rgba(251,246,238,.3) calc(var(--xmas,0) * 100%));
   color:var(--fg)
 }
@@ -214,8 +214,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s-xmas .group-head .num{color:var(--accent-x)}
 .s-xmas .group-head h3{color:var(--fg)}
 .s-xmas .chip{background:color-mix(in srgb,rgba(255,255,255,.55) calc((1 - var(--xmas,0)) * 100%),rgba(251,246,238,.12) calc(var(--xmas,0) * 100%));border-color:var(--xline);color:var(--fg)}
-.s-xmas .chip:hover{background:#E5B96B;color:#1E1B18}
-.s-xmas .next-hint .bar i{background:#E5B96B}
+.s-xmas .chip:hover{background:var(--xm-accent,#E5B96B);color:#1E1B18}
+.s-xmas .next-hint .bar i{background:var(--xm-accent,#E5B96B)}
 .s-xmas .ghost{-webkit-text-stroke-color:color-mix(in srgb,rgba(217,106,140,.4) calc((1 - var(--xmas,0)) * 100%),rgba(255,255,255,.12) calc(var(--xmas,0) * 100%))}
 
 /* tarjetas: mismas que La carta, con paleta navideña (champagne, salvia, marfil, hielo) */
@@ -240,6 +240,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .feat-badge{position:absolute;right:10px;top:10px;width:84px;height:84px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
 .feat-badge svg{width:100%;height:100%;overflow:visible}
 .feat-badge .ring{transform-origin:60px 60px;animation:spin 22s linear infinite}
+.feat-badge circle{fill:var(--xm-accent,#E5B96B)}
+.feat-badge svg>path{fill:var(--xm-dark,#1E3B2F)}
 .feat-badge text{font-family:var(--f-text);font-size:9.6px;font-weight:600;letter-spacing:.2em;fill:#1E3B2F}
 @media (min-width:720px){
   .card--feature{grid-template-columns:42% 1fr;column-gap:28px;align-items:center;padding:16px;border-radius:38px}
@@ -262,7 +264,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes xmas-sway{from{transform:translateX(-14px) rotate(-10deg)}to{transform:translateX(14px) rotate(10deg)}}
 
 /* el modal de un producto navideño usa la misma paleta */
-.pm--xmas{--rose:#EADFC2;--pistachio:#BCD3BE;--butter:#F2E2B5;--lavender:#D3E4E1;--rose-deep:#2F6B4F}
+.pm--xmas{--rose:#EADFC2;--pistachio:#BCD3BE;--butter:#F2E2B5;--lavender:#D3E4E1;--rose-deep:var(--xm-main,#2F6B4F)}
 
 /* visítanos */
 .addr{margin-top:22px;font-family:var(--f-display);font-size:24px;line-height:1.2;font-variation-settings:"opsz" 144,"SOFT" 100}
@@ -483,9 +485,9 @@ body.has-order .fab{bottom:80px}
 
   /* --- escena 2: navidad (scroll propio, como la carta) --- */
   .s-xmas{padding-top:0}
-  .s-xmas .scroller{padding-top:calc(238 * var(--u));-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(190 * var(--u)),#000 calc(236 * var(--u)),#000 calc(100% - 40 * var(--u)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent calc(190 * var(--u)),#000 calc(236 * var(--u)),#000 calc(100% - 40 * var(--u)),transparent 100%);scrollbar-color:#E5B96B transparent}
+  .s-xmas .scroller{padding-top:calc(238 * var(--u));-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(190 * var(--u)),#000 calc(236 * var(--u)),#000 calc(100% - 40 * var(--u)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,transparent calc(190 * var(--u)),#000 calc(236 * var(--u)),#000 calc(100% - 40 * var(--u)),transparent 100%);scrollbar-color:var(--xm-accent,#E5B96B) transparent}
   .s-xmas .h2{font-size:calc(100 * var(--u))}
-  .s-xmas .scroller::-webkit-scrollbar-thumb{background:#E5B96B}
+  .s-xmas .scroller::-webkit-scrollbar-thumb{background:var(--xm-accent,#E5B96B)}
   .xmas-garland{top:calc(60 * var(--u));left:0;width:100%;height:auto}
   .xmas-ornament{top:calc(214 * var(--u));left:calc(716 * var(--u));right:auto;width:calc(104 * var(--u));height:calc(104 * var(--u))}
   .snow{position:absolute}

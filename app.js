@@ -24,94 +24,9 @@ const NEGOCIO = {
 };
 
 /* ---------- DETALLE DE CADA PRODUCTO (ventana que se abre al tocar la foto) ----------
-   La clave es el data-id de la tarjeta en index.html. */
-const DETALLES = {
-  fudge: {
-    etiqueta: 'La más pedida',
-    descripcion: 'Tres capas de bizcocho de cacao, húmedas y densas, rellenas y cubiertas con fudge de chocolate amargo.',
-    datos: [['Porciones', '12'], ['Tamaño', '24 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Cacao amargo 70%', 'Fudge de chocolate', 'Mantequilla', 'Harina de trigo', 'Huevos de granja', 'Azúcar rubia', 'Leche fresca'],
-    alergenos: 'gluten, huevo y lácteos', nota: 'Se conserva 3 días refrigerada.'
-  },
-  rosas: {
-    etiqueta: 'Para cumpleaños',
-    descripcion: 'Bizcocho de vainilla relleno de manjar, cubierto de rosas de crema batida hechas a mano con boquilla.',
-    datos: [['Porciones', '14'], ['Tamaño', '26 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Bizcocho de vainilla', 'Crema batida', 'Manjar blanco', 'Vainilla natural', 'Colorantes vegetales', 'Huevos', 'Harina de trigo'],
-    alergenos: 'gluten, huevo y lácteos', nota: 'Podemos escribir un mensaje y cambiar los colores.'
-  },
-  moka: {
-    descripcion: 'Bizcocho de cacao en dos pisos con una crema suave de café pasado, espolvoreado con azúcar impalpable.',
-    datos: [['Porciones', '10'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Bizcocho de cacao', 'Crema de café', 'Café pasado', 'Mantequilla', 'Azúcar impalpable', 'Huevos'],
-    alergenos: 'gluten, huevo y lácteos'
-  },
-  avellana: {
-    descripcion: 'Bizcocho de avellana tostada con capa de praliné y una cobertura fina de chocolate de leche.',
-    datos: [['Porciones', '12'], ['Tamaño', '24 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Harina de avellana', 'Praliné', 'Chocolate de leche', 'Mantequilla', 'Huevos', 'Azúcar'],
-    alergenos: 'frutos secos, gluten, huevo y lácteos'
-  },
-  cupcake: {
-    etiqueta: 'Del día',
-    descripcion: 'Bizcocho esponjoso de vainilla con un remolino de crema de frambuesa natural.',
-    datos: [['Unidad', '1'], ['Tamaño', '7 cm'], ['Listo', 'Hoy']],
-    ingredientes: ['Bizcocho de vainilla', 'Crema de frambuesa', 'Frambuesas', 'Mantequilla', 'Azúcar'],
-    alergenos: 'gluten, huevo y lácteos', nota: 'Pide 6 o más con 24 h de aviso.'
-  },
-  caracola: {
-    etiqueta: 'Del día',
-    descripcion: 'Masa hojaldrada enrollada con canela y pasas, y empanadas dulces rellenas de manjar.',
-    datos: [['Unidad', '1'], ['Variedad', 'Mixta'], ['Listo', 'Hoy']],
-    ingredientes: ['Masa hojaldrada', 'Canela', 'Pasas', 'Manjar blanco', 'Glaseado'],
-    alergenos: 'gluten, huevo y lácteos'
-  },
-  frutas: {
-    descripcion: 'Masa sablée crocante, crema pastelera de vainilla y fruta de estación con brillo de damasco.',
-    datos: [['Porciones', '8'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Masa sablée', 'Crema pastelera', 'Kiwi', 'Durazno', 'Frambuesas', 'Uvas', 'Brillo de damasco'],
-    alergenos: 'gluten, huevo y lácteos', nota: 'La fruta cambia según la temporada.'
-  },
-  tropical: {
-    descripcion: 'Una base de masa sablée con crema pastelera, coronada con fruta tropical recién cortada.',
-    datos: [['Porciones', '8'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Masa sablée', 'Crema pastelera', 'Plátano', 'Piña', 'Kiwi', 'Fresas', 'Uvas'],
-    alergenos: 'gluten, huevo y lácteos'
-  },
-  /* ---- edición navideña (mismos campos que arriba) ---- */
-  'x-paneton': {
-    etiqueta: 'Lo más vendido',
-    descripcion: 'Panetón de masa madre, esponjoso y aromático, con fruta confitada, cáscara de naranja y mantequilla real. Viene en cajita navideña lista para regalar.',
-    datos: [['Peso', '1 kg'], ['Porciones', '10'], ['Aviso', '48 h']],
-    ingredientes: ['Masa madre', 'Fruta confitada', 'Cáscara de naranja', 'Mantequilla', 'Huevos de granja', 'Pasas', 'Vainilla'],
-    alergenos: 'gluten, huevo y lácteos', nota: 'Se conserva 7 días en su caja, en un lugar fresco.'
-  },
-  'x-moka': {
-    etiqueta: 'Nochebuena',
-    descripcion: 'Bizcocho de cacao en capas con crema de café y un toque de canela, espolvoreado con azúcar impalpable.',
-    datos: [['Porciones', '10'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Bizcocho de cacao', 'Crema de café', 'Canela', 'Mantequilla', 'Azúcar impalpable', 'Huevos'],
-    alergenos: 'gluten, huevo y lácteos'
-  },
-  'x-frutas': {
-    descripcion: 'Masa sablée crocante, crema pastelera de vainilla y fruta fresca con brillo de damasco.',
-    datos: [['Porciones', '8'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Masa sablée', 'Crema pastelera', 'Kiwi', 'Durazno', 'Frambuesas', 'Uvas', 'Brillo de damasco'],
-    alergenos: 'gluten, huevo y lácteos', nota: 'La fruta cambia según la temporada.'
-  },
-  'x-cupcakes': {
-    descripcion: 'Seis cupcakes de vainilla con crema suave, decorados a mano y empacados en caja para regalar.',
-    datos: [['Unidades', '6'], ['Tamaño', '7 cm'], ['Aviso', '48 h']],
-    ingredientes: ['Bizcocho de vainilla', 'Crema de mantequilla', 'Frambuesa', 'Huevos', 'Azúcar'],
-    alergenos: 'gluten, huevo y lácteos'
-  },
-  'x-canela': {
-    descripcion: 'Masa hojaldrada enrollada con canela y pasas, terminada con un glaseado suave. Caja de ocho unidades.',
-    datos: [['Unidades', '8'], ['Variedad', 'Canela'], ['Aviso', '24 h']],
-    ingredientes: ['Masa hojaldrada', 'Canela', 'Pasas', 'Mantequilla', 'Glaseado'],
-    alergenos: 'gluten, huevo y lácteos'
-  }
-};
+   Viene de Supabase (o de contenido.json): lo prepara js/contenido.js antes de cargar este archivo.
+   La clave es el id del producto. */
+const DETALLES = window.VELMA_DETALLES || {};
 
 (() => {
 'use strict';
@@ -359,7 +274,7 @@ setPlayUI();
    Lo mueve la escena (escritorio) o el scroll (móvil). Fondo, círculos,
    nav y textos se mezclan con esa variable, así nada cambia de golpe.
    ========================================================= */
-const xmasScene = $('.s-xmas'), snowLayer = $('.snow', xmasScene);
+const xmasScene = $('.s-xmas'), snowLayer = xmasScene ? $('.snow', xmasScene) : null; // sin temporada activa, la escena no existe
 const root = document.documentElement;
 let xmasOn = false, xmasVal = 0, xmasRaf = 0, flakesOn = false, snowTimer = 0;
 const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -397,7 +312,7 @@ function startSnow() {
 function stopSnow() {
   flakesOn = false;
   clearInterval(snowTimer);
-  snowLayer.innerHTML = '';
+  if (snowLayer) snowLayer.innerHTML = '';
 }
 /* campanita breve sintetizada (sin archivo de audio): fácil de cortar al instante */
 let actx = null, chimeNodes = [];
@@ -428,6 +343,7 @@ function stopChime() {
 /* active = la escena navideña es la que se ve. Todo lo demás (nieve, campanita,
    guirnalda, color) se deriva de aquí; al salir se corta de inmediato. */
 function xmasSet(active, o = {}) {
+  if (!xmasScene) return;
   const { chimeOn = true, ms = 1300 } = o, was = xmasOn;
   xmasOn = active;
   if (active) {
@@ -444,7 +360,7 @@ function xmasSet(active, o = {}) {
 }
 /* móvil: el verde sube con el scroll, a medida que la sección cubre la pantalla */
 function xmasScroll(quiet) {
-  if (DESK.matches || document.hidden) return;
+  if (!xmasScene || DESK.matches || document.hidden) return;
   const r = xmasScene.getBoundingClientRect(), H = innerHeight;
   const cover = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / H;
   cancelAnimationFrame(xmasRaf);
@@ -453,6 +369,7 @@ function xmasScroll(quiet) {
 }
 /* vuelve a calcular el estado real (sin campanita ni animaciones largas) */
 function syncXmas() {
+  if (!xmasScene) return;
   cancelAnimationFrame(xmasRaf);
   if (DESK.matches) {
     const on = scenes[cur] === xmasScene;
@@ -728,8 +645,8 @@ function setupCardIO() {
 setupCardIO();
 
 /* la edición navideña esconde el adorno colgante cuando se desplaza por dentro */
-const xmasScroller = scrollers.get(xmasScene);
-xmasScroller.addEventListener('scroll', () => {
+const xmasScroller = xmasScene && scrollers.get(xmasScene);
+if (xmasScroller) xmasScroller.addEventListener('scroll', () => {
   if (DESK.matches) xmasScene.classList.toggle('xmas-scrolled', xmasScroller.scrollTop > 60);
 }, { passive: true });
 
@@ -783,7 +700,7 @@ function onModeChange() {
   resetVisuals();
   stopSnow(); stopChime();
   cancelAnimationFrame(xmasRaf); xmasOn = false; setXmas(0);
-  xmasScene.classList.remove('xmas-live', 'xmas-scrolled');
+  if (xmasScene) xmasScene.classList.remove('xmas-live', 'xmas-scrolled');
   lock = false; setPush(0);
   if (DESK.matches) {
     teardownMobile();
