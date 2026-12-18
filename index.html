@@ -445,6 +445,27 @@
 </div>
 </div>
 
+<!-- bandeja del pedido -->
+<aside class="tray" aria-label="Tu pedido">
+  <div class="tray__panel" id="tray-panel">
+    <h4>Tu pedido</h4>
+    <ul class="tray__list"></ul>
+    <div class="tray__foot"><button type="button" data-clear>Vaciar pedido</button><span>Total referencial <b class="tray__total">S/ 0.00</b></span></div>
+  </div>
+  <div class="tray__bar">
+    <button class="tray__toggle" type="button" aria-expanded="false" aria-controls="tray-panel">
+      <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="tray__count">0</span>
+      <span class="tray__sum"><span class="xs-hide">productos · </span><b class="tray__total">S/ 0.00</b></span>
+      <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <a class="pill pill--wa" data-send href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar<span class="xs-hide"> pedido</span></span></a>
+  </div>
+</aside>
+
+<a class="fab" data-wa="general" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab__tip">¿Dudas? Escríbenos</span>
+</a>
+
 <script src="app.js?v=7" defer></script>
 </body>
 </html>
