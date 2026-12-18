@@ -161,6 +161,24 @@ function splitText(el) {
 $$('.split').forEach(splitText);
 $$('.word i').forEach((l, i) => l.style.setProperty('--hc', ['#F6C3D1', '#DCD0F4', '#CBE6CF', '#FBE7A6', '#FFD5BE'][i % 5]));
 
+/* video: pausa / reproducir */
+const video = $('.vid video'), playBtn = $('.vid .play');
+let userPaused = false;
+const setPlayUI = () => {
+  const p = video.paused;
+  playBtn.setAttribute('aria-label', p ? 'Reproducir video' : 'Pausar video');
+  playBtn.innerHTML = p
+    ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>Ver</span>'
+    : '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><span>Pausa</span>';
+};
+const playVideo = () => { if (!userPaused && !RM) video.play().then(setPlayUI).catch(setPlayUI); };
+const stopVideo = () => { video.pause(); setPlayUI(); };
+playBtn.addEventListener('click', () => {
+  if (video.paused) { userPaused = false; video.play().then(setPlayUI).catch(setPlayUI); }
+  else { userPaused = true; stopVideo(); }
+});
+setPlayUI();
+
 /* =========================================================
    NAVIDAD: un solo estado (--xmas, de 0 a 1)
    Lo mueve la escena (escritorio) o el scroll (móvil). Fondo, círculos,
