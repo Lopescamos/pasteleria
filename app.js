@@ -23,6 +23,63 @@ const NEGOCIO = {
   }
 };
 
+/* ---------- DETALLE DE CADA PRODUCTO (ventana que se abre al tocar la foto) ----------
+   La clave es el data-id de la tarjeta en index.html. */
+const DETALLES = {
+  fudge: {
+    etiqueta: 'La más pedida',
+    descripcion: 'Tres capas de bizcocho de cacao, húmedas y densas, rellenas y cubiertas con fudge de chocolate amargo.',
+    datos: [['Porciones', '12'], ['Tamaño', '24 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Cacao amargo 70%', 'Fudge de chocolate', 'Mantequilla', 'Harina de trigo', 'Huevos de granja', 'Azúcar rubia', 'Leche fresca'],
+    alergenos: 'gluten, huevo y lácteos', nota: 'Se conserva 3 días refrigerada.'
+  },
+  rosas: {
+    etiqueta: 'Para cumpleaños',
+    descripcion: 'Bizcocho de vainilla relleno de manjar, cubierto de rosas de crema batida hechas a mano con boquilla.',
+    datos: [['Porciones', '14'], ['Tamaño', '26 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Bizcocho de vainilla', 'Crema batida', 'Manjar blanco', 'Vainilla natural', 'Colorantes vegetales', 'Huevos', 'Harina de trigo'],
+    alergenos: 'gluten, huevo y lácteos', nota: 'Podemos escribir un mensaje y cambiar los colores.'
+  },
+  moka: {
+    descripcion: 'Bizcocho de cacao en dos pisos con una crema suave de café pasado, espolvoreado con azúcar impalpable.',
+    datos: [['Porciones', '10'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Bizcocho de cacao', 'Crema de café', 'Café pasado', 'Mantequilla', 'Azúcar impalpable', 'Huevos'],
+    alergenos: 'gluten, huevo y lácteos'
+  },
+  avellana: {
+    descripcion: 'Bizcocho de avellana tostada con capa de praliné y una cobertura fina de chocolate de leche.',
+    datos: [['Porciones', '12'], ['Tamaño', '24 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Harina de avellana', 'Praliné', 'Chocolate de leche', 'Mantequilla', 'Huevos', 'Azúcar'],
+    alergenos: 'frutos secos, gluten, huevo y lácteos'
+  },
+  cupcake: {
+    etiqueta: 'Del día',
+    descripcion: 'Bizcocho esponjoso de vainilla con un remolino de crema de frambuesa natural.',
+    datos: [['Unidad', '1'], ['Tamaño', '7 cm'], ['Listo', 'Hoy']],
+    ingredientes: ['Bizcocho de vainilla', 'Crema de frambuesa', 'Frambuesas', 'Mantequilla', 'Azúcar'],
+    alergenos: 'gluten, huevo y lácteos', nota: 'Pide 6 o más con 24 h de aviso.'
+  },
+  caracola: {
+    etiqueta: 'Del día',
+    descripcion: 'Masa hojaldrada enrollada con canela y pasas, y empanadas dulces rellenas de manjar.',
+    datos: [['Unidad', '1'], ['Variedad', 'Mixta'], ['Listo', 'Hoy']],
+    ingredientes: ['Masa hojaldrada', 'Canela', 'Pasas', 'Manjar blanco', 'Glaseado'],
+    alergenos: 'gluten, huevo y lácteos'
+  },
+  frutas: {
+    descripcion: 'Masa sablée crocante, crema pastelera de vainilla y fruta de estación con brillo de damasco.',
+    datos: [['Porciones', '8'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Masa sablée', 'Crema pastelera', 'Kiwi', 'Durazno', 'Frambuesas', 'Uvas', 'Brillo de damasco'],
+    alergenos: 'gluten, huevo y lácteos', nota: 'La fruta cambia según la temporada.'
+  },
+  tropical: {
+    descripcion: 'Una base de masa sablée con crema pastelera, coronada con fruta tropical recién cortada.',
+    datos: [['Porciones', '8'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Masa sablée', 'Crema pastelera', 'Plátano', 'Piña', 'Kiwi', 'Fresas', 'Uvas'],
+    alergenos: 'gluten, huevo y lácteos'
+  },
+};
+
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
