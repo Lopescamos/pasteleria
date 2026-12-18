@@ -462,6 +462,26 @@
   </div>
 </aside>
 
+<!-- ventana de detalle del producto -->
+<div class="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+  <div class="pm__backdrop" data-close></div>
+  <article class="pm__panel">
+    <button class="pm__close" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="pm__media"><img class="pm__img" alt=""><span class="pm__badge"></span></div>
+    <div class="pm__body">
+      <p class="lbl pm__cat pm-in"></p>
+      <h3 class="pm__title disp pm-in" id="pm-title"></h3>
+      <p class="pm__desc pm-in"></p>
+      <dl class="pm__facts pm-in"></dl>
+      <h4 class="pm__h pm-in">Ingredientes</h4>
+      <ul class="pm__ing"></ul>
+      <p class="pm__note pm-in"></p>
+      <div class="pm__buy pm-in"><span class="price pm__price"></span><div class="qty pm__qty"></div></div>
+      <a class="more pm__wa pm-in" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-wa"/></svg>Pedir solo esta por WhatsApp</a>
+    </div>
+  </article>
+</div>
+
 <a class="fab" data-wa="general" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab__tip">¿Dudas? Escríbenos</span>
 </a>

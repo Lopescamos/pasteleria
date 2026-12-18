@@ -222,6 +222,113 @@ document.addEventListener('click', e => {
   }
 });
 
+/* =========================================================
+   VENTANA DE DETALLE: la foto crece desde la tarjeta
+   ========================================================= */
+const pm = { el: $('.pm'), id: null, card: null, busy: false };
+const pmPanel = $('.pm__panel', pm.el), pmImg = $('.pm__img', pm.el), pmBack = $('.pm__backdrop', pm.el);
+const PM_EASE = 'cubic-bezier(.22,1,.36,1)';
+function renderPmQty(pop) {
+  const id = pm.id, q = order[id] || 0, box = $('.pm__qty', pm.el);
+  box.innerHTML = q ? stepper(id, q) : `<button class="add" type="button" data-inc="${id}">Agregar al pedido<svg aria-hidden="true"><use href="#i-plus"/></svg></button>`;
+  if (pop) box.firstElementChild.classList.add('pop');
+  const d = DETALLES[id] || {}, n = Math.max(1, q);
+  $('.pm__wa', pm.el).href = waLink(`¡Hola ${NEGOCIO.nombre}! Quiero pedir: ${n} × ${catalog[id].name} (${soles(catalog[id].price * n)}).\n\nNombre:\nFecha de recojo:`);
+}
+function fillPm(card) {
+  const id = card.dataset.id, d = DETALLES[id] || {}, img = $('.ph img', card);
+  pmImg.src = img.currentSrc || img.src;
+  pmImg.alt = img.alt;
+  pmImg.style.objectPosition = img.style.objectPosition || '';
+  $('.pm__badge', pm.el).textContent = d.etiqueta || '';
+  $('.pm__cat', pm.el).textContent = card.closest('.group').querySelector('h3').textContent;
+  const t = $('.pm__title', pm.el);
+  t.innerHTML = $('h4', card).innerHTML;
+  splitText(t);
+  $('.pm__desc', pm.el).textContent = d.descripcion || $('.desc', card).textContent;
+  $('.pm__facts', pm.el).innerHTML = (d.datos || []).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('.pm__ing', pm.el).innerHTML = (d.ingredientes || []).map(x => `<li><i></i>${x}</li>`).join('');
+  $('.pm__h', pm.el).hidden = !(d.ingredientes || []).length;
+  $('.pm__note', pm.el).innerHTML = d.alergenos ? `<b>Contiene:</b> ${d.alergenos}.${d.nota ? ' ' + d.nota : ''}` : (d.nota || '');
+  $('.pm__price', pm.el).textContent = soles(catalog[id].price);
+  renderPmQty();
+}
+/* una copia de la foto vuela de un rectángulo a otro, desenfocándose un poco a medio camino */
+function flyImage(from, to, radiusFrom, radiusTo, src, objPos, reverse) {
+  const g = document.createElement('img');
+  g.className = 'pm-ghost'; g.src = src; g.alt = ''; g.style.objectPosition = objPos || '';
+  document.body.appendChild(g);
+  const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  const a = g.animate([
+    Object.assign(box(from), { borderRadius: radiusFrom, filter: 'blur(0px) saturate(1)', opacity: 1 }),
+    Object.assign(box({ left: (from.left + to.left) / 2, top: (from.top + to.top) / 2 - 20, width: (from.width + to.width) / 2, height: (from.height + to.height) / 2 }),
+      { borderRadius: radiusTo, filter: 'blur(6px) saturate(1.15)', opacity: reverse ? .7 : .85, offset: .45 }),
+    Object.assign(box(to), { borderRadius: radiusTo, filter: 'blur(0px) saturate(1)', opacity: 1 })
+  ], { duration: reverse ? 560 : 820, easing: PM_EASE, fill: 'forwards' });
+  // un temporizador en vez de a.finished: ese aviso puede retrasarse si la pestaña no está pintando
+  return new Promise(res => setTimeout(() => res(g), (reverse ? 560 : 820) + 30));
+}
+function openPm(card) {
+  if (pm.busy || pm.id) return;
+  pm.busy = true; pm.id = card.dataset.id; pm.card = card; pm.opener = document.activeElement;
+  pm.el.classList.toggle('pm--xmas', !!card.closest('.s-xmas'));
+  fillPm(card);
+  pm.el.hidden = false;
+  document.documentElement.classList.add('pm-open');
+  const phImg = $('.ph img', card), from = phImg.getBoundingClientRect(), to = pmImg.getBoundingClientRect();
+  const ins = $$('.pm-in', pm.el).filter(x => !x.hidden), chips = $$('.pm__ing li', pm.el), chars = $$('.pm__title .ch', pm.el);
+  $('.pm__close', pm.el).focus({ preventScroll: true });
+  if (RM) { pm.busy = false; return; }
+  card.classList.add('lifted');
+  pmImg.style.opacity = 0;
+  pmBack.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+  pmPanel.animate([{ opacity: 0, transform: 'translateY(24px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: PM_EASE });
+  ins.forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 320 + i * 60, easing: PM_EASE, fill: 'backwards' }));
+  chars.forEach((c, j) => c.animate([{ opacity: 0, transform: 'translateY(.5em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 380 + Math.min(j, 24) * 26, easing: SPR, fill: 'backwards' }));
+  chips.forEach((c, j) => c.animate([{ opacity: 0, transform: 'translateY(10px) scale(.85)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 620 + j * 55, easing: SPR, fill: 'backwards' }));
+  flyImage(from, to, getComputedStyle(phImg.parentElement).borderRadius, getComputedStyle(pmImg).borderRadius, pmImg.src, pmImg.style.objectPosition)
+    .then(g => {
+      pmImg.style.opacity = '';
+      pmImg.animate([{ filter: 'blur(4px)' }, { filter: 'blur(0px)' }], { duration: 300 });
+      g.remove(); pm.busy = false;
+    });
+}
+function closePm() {
+  if (!pm.id || pm.busy) return;
+  const card = pm.card;
+  const done = () => {
+    pm.el.hidden = true; pm.id = null; pm.card = null; pm.busy = false;
+    card.classList.remove('lifted');
+    document.documentElement.classList.remove('pm-open');
+    const back = pm.opener && pm.opener.closest && pm.opener.closest('.card') ? pm.opener : $('.ph', card);
+    if (back) back.focus({ preventScroll: true });
+  };
+  if (RM) { done(); return; }
+  pm.busy = true;
+  const phImg = $('.ph img', card), to = phImg.getBoundingClientRect(), from = pmImg.getBoundingClientRect();
+  const visible = to.bottom > 0 && to.top < innerHeight && to.width > 0;
+  pmBack.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'ease-in', fill: 'forwards' });
+  pmPanel.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px) scale(.98)' }], { duration: 320, easing: CIN, fill: 'forwards' });
+  if (!visible) { setTimeout(() => { pm.el.getAnimations({ subtree: true }).forEach(a => a.cancel()); done(); }, 480); return; }
+  pmImg.style.opacity = 0;
+  flyImage(from, to, getComputedStyle(pmImg).borderRadius, getComputedStyle(phImg.parentElement).borderRadius, pmImg.src, pmImg.style.objectPosition, true)
+    .then(g => {
+      pm.el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      pmImg.style.opacity = '';
+      done();
+      requestAnimationFrame(() => g.remove());
+    });
+}
+pm.el.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); closePm(); return; }
+  if (e.key !== 'Tab') return;
+  const f = $$('button, a[href], [tabindex]:not([tabindex="-1"])', pmPanel).filter(x => x.offsetParent !== null);
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+cards.forEach(c => { const n = c.dataset.name; $('.ph', c).setAttribute('aria-label', 'Ver detalle de ' + n); });
+
 cards.forEach(c => renderQty(c));
 renderTray();
 
