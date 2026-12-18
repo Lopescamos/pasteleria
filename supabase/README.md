@@ -1,0 +1,71 @@
+# Conectar la página con Supabase
+
+La página sigue en GitHub Pages. Supabase guarda los **productos, la temporada y las fotos**, y la clienta los edita en `/admin` con correo y contraseña.
+
+```
+Visitante ──► página (GitHub Pages) ──► lee Supabase ──► dibuja carta y temporada
+Clienta   ──► /admin (correo + clave) ──► escribe en Supabase (productos, temporada, fotos)
+```
+
+Mientras `js/supabase-config.js` esté vacío, la página usa `contenido.json` y se ve igual que siempre.
+
+## Lo que tienes que configurar (una sola vez)
+
+Los nombres de los menús de Supabase cambian con el tiempo; si alguno no coincide, busca el equivalente.
+
+### 1. Crear el proyecto
+1. Entra a <https://supabase.com> y crea una cuenta gratuita.
+2. **New project**: ponle un nombre (ej. `velma`), elige una región cercana a tus clientes y guarda la contraseña de la base de datos.
+3. Espera a que termine de crearse.
+
+### 2. Crear las tablas, la seguridad y las fotos
+1. **SQL Editor → New query**, pega todo `supabase/schema.sql` y pulsa **Run**.
+2. Otra consulta nueva: pega `supabase/seed.sql` y **Run**. Carga los 13 productos y la temporada que hoy tiene la página.
+
+### 3. Crear el usuario de la clienta
+1. **Authentication → Users → Add user → Create new user**.
+2. Escribe su correo y una contraseña; marca **Auto Confirm User** y crea el usuario.
+3. En **SQL Editor** autoriza ese correo como administrador (cámbialo por el real):
+
+   ```sql
+   insert into public.admins (email) values ('correo-de-ella@gmail.com');
+   ```
+
+   Sin este paso la cuenta puede entrar, pero el servidor no le dejará guardar nada.
+
+### 4. Cerrar el registro público
+**Authentication → Sign In / Providers → Email** (o *Settings*): desactiva **Allow new users to sign up**. Así nadie más puede crear cuentas. (Aunque alguien lo lograra, sin estar en `admins` no puede modificar nada.)
+
+### 5. Copiar las claves a la página
+1. **Project Settings → API** (o *API Keys*).
+2. Copia la **Project URL** y la clave **anon public** (o *publishable*).
+3. Pégalas en `js/supabase-config.js`:
+
+   ```js
+   window.SUPABASE_CONFIG = {
+     url: 'https://TU-PROYECTO.supabase.co',
+     anonKey: 'eyJ…'
+   };
+   ```
+
+   Esa clave es pública por diseño. **Nunca** pongas la `service_role` ni la `secret` en el código.
+
+### 6. (Recomendado) Dirección del sitio
+**Authentication → URL Configuration → Site URL**: la dirección de tu GitHub Pages. No hace falta para entrar con correo y contraseña, pero evita sorpresas si luego activas recuperación de contraseña por correo.
+
+### 7. Publicar y probar
+1. Sube el cambio a GitHub (el sitio se republica en uno o dos minutos).
+2. Abre `https://tu-sitio/admin/`, entra con el correo y la contraseña de ella.
+3. Cambia un precio, recarga la página pública y comprueba que se actualizó.
+
+## Qué no hay que configurar
+- **CORS**: Supabase acepta peticiones desde cualquier origen por defecto.
+- **Bucket de fotos**: lo crea `schema.sql` (`imagenes`, público, 5 MB, JPG/PNG/WebP/SVG).
+- **Servidor propio**: no hay ninguno.
+
+## Cosas a tener en cuenta
+- **Copia de respaldo**: si Supabase no responde en 4,5 s, la página usa la última copia guardada en el navegador y, si no hay, `contenido.json` (el catálogo original). Ese archivo no se actualiza solo.
+- **Proyecto en pausa**: el plan gratuito puede pausar los proyectos sin actividad durante un tiempo (confirma la política vigente). Se reactiva con un clic en el panel de Supabase, y mientras tanto la página muestra el respaldo.
+- **Olvidó la contraseña**: ella puede cambiarla en la pestaña *Cuenta* del panel; si la perdió del todo, la restableces tú en *Authentication → Users*.
+- **Posicionamiento en Google**: al dibujarse con JavaScript, los productos se indexan peor. Para una pastelería local suele bastar.
+- **Fotos**: el panel las achica a 1280 px de ancho antes de subirlas. La guirnalda (1440×160) y el adorno (160×160) se ajustan solas a su medida.
