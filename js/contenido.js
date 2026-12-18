@@ -1,5 +1,5 @@
 /* =========================================================
-   Contenido editable: productos y temporada.
+   Contenido editable: productos y temporadas.
    1) Pide los datos a Supabase (si js/supabase-config.js está rellenado).
    2) Si falla o tarda, usa la última copia guardada y, si no hay, contenido.json.
    3) Dibuja la carta y la temporada y, al final, carga app.js.
@@ -7,14 +7,14 @@
 (function () {
   'use strict';
   const cfg = window.SUPABASE_CONFIG || {};
-  const CACHE = 'velma-contenido-v1';
+  const CACHE = 'velma-contenido-v2';
   const TIMEOUT = 4500;
 
   const q = (s, r = document) => r.querySelector(s);
   const qa = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const soles = n => 'S/ ' + Number(n).toFixed(2);
-  const hoy = () => new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD en hora local
+  const T = window.VELMA_TEMPORADAS; // diseños y fechas: js/temporadas.js
 
   /* ---------- obtener los datos ---------- */
   async function pedir(url, headers) {
@@ -30,11 +30,11 @@
   async function desdeSupabase() {
     const h = { apikey: cfg.anonKey, Accept: 'application/json' };
     const base = cfg.url.replace(/\/+$/, '') + '/rest/v1/';
-    const [productos, temp] = await Promise.all([
+    const [productos, temporadas] = await Promise.all([
       pedir(base + 'productos?select=*&activo=eq.true&order=orden.asc', h),
-      pedir(base + 'temporada?select=*&id=eq.1', h)
+      pedir(base + 'temporadas?select=*', h)
     ]);
-    return { productos, temporada: temp[0] || null };
+    return { productos, temporadas };
   }
 
   async function obtener() {
@@ -135,23 +135,19 @@
   }
 
   /* ---------- temporada ---------- */
-  function temporadaVigente(t) {
-    if (!t || !t.activa) return false;
-    const d = hoy();
-    return (!t.fecha_inicio || d >= t.fecha_inicio) && (!t.fecha_fin || d <= t.fecha_fin);
+  /* /?temporada=san-valentin muestra esa temporada aunque esté apagada (botón “Vista previa” del panel) */
+  const previa = new URLSearchParams(location.search).get('temporada');
+  function avisoPrevia(t) {
+    const a = document.createElement('div');
+    a.className = 'previa';
+    a.textContent = 'Vista previa de ' + t.nombre_menu + ' · tus clientes no la ven así';
+    document.body.appendChild(a);
   }
-
-  function mezcla(hex, con, pct) { // pct = % del color original
-    const n = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-    const a = n(hex), b = n(con);
-    return '#' + a.map((v, i) => Math.round(v * pct / 100 + b[i] * (100 - pct) / 100).toString(16).padStart(2, '0')).join('');
-  }
-  const hexOk = c => typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c);
 
   function quitarTemporada() {
-    const escena = q('#navidad');
+    const escena = q('#temporada');
     if (escena) escena.remove();
-    qa('a[href="#navidad"]').forEach(a => a.closest('li') ? a.closest('li').remove() : a.remove());
+    qa('a[href="#temporada"]').forEach(a => a.closest('li') ? a.closest('li').remove() : a.remove());
     qa('.dots button').forEach(b => {
       if (q('span', b) && q('span', b).hasAttribute('data-temp-menu')) {
         const regla = b.nextElementSibling;
@@ -187,37 +183,36 @@
     const h2 = q('[data-temp="titulo"]');
     if (h2) h2.innerHTML = esc(t.titulo) + (t.titulo_em ? `<br><em>${esc(t.titulo_em)}</em>` : '');
     // la carta invita a seguir bajando hacia la temporada
-    const et = t.etiqueta || '', destino = /^edici[oó]n/i.test(et) ? 'la ' + et[0].toLowerCase() + et.slice(1) : (t.nombre_menu || 'la temporada');
+    const et = t.etiqueta || '', destino = /^edici[oó]n/i.test(et) ? 'la ' + et[0].toLowerCase() + et.slice(1) : /^especial/i.test(et) ? 'el ' + et[0].toLowerCase() + et.slice(1) : (t.nombre_menu || 'la temporada');
     const carta = q('#carta');
     if (carta) { carta.dataset.next = 'ver ' + destino; txt('#carta .next-hint > span:not(.bar)', 'Sigue bajando para ver ' + destino); }
     const gar = q('.xmas-garland'), ado = q('.xmas-ornament');
-    if (gar && t.guirnalda_url) gar.src = t.guirnalda_url;
-    if (ado && t.adorno_url) ado.src = t.adorno_url;
-    const s = document.documentElement.style;
-    if (hexOk(t.color_principal)) s.setProperty('--xm-main', t.color_principal);
-    if (hexOk(t.color_acento)) s.setProperty('--xm-accent', t.color_acento);
-    if (hexOk(t.color_fondo)) {
-      s.setProperty('--xm-bg', t.color_fondo);
-      s.setProperty('--xm-bg2', mezcla(t.color_fondo, '#000000', 78));
-      s.setProperty('--xm-bg3', mezcla(t.color_fondo, '#000000', 55));
-      s.setProperty('--xm-dark', mezcla(t.color_fondo, '#000000', 60));
-    }
+    if (gar) gar.src = t.guirnalda_url || T.imagen(t.diseno, 'guirnalda');
+    if (ado) ado.src = t.adorno_url || T.imagen(t.diseno, 'adorno');
+    const c = T.colores(t), d = T.diseno(t.diseno), poner = (k, v) => document.documentElement.style.setProperty('--xm-' + k, v);
+    poner('main', c.principal); poner('accent', c.acento); poner('bg', c.fondo);
+    poner('bg2', T.mezcla(c.fondo, '#000000', 78)); poner('bg3', T.mezcla(c.fondo, '#000000', 55)); poner('dark', T.mezcla(c.fondo, '#000000', 60));
+    c.tarjetas.forEach((x, i) => poner('c' + (i + 1), x));
+    if (d.cae && d.cae !== '❄') poner('cae', T.mezcla(c.acento, '#FFFFFF', 70));
+    window.VELMA_TEMPORADA = { cae: t.animacion === false ? '' : d.cae, campana: !!d.campana && t.animacion !== false };
   }
 
   /* ---------- arranque ---------- */
   function cargarApp() {
     const s = document.createElement('script');
-    s.src = 'app.js?v=8';
+    s.src = 'app.js?v=9';
     document.body.appendChild(s);
   }
 
   obtener().then(datos => {
     const productos = (datos.productos || []).filter(p => p.activo !== false);
-    const temporada = datos.temporada;
-    const hayTemporada = temporadaVigente(temporada);
-    const visibles = productos.filter(p => p.seccion !== 'temporada' || hayTemporada);
+    const conProductos = id => productos.some(p => p.temporada_id === id);
+    const vista = previa && (datos.temporadas || []).find(t => t.id === previa);
+    const temporada = vista || T.elegir(datos.temporadas, conProductos);
+    const visibles = productos.filter(p => p.seccion !== 'temporada' || (temporada && p.temporada_id === temporada.id));
 
-    if (hayTemporada) dibujarTemporada(temporada); else quitarTemporada();
+    if (temporada) dibujarTemporada(temporada); else quitarTemporada();
+    if (vista) avisoPrevia(vista);
     dibujarGrupos(visibles);
     prepararDetalles(visibles);
   }).catch(err => {

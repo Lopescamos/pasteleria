@@ -291,10 +291,12 @@ function tweenXmas(to, ms) {
   xmasRaf = requestAnimationFrame(step);
 }
 
+/* lo que cae de fondo y la campanita dependen del diseño de la temporada (js/temporadas.js) */
+const TEMP = window.VELMA_TEMPORADA || { cae: '❄', campana: true };
 function spawnFlake() {
   const f = document.createElement('span');
   f.className = 'flake';
-  f.textContent = '❄';
+  f.textContent = TEMP.cae + '\uFE0E'; // siempre como texto, nunca como emoji
   f.style.left = (Math.random() * 100).toFixed(1) + '%';
   f.style.fontSize = (6 + Math.random() * 11).toFixed(1) + 'px';
   f.style.opacity = (.5 + Math.random() * .4).toFixed(2);
@@ -304,7 +306,7 @@ function spawnFlake() {
   setTimeout(() => f.remove(), 14000);
 }
 function startSnow() {
-  if (flakesOn || RM || document.hidden) return;
+  if (flakesOn || RM || document.hidden || !TEMP.cae) return;
   flakesOn = true;
   for (let i = 0; i < 14; i++) setTimeout(() => flakesOn && spawnFlake(), i * 110);
   snowTimer = setInterval(spawnFlake, 450);
@@ -317,7 +319,7 @@ function stopSnow() {
 /* campanita breve sintetizada (sin archivo de audio): fácil de cortar al instante */
 let actx = null, chimeNodes = [];
 function chime() {
-  if (RM) return;
+  if (RM || !TEMP.campana) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();

@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- piezas comunes ---------- */
 .stage{position:relative;z-index:1}
-.nav{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 20px;color:var(--fg);background:color-mix(in srgb,rgba(255,246,239,.82) calc((1 - var(--xmas,0)) * 100%),rgba(15,43,33,.82) calc(var(--xmas,0) * 100%));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 20px;color:var(--fg);background:color-mix(in srgb,rgba(255,246,239,.82) calc((1 - var(--xmas,0)) * 100%),color-mix(in srgb,var(--xm-bg3,#0F2B21) 82%,transparent) calc(var(--xmas,0) * 100%));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:26px;letter-spacing:-.02em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
 .logo svg{width:34px;height:34px;flex:none}
 .links{order:3;flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    Fondo, círculos, nav y textos se mezclan con esa variable, así nada cambia de golpe. */
 .s-xmas{
   position:relative;padding-top:150px;
-  --rose:#EADFC2;--rose-deep:var(--xm-main,#2F6B4F);--pistachio:#BCD3BE;--butter:#F2E2B5;--lavender:#D3E4E1;--peach:#FBF6EE;
+  --rose:var(--xm-c1,#EADFC2);--rose-deep:var(--xm-main,#2F6B4F);--pistachio:var(--xm-c2,#BCD3BE);--butter:var(--xm-c3,#F2E2B5);--lavender:var(--xm-c4,#D3E4E1);--peach:#FBF6EE;
   --xline:color-mix(in srgb,var(--line) calc((1 - var(--xmas,0)) * 100%),rgba(251,246,238,.3) calc(var(--xmas,0) * 100%));
   color:var(--fg)
 }
@@ -219,9 +219,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .s-xmas .ghost{-webkit-text-stroke-color:color-mix(in srgb,rgba(217,106,140,.4) calc((1 - var(--xmas,0)) * 100%),rgba(255,255,255,.12) calc(var(--xmas,0) * 100%))}
 
 /* tarjetas: mismas que La carta, con paleta navideña (champagne, salvia, marfil, hielo) */
-.s-xmas .card{color:var(--ink)}
+.s-xmas .card,.s-xmas .note{color:var(--ink)}
 .s-xmas .card .cb h4 em{color:var(--rose-deep)}
-.s-xmas .card.card--feature{background:linear-gradient(140deg,#FBF6EE 0%,#F2E2B5 100%)}
+.s-xmas .card.card--feature{background:linear-gradient(140deg,#FBF6EE 0%,var(--butter) 100%)}
 
 /* producto estrella */
 .card--feature{position:relative;display:grid;grid-template-columns:1fr;padding:12px 12px 22px;border-radius:32px}
@@ -259,12 +259,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* copos de nieve: se encienden/apagan por JS solo mientras esta escena está activa */
 .snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
-.flake{position:absolute;top:-8%;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3);animation:xmas-fall linear infinite,xmas-sway ease-in-out infinite alternate}
+.flake{position:absolute;top:-8%;color:var(--xm-cae,#fff);text-shadow:0 1px 3px rgba(0,0,0,.3);animation:xmas-fall linear infinite,xmas-sway ease-in-out infinite alternate}
 @keyframes xmas-fall{from{top:-8%}to{top:108%}}
 @keyframes xmas-sway{from{transform:translateX(-14px) rotate(-10deg)}to{transform:translateX(14px) rotate(10deg)}}
 
+/* aviso de la vista previa del panel */
+.previa{position:fixed;left:50%;bottom:16px;z-index:60;transform:translateX(-50%);width:max-content;max-width:calc(100% - 110px);padding:10px 18px;border-radius:99px;background:#FBE7A6;color:#3A1F2B;font-size:13px;font-weight:600;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+body.has-order .previa{bottom:84px}
+
 /* el modal de un producto navideño usa la misma paleta */
-.pm--xmas{--rose:#EADFC2;--pistachio:#BCD3BE;--butter:#F2E2B5;--lavender:#D3E4E1;--rose-deep:var(--xm-main,#2F6B4F)}
+.pm--xmas{--rose:var(--xm-c1,#EADFC2);--pistachio:var(--xm-c2,#BCD3BE);--butter:var(--xm-c3,#F2E2B5);--lavender:var(--xm-c4,#D3E4E1);--rose-deep:var(--xm-main,#2F6B4F)}
 
 /* visítanos */
 .addr{margin-top:22px;font-family:var(--f-display);font-size:24px;line-height:1.2;font-variation-settings:"opsz" 144,"SOFT" 100}
@@ -397,7 +401,7 @@ body.has-order .fab{bottom:80px}
   .dots{display:flex;position:absolute;right:calc(26 * var(--u));top:50%;transform:translateY(-50%);z-index:20;flex-direction:column;align-items:center;gap:calc(8 * var(--u))}
   .dots button{position:relative;width:max(26px,calc(30 * var(--u)));height:max(26px,calc(30 * var(--u)));border-radius:50%;font-family:var(--f-display);font-style:italic;font-size:max(12px,calc(14 * var(--u)));color:var(--fg-soft);transition:background .3s,color .3s,transform .4s var(--spring)}
   .dots button:hover{transform:scale(1.12)}
-  .dots button[aria-current="true"]{background:var(--fg);color:color-mix(in srgb,var(--cream) calc((1 - var(--xmas,0)) * 100%),#17392D calc(var(--xmas,0) * 100%))}
+  .dots button[aria-current="true"]{background:var(--fg);color:color-mix(in srgb,var(--cream) calc((1 - var(--xmas,0)) * 100%),var(--xm-bg2,#17392D) calc(var(--xmas,0) * 100%))}
   .dots button span{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);padding:5px 10px;border-radius:99px;background:var(--ink);color:var(--cream);font-family:var(--f-text);font-style:normal;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .4s var(--spring)}
   .dots button:hover span{opacity:1;transform:translate(0,-50%)}
   .dots .rule{width:1px;height:calc(18 * var(--u));background:color-mix(in srgb,var(--fg) 22%,transparent)}
