@@ -161,6 +161,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .next-hint .arrow{width:22px;height:22px;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 
+/* cómo encargar */
+.steps{display:grid;gap:16px;margin-top:34px}
+.stp{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 20px;padding:22px 22px 24px;border-radius:26px;background:var(--rose);overflow:hidden}
+.stp:nth-child(2){background:var(--pistachio)}
+.stp:nth-child(3){background:var(--butter)}
+.stp .big{grid-row:span 2;font-family:var(--f-display);font-style:italic;font-weight:300;font-size:76px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--ink);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+.stp h3{font-family:var(--f-display);font-weight:500;font-size:26px;letter-spacing:-.02em;font-variation-settings:"opsz" 144,"SOFT" 100}
+.stp p{font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.stp .ico{position:absolute;right:18px;top:18px;width:38px;height:38px;opacity:.75}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.6);border:1px solid var(--line);font-size:13px;font-weight:500}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--rose-deep)}
+
 /* ---------- navidad (temporada) ---------- */
 /* --xmas (0→1) lo mueve app.js: sube con la escena (escritorio) o con el scroll (móvil).
    Fondo, círculos, nav y textos se mezclan con esa variable, así nada cambia de golpe. */
