@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velma · Pastelería</title>
+<meta name="description" content="Tortas por encargo y dulces del día. Arma tu pedido en la carta y envíalo directo a nuestro WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velma · Pastelería">
+<meta property="og:description" content="Tortas por encargo y dulces del día. Pide por WhatsApp.">
+<meta property="og:image" content="img/torta-cumpleanos.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFF6EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=7">
+</head>
+<body>
+<a class="skip" href="#carta">Ir a la carta</a>
+
+<!-- iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 12 12"><path d="M6 1v10M2 7l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 20 20"><path d="M4 6.5h12l-1 11H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8V5.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 14 14"><path d="M7 13s4.5-4.2 4.5-7.4A4.5 4.5 0 0 0 2.5 5.6C2.5 8.8 7 13 7 13z" fill="currentColor"/><circle cx="7" cy="5.7" r="1.6" fill="#3A1F2B"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14.5 3c.3 2.4 1.8 3.9 4.2 4.1v3a7 7 0 0 1-4.1-1.3v5.9a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.4V3z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="tint"></div>
+  <div class="xmas-wash"></div>
+  <div class="blobs"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span></div>
+  <div class="grain"></div>
+</div>
+
+<div class="stage pre">
+<div class="frame">
+
+  <header class="nav">
+    <a class="logo" href="#inicio" data-go="0" aria-label="Velma, inicio">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#F6C3D1"/>
+        <circle cx="20" cy="9.6" r="3" fill="#D96A8C"/>
+        <path d="M20 6.8c.6-1.8 1.9-2.8 3.4-3.2" stroke="#3A1F2B" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M10.5 22.5c0-5.2 4.3-9.4 9.5-9.4s9.5 4.2 9.5 9.4z" fill="#3A1F2B"/>
+        <path d="M10.5 22.5c1.6 1.8 3.2 1.8 4.8 0s3.2-1.8 4.7 0 3.2 1.8 4.8 0 3.1-1.8 4.7 0" stroke="#FFF6EF" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M11.5 25.5h17l-1.6 6.4h-13.8z" fill="#3A1F2B"/>
+      </svg>
+      <span class="brand-name">Velma</span>
+    </a>
+    <ul class="links">
+      <li><a href="#inicio" data-go="0" aria-current="true">Inicio</a></li>
+      <li><a href="#carta" data-go="1">Carta</a></li>
+      <li><a href="#navidad" data-go="2">Navidad</a></li>
+      <li><a href="#como-pedir" data-go="3">Cómo pedir</a></li>
+      <li><a href="#obrador" data-go="4">Nosotros</a></li>
+      <li><a href="#visitanos" data-go="5">Visítanos</a></li>
+    </ul>
+    <a class="pill pill--sm pill--wa" data-wa="general" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir<span class="xs-hide"> por WhatsApp</span></span></a>
+  </header>
+
+  <div class="glyphs" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1Q9 7 15 8Q9 9 8 15Q7 9 1 8Q7 7 8 1z"/></svg>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 14S2 10.2 2 6.2A3 3 0 0 1 8 4.6a3 3 0 0 1 6 1.6C14 10.2 8 14 8 14z"/></svg>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="5" cy="11" r="2.6"/><circle cx="11" cy="11.6" r="2.6"/><path d="M5 8.4C6 5 8 3 11.5 1.8M11 9C10.6 6 10.8 4 11.5 1.8"/></svg>
+    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="2.8" r="1.3"/><circle cx="13.2" cy="8" r="1.3"/><circle cx="8" cy="13.2" r="1.3"/><circle cx="2.8" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/></svg>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 9.5h10L11.6 14H4.4z"/><path d="M3 9.5C3 6 5.2 3.6 8 3.6s5 2.4 5 5.9"/></svg>
+  </div>
+
+  <nav class="dots" aria-label="Secciones">
+    <button type="button" data-go="0" aria-current="true">1<span>Inicio</span></button><i class="rule" aria-hidden="true"></i>
+    <button type="button" data-go="1">2<span>La carta</span></button><i class="rule" aria-hidden="true"></i>
+    <button type="button" data-go="2">3<span>Navidad</span></button><i class="rule" aria-hidden="true"></i>
+    <button type="button" data-go="3">4<span>Cómo pedir</span></button><i class="rule" aria-hidden="true"></i>
+    <button type="button" data-go="4">5<span>El obrador</span></button><i class="rule" aria-hidden="true"></i>
+    <button type="button" data-go="5">6<span>Visítanos</span></button>
+  </nav>
+
+  <div class="push" aria-hidden="true"><span class="push__t">Sigue bajando</span><span class="bar"><i></i></span></div>
+
+  <main>
+  <!-- ================= 0 · INICIO ================= -->
+  <section class="scene s-hero on" id="inicio" data-tint="#FFF6EF" aria-labelledby="t-inicio">
+    <h1 class="h1 disp ui pos" id="t-inicio">
+      <span class="mask"><span>Horneamos</span></span>
+      <span class="mask"><span><em>pequeñas</em> alegrías</span></span>
+      <span class="mask"><span>cada mañana.</span></span>
+    </h1>
+    <p class="script ui pos" aria-hidden="true">hecho a mano</p>
+
+    <div class="intro ui pos">
+      <p>Tortas enteras por encargo y una vitrina que cambia cada mañana. Arma tu pedido en la carta y te llega directo a nuestro WhatsApp.</p>
+      <a class="more" href="#carta" data-go="1">Ver la carta<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+
+    <div class="media">
+      <figure class="arch ui pos">
+        <img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada de frambuesa" fetchpriority="high" decoding="async" style="object-position:30% 50%">
+        <figcaption class="sticker"><span>Cupcake<span class="xs-hide"> de frambuesa</span></span> <b>S/ 7.90</b></figcaption>
+      </figure>
+      <div class="circle ui pos">
+        <img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" decoding="async">
+      </div>
+      <div class="badge ui pos" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="58" fill="#FBE7A6"/>
+          <g class="ring">
+            <path id="ring1" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/>
+            <text><textPath href="#ring1" textLength="268">HECHO A MANO ✦ TORTAS POR ENCARGO ✦</textPath></text>
+          </g>
+          <path d="M60 44q2 14 16 16q-14 2-16 16q-2-14-16-16q14-2 16-16z" fill="#D96A8C"/>
+        </svg>
+      </div>
+    </div>
+
+    <ul class="caps ui pos">
+      <li class="mi"><span class="num">01</span><span class="txt"><strong>Tortas por encargo</strong>con 48 h de aviso</span></li>
+      <li class="mi"><span class="num">02</span><span class="txt"><strong>Pedidos por WhatsApp</strong>te respondemos en el día</span></li>
+      <li class="mi"><span class="num">03</span><span class="txt"><strong>Recojo en tienda</strong>en cajas listas</span></li>
+    </ul>
+
+    <div class="wordwrap ui pos" aria-hidden="true">
+      <div class="word"><i>V</i><i>e</i><i>l</i><i>m</i><i>a</i></div>
+    </div>
+  </section>
+
+  <!-- ================= 1 · LA CARTA (scroll propio) ================= -->
+  <section class="scene s-menu" id="carta" data-tint="#FCE9EE" data-prev="volver al inicio" data-next="ver la edición navideña" aria-labelledby="t-carta">
+    <div class="scroller" tabindex="-1">
+      <div class="menu-head ui">
+        <div>
+          <p class="lbl">La carta</p>
+          <h2 class="h2 disp split" id="t-carta">Nuestra <em>carta</em></h2>
+        </div>
+        <div>
+          <p class="para">Agrega lo que quieras y envía el pedido por WhatsApp. Las tortas enteras se encargan con 48 horas de aviso; lo del mostrador sale cada mañana.</p>
+          <nav class="chips" aria-label="Categorías">
+            <a class="chip" href="#g-tortas">Tortas enteras</a>
+            <a class="chip" href="#g-mostrador">Del mostrador</a>
+            <a class="chip" href="#g-tartas">Tartas</a>
+          </nav>
+        </div>
+      </div>
+
+      <section class="group" id="g-tortas" aria-labelledby="gt1">
+        <div class="group-head ui"><span class="num">01</span><h3 id="gt1">Tortas enteras</h3><span class="note">Con 48 h de aviso</span></div>
+        <div class="grid">
+          <article class="card ui" data-id="fudge" data-name="Torta de chocolate y fudge" data-price="92.50">
+            <button class="ph" type="button" data-open><img src="img/torta-chocolate.jpg" width="960" height="653" alt="Porción de torta en capas con cacao y salsa de chocolate" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Chocolate <em>y fudge</em></h4><p class="desc">Bizcocho húmedo, fudge y cacao amargo. 12 porciones.</p><div class="buy"><span class="price">S/ 92.50</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="rosas" data-name="Torta de rosas" data-price="110.00">
+            <button class="ph" type="button" data-open><img src="img/torta-cumpleanos.jpg" width="1280" height="869" alt="Torta cubierta de rosas de crema en tonos pastel" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Torta <em>de rosas</em></h4><p class="desc">Vainilla y crema batida, decorada a mano. Ideal para cumpleaños.</p><div class="buy"><span class="price">S/ 110.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="moka" data-name="Torta moka" data-price="85.00">
+            <button class="ph" type="button" data-open><img src="img/torta-cremino.jpg" width="1280" height="1195" alt="Porción de torta de chocolate con crema de café" loading="lazy" decoding="async" style="object-position:50% 80%"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Torta <em>moka</em></h4><p class="desc">Bizcocho de cacao y crema de café. 10 porciones.</p><div class="buy"><span class="price">S/ 85.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="avellana" data-name="Torta de avellana" data-price="88.90">
+            <button class="ph" type="button" data-open><img src="img/torta-chocolate-entera.jpg" width="1280" height="956" alt="Porción de torta de avellana con cobertura de chocolate" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Choco <em>avellana</em></h4><p class="desc">Bizcocho de avellana, relleno de praliné y cobertura de chocolate.</p><div class="buy"><span class="price">S/ 88.90</span><div class="qty"></div></div></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="groups-pair">
+        <section class="group" id="g-mostrador" aria-labelledby="gt2">
+          <div class="group-head ui"><span class="num">02</span><h3 id="gt2">Del mostrador</h3><span class="note">Cada mañana</span></div>
+          <div class="grid">
+            <article class="card ui" data-id="cupcake" data-name="Cupcake de frambuesa" data-price="7.90">
+              <button class="ph" type="button" data-open><img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada de frambuesa" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Cupcake <em>frambuesa</em></h4><p class="desc">Vainilla con crema de frambuesa.</p><div class="buy"><span class="price">S/ 7.90</span><div class="qty"></div></div></div>
+            </article>
+            <article class="card ui" data-id="caracola" data-name="Caracolas y empanadas dulces" data-price="5.50">
+              <button class="ph" type="button" data-open><img src="img/vitrina.jpg" width="1280" height="889" alt="Plato con caracolas de canela y empanadas dulces" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Caracolas <em>y dulces</em></h4><p class="desc">Canela, pasas y manjar. Precio por unidad.</p><div class="buy"><span class="price">S/ 5.50</span><div class="qty"></div></div></div>
+            </article>
+          </div>
+        </section>
+        <section class="group" id="g-tartas" aria-labelledby="gt3">
+          <div class="group-head ui"><span class="num">03</span><h3 id="gt3">Tartas</h3><span class="note">Con 48 h de aviso</span></div>
+          <div class="grid">
+            <article class="card ui" data-id="frutas" data-name="Tarta de frutas" data-price="84.50">
+              <button class="ph" type="button" data-open><img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Tarta <em>de frutas</em></h4><p class="desc">Crema pastelera y fruta de estación. 8 porciones.</p><div class="buy"><span class="price">S/ 84.50</span><div class="qty"></div></div></div>
+            </article>
+            <article class="card ui" data-id="tropical" data-name="Tarta tropical" data-price="79.00">
+              <button class="ph" type="button" data-open><img src="img/tarta-frutas-2.jpg" width="1280" height="1238" alt="Tarta con plátano, kiwi, piña, fresas y uvas" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+              <div class="cb"><h4>Tarta <em>tropical</em></h4><p class="desc">Plátano, piña, kiwi y fresas sobre masa sablée.</p><div class="buy"><span class="price">S/ 79.00</span><div class="qty"></div></div></div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="next-hint" aria-hidden="true">
+        <strong>¿Ya elegiste?</strong>
+        <span>Sigue bajando para ver la edición navideña</span>
+        <svg class="arrow"><use href="#i-down"/></svg>
+        <span class="bar"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · NAVIDAD (temporada) =================
+       Decoraciones intercambiables por temporada (mismo tamaño, solo cambia el archivo):
+         - img/guirnalda.svg  →  banner superior (1440×160)
+         - img/adorno.svg     →  cuadrado (160×160)
+       Los productos usan el mismo sistema que La carta (data-id, modal, pedido por WhatsApp). -->
+  <section class="scene s-xmas" id="navidad" data-tint="#FFF6EF" data-prev="volver a la carta" data-next="ver cómo pedir" aria-labelledby="t-xmas">
+    <div class="ghost ui" aria-hidden="true">navidad</div>
+    <img class="xmas-garland" src="img/guirnalda.svg" width="1440" height="160" alt="" aria-hidden="true">
+    <img class="xmas-ornament" src="img/adorno.svg" width="160" height="160" alt="" aria-hidden="true">
+
+    <div class="scroller" tabindex="-1">
+      <div class="menu-head ui">
+        <div>
+          <p class="lbl">Edición navideña</p>
+          <h2 class="h2 disp split" id="t-xmas">Endulza tu<br><em>Navidad</em></h2>
+        </div>
+        <div>
+          <p class="para">Tortas, panetón y postres para compartir en familia. Agrégalos a tu pedido igual que el resto de la carta; las tortas navideñas se encargan con anticipación.</p>
+          <nav class="chips" aria-label="Secciones navideñas">
+            <a class="chip" href="#g-vendido">Lo más vendido</a>
+            <a class="chip" href="#g-mesa">Más para tu mesa</a>
+          </nav>
+        </div>
+      </div>
+
+      <section class="group" id="g-vendido" aria-labelledby="gx1">
+        <div class="group-head ui"><span class="num">01</span><h3 id="gx1">Lo más vendido</h3><span class="note">Edición limitada</span></div>
+        <article class="card card--feature ui" data-id="x-paneton" data-name="Panetón de la casa" data-price="65.00">
+          <button class="ph" type="button" data-open><img src="img/torta-chocolate-entera.jpg" width="1280" height="956" alt="Panetón artesanal de la casa, listo para la cena de Navidad" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+          <div class="cb">
+            <p class="kicker">Especial de temporada</p>
+            <h4>Panetón <em>de la casa</em></h4>
+            <p class="desc">Masa madre con fruta confitada, cáscara de naranja y mantequilla real, en cajita navideña lista para regalar.</p>
+            <ul class="feat-facts">
+              <li><b>1 kg</b><span>Peso</span></li>
+              <li><b>10</b><span>Porciones</span></li>
+              <li><b>48 h</b><span>Aviso</span></li>
+            </ul>
+            <div class="buy"><span class="price">S/ 65.00</span><div class="qty"></div></div>
+          </div>
+          <div class="feat-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="58" fill="#E5B96B"/>
+              <g class="ring">
+                <path id="ring4" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/>
+                <text><textPath href="#ring4" textLength="268">MÁS VENDIDO ✦ EDICIÓN LIMITADA ✦</textPath></text>
+              </g>
+              <path d="M60 44q2 14 16 16q-14 2-16 16q-2-14-16-16q14-2 16-16z" fill="#1E3B2F"/>
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <section class="group" id="g-mesa" aria-labelledby="gx2">
+        <div class="group-head ui"><span class="num">02</span><h3 id="gx2">Más para tu mesa</h3><span class="note">Con 48 h de aviso</span></div>
+        <div class="grid">
+          <article class="card ui" data-id="x-moka" data-name="Torta moka de Nochebuena" data-price="90.00">
+            <button class="ph" type="button" data-open><img src="img/torta-cremino.jpg" width="1280" height="1195" alt="Porción de torta moka con crema de café" loading="lazy" decoding="async" style="object-position:50% 80%"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Moka <em>de Nochebuena</em></h4><p class="desc">Bizcocho de cacao, crema de café y un toque de canela. 10 porciones.</p><div class="buy"><span class="price">S/ 90.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="x-frutas" data-name="Tarta festiva de frutas" data-price="88.00">
+            <button class="ph" type="button" data-open><img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Tarta <em>festiva</em></h4><p class="desc">Crema pastelera y fruta fresca sobre masa sablée. 8 porciones.</p><div class="buy"><span class="price">S/ 88.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="x-cupcakes" data-name="Cupcakes de Nochebuena (x6)" data-price="42.00">
+            <button class="ph" type="button" data-open><img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada" loading="lazy" decoding="async" style="object-position:30% 50%"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Cupcakes <em>x6</em></h4><p class="desc">Caja de seis, decorados para la cena. Ideales para regalar.</p><div class="buy"><span class="price">S/ 42.00</span><div class="qty"></div></div></div>
+          </article>
+          <article class="card ui" data-id="x-canela" data-name="Caracolas de canela (x8)" data-price="36.00">
+            <button class="ph" type="button" data-open><img src="img/vitrina.jpg" width="1280" height="889" alt="Plato con caracolas de canela" loading="lazy" decoding="async"><span class="ph__hint">Ver detalle</span></button>
+            <div class="cb"><h4>Caracolas <em>de canela</em></h4><p class="desc">Canela, pasas y glaseado. Caja de ocho unidades.</p><div class="buy"><span class="price">S/ 36.00</span><div class="qty"></div></div></div>
+          </article>
+        </div>
+      </section>
+
+      <div class="next-hint" aria-hidden="true">
+        <strong>¿Listo para encargar?</strong>
+        <span>Sigue bajando para ver cómo pedir</span>
+        <svg class="arrow"><use href="#i-down"/></svg>
+        <span class="bar"><i></i></span>
+      </div>
+    </div>
+
+    <div class="snow" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= 3 · CÓMO PEDIR ================= -->
+  <section class="scene s-how" id="como-pedir" data-tint="#EEF6EC" aria-labelledby="t-how">
+    <p class="lbl ui pos">Cómo pedir</p>
+    <h2 class="h2 disp split ui pos" id="t-how">Así de<br><em>fácil</em></h2>
+    <p class="para ui pos">Sin formularios ni cuentas: el botón arma el mensaje con tu pedido y nos llega directo a WhatsApp. Te respondemos en el día.</p>
+    <div class="row ui pos">
+      <a class="pill" href="#carta" data-go="1">Empezar mi pedido<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="more" data-wa="duda" href="#" target="_blank" rel="noopener">Tengo una duda</a>
+    </div>
+    <div class="tags ui pos">
+      <span class="tag"><i></i>Tortas enteras: 48 h de aviso</span>
+      <span class="tag"><i></i>Recojo en tienda</span>
+      <span class="tag"><i></i>Pago al confirmar</span>
+    </div>
+    <ol class="steps pos">
+      <li class="stp ui">
+        <span class="big">01</span><h3>Elige en la carta</h3><p>Agrega tortas y dulces con el botón “Agregar”. Tu pedido se guarda abajo.</p>
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 15h24l-2 18H10z" stroke-linejoin="round"/><path d="M14 15v-3a6 6 0 0 1 12 0v3" stroke-linecap="round"/></svg>
+      </li>
+      <li class="stp ui">
+        <span class="big">02</span><h3>Envíalo por WhatsApp</h3><p>El mensaje sale listo con productos, cantidades y total. Solo agrega tu nombre y la fecha.</p>
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+      </li>
+      <li class="stp ui">
+        <span class="big">03</span><h3>Confirmamos y recoges</h3><p>Te confirmamos la fecha y el pago. Tu pedido te espera en el mostrador, en caja lista.</p>
+        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 16h26v16H7z" stroke-linejoin="round"/><path d="M7 16l4-7h18l4 7M20 9v23" stroke-linejoin="round"/></svg>
+      </li>
+    </ol>
+    <div class="ghost ui" aria-hidden="true">fácil</div>
+  </section>
+
+  <!-- ================= 4 · EL OBRADOR ================= -->
+  <section class="scene s-obr" id="obrador" data-tint="#FFF5DC" aria-labelledby="t-obr">
+    <div class="vid-box">
+    <figure class="vid ui pos">
+        <video muted loop playsinline preload="metadata" aria-label="Video: decorando una torta con crema">
+          <source src="video/decorando-torta.webm" type="video/webm">
+        </video>
+        <button class="play" type="button" aria-label="Pausar video"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><span>Pausa</span></button>
+      </figure>
+      <p class="vid-cap ui pos" aria-hidden="true">así decoramos cada torta</p>
+      <div class="badge ui pos" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="58" fill="#F6C3D1"/>
+          <g class="ring">
+            <path id="ring2" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" fill="none"/>
+            <text><textPath href="#ring2" textLength="268">DEL HORNO ✦ A TU MESA ✦ DEL HORNO ✦</textPath></text>
+          </g>
+          <path d="M60 44q2 14 16 16q-14 2-16 16q-2-14-16-16q14-2 16-16z" fill="#3A1F2B"/>
+        </svg>
+      </div>
+    </div>
+    <div class="obr-text">
+      <p class="lbl ui pos">El obrador</p>
+      <h2 class="h2 disp split ui pos" id="t-obr">Todo sale de<br><em>nuestro horno</em></h2>
+      <p class="para ui pos">Horneamos en el mismo local, en tandas pequeñas y desde temprano. Lo que ves en la vitrina se hizo esa mañana.</p>
+      <div class="tiles pos">
+        <article class="tile ui">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="14" width="24" height="14" rx="3"/><path d="M12 14v-3h16v3M8 21h24"/></svg>
+          <h3>Mantequilla de verdad</h3><p>Nada de margarina ni premezclas: harina, huevos y mantequilla.</p>
+        </article>
+        <article class="tile ui">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="22" r="11"/><path d="M20 15v7l4 3M16 6h8" stroke-linecap="round"/></svg>
+          <h3>Horneado del día</h3><p>Tandas pequeñas cada mañana; lo que sobra no vuelve a la vitrina.</p>
+        </article>
+        <article class="tile ui">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 33s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 31 19c0 7.4-11 14-11 14z" stroke-linejoin="round"/></svg>
+          <h3>A tu medida</h3><p>Cambiamos sabor, tamaño o mensaje de la torta. Pregúntanos.</p>
+        </article>
+      </div>
+    </div>
+    <div class="ghost ui" aria-hidden="true">horno</div>
+  </section>
+
+  <!-- ================= 5 · VISÍTANOS + PIE ================= -->
+  <section class="scene s-visit" id="visitanos" data-tint="#F3EEFB" aria-labelledby="t-visit">
+    <p class="lbl ui pos">Visítanos</p>
+    <h2 class="h2 disp split ui pos" id="t-visit">Ven a<br><em>vernos</em></h2>
+    <p class="addr ui pos"><span data-cfg="direccion">Av. Ejemplo 123, Miraflores</span><small data-cfg="referencia">Frente al parque, a media cuadra del mercado.</small></p>
+    <dl class="hours ui pos" id="horario">
+      <dt>Martes a viernes</dt><dd>8:30 – 19:30</dd>
+      <dt>Sábado y domingo</dt><dd>9:00 – 14:30</dd>
+      <dt>Lunes</dt><dd>Cerrado</dd>
+    </dl>
+    <div class="row ui pos">
+      <a class="pill" data-maps href="#" target="_blank" rel="noopener">Cómo llegar<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="more" data-wa="general" href="#" target="_blank" rel="noopener">Escríbenos</a>
+    </div>
+    <a class="map ui pos" data-maps href="#" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
+      <svg class="map__art" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="360" fill="#E6F2E6"/>
+        <path d="M0 0H118C92 70 138 140 104 214C78 272 112 322 94 360H0z" fill="#D7E4F6"/>
+        <path d="M0 0H118C92 70 138 140 104 214C78 272 112 322 94 360" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+        <rect x="372" y="34" width="150" height="96" rx="44" fill="#CBE6CF"/>
+        <circle cx="404" cy="70" r="9" fill="#B7DABD"/><circle cx="452" cy="96" r="12" fill="#B7DABD"/><circle cx="492" cy="62" r="8" fill="#B7DABD"/>
+        <rect x="190" y="262" width="120" height="70" rx="14" fill="#F6E4DA"/>
+        <rect x="508" y="200" width="70" height="120" rx="14" fill="#EFE6F8"/>
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <path d="M120 120H600M110 250H600M232 0V360M470 0V360" stroke-width="13"/>
+          <path d="M170 60H600M170 185H600M350 0V360M560 0V360M150 310H600" stroke-width="6" opacity=".85"/>
+        </g>
+        <path d="M150 360L570 0" stroke="#FBE7A6" stroke-width="20" stroke-linecap="round"/>
+        <path d="M150 360L570 0" stroke="#fff" stroke-width="2" stroke-dasharray="10 12" opacity=".9"/>
+      </svg>
+      <span class="map__pin" aria-hidden="true"><i></i><svg viewBox="0 0 34 44"><path d="M17 43s15-14.2 15-25.6A15 15 0 0 0 2 17.4C2 28.8 17 43 17 43z" fill="currentColor"/><circle cx="17" cy="17" r="6" fill="#FFF6EF"/></svg></span>
+      <span class="map__chip"><b class="brand-name">Velma</b><span data-cfg="direccion">Av. Ejemplo 123, Miraflores</span></span>
+      <span class="map__open">Abrir en Google Maps<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <footer class="foot ui pos">
+      <div class="foot__brand">
+        <a class="logo" href="#inicio" data-go="0">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F6C3D1"/><circle cx="20" cy="9.6" r="3" fill="#D96A8C"/><path d="M10.5 22.5c0-5.2 4.3-9.4 9.5-9.4s9.5 4.2 9.5 9.4z" fill="#3A1F2B"/><path d="M11.5 25.5h17l-1.6 6.4h-13.8z" fill="#3A1F2B"/></svg>
+          <span class="brand-name">Velma</span>
+        </a>
+        <p>Tortas por encargo y dulces del día, <em>hechos a mano</em>.</p>
+        <a class="pill pill--wa foot__cta" data-wa="general" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir por WhatsApp</span></a>
+      </div>
+      <div class="foot__grid">
+        <nav aria-label="Secciones del pie">
+          <h5>Secciones</h5>
+          <ul><li><a href="#carta" data-go="1">La carta</a></li><li><a href="#navidad" data-go="2">Navidad</a></li><li><a href="#como-pedir" data-go="3">Cómo pedir</a></li><li><a href="#obrador" data-go="4">Nosotros</a></li></ul>
+        </nav>
+        <div>
+          <h5>Contacto</h5>
+          <ul><li><a data-wa="general" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a data-cfg-href="correo" href="#">Correo</a></li><li><a href="#horario" data-go="5">Horario</a></li></ul>
+        </div>
+        <div class="foot__social">
+          <h5>Síguenos</h5>
+          <div class="social">
+            <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+            <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+            <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="legal">
+        <span>&copy; 2026 <span class="brand-name">Velma</span> · Pastelería</span>
+        <a href="creditos.html">Créditos de fotos y video</a>
+        <a class="totop" href="#inicio" data-go="0">Volver arriba<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+      </div>
+      <div class="foot__mark" aria-hidden="true">Velma</div>
+    </footer>
+    <div class="ghost ui" aria-hidden="true">hola</div>
+  </section>
+  </main>
+
+</div>
+</div>
+
+<!-- bandeja del pedido -->
+<aside class="tray" aria-label="Tu pedido">
+  <div class="tray__panel" id="tray-panel">
+    <h4>Tu pedido</h4>
+    <ul class="tray__list"></ul>
+    <div class="tray__foot"><button type="button" data-clear>Vaciar pedido</button><span>Total referencial <b class="tray__total">S/ 0.00</b></span></div>
+  </div>
+  <div class="tray__bar">
+    <button class="tray__toggle" type="button" aria-expanded="false" aria-controls="tray-panel">
+      <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="tray__count">0</span>
+      <span class="tray__sum"><span class="xs-hide">productos · </span><b class="tray__total">S/ 0.00</b></span>
+      <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+    <a class="pill pill--wa" data-send href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar<span class="xs-hide"> pedido</span></span></a>
+  </div>
+</aside>
+
+<!-- ventana de detalle del producto -->
+<div class="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+  <div class="pm__backdrop" data-close></div>
+  <article class="pm__panel">
+    <button class="pm__close" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="pm__media"><img class="pm__img" alt=""><span class="pm__badge"></span></div>
+    <div class="pm__body">
+      <p class="lbl pm__cat pm-in"></p>
+      <h3 class="pm__title disp pm-in" id="pm-title"></h3>
+      <p class="pm__desc pm-in"></p>
+      <dl class="pm__facts pm-in"></dl>
+      <h4 class="pm__h pm-in">Ingredientes</h4>
+      <ul class="pm__ing"></ul>
+      <p class="pm__note pm-in"></p>
+      <div class="pm__buy pm-in"><span class="price pm__price"></span><div class="qty pm__qty"></div></div>
+      <a class="more pm__wa pm-in" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-wa"/></svg>Pedir solo esta por WhatsApp</a>
+    </div>
+  </article>
+</div>
+
+<a class="fab" data-wa="general" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab__tip">¿Dudas? Escríbenos</span>
+</a>
+
+<script src="app.js?v=7" defer></script>
+</body>
+</html>
