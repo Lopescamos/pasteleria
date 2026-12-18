@@ -313,3 +313,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .totop svg{width:11px;height:11px}
 .foot__mark{position:absolute;left:50%;bottom:-.3em;transform:translateX(-50%);font-family:var(--f-display);font-weight:900;font-size:40vw;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(246,195,209,.16);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;white-space:nowrap;pointer-events:none;user-select:none}
 
+/* ---------- pedido (bandeja) ---------- */
+.tray{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .6s var(--spring)}
+.tray.show{transform:none}
+.tray__bar{display:flex;align-items:center;gap:8px;padding:6px;border-radius:99px;background:var(--cream);box-shadow:0 18px 40px -14px rgba(58,31,43,.55),inset 0 0 0 1px var(--line)}
+.tray__toggle{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:44px;padding:0 10px 0 14px;border-radius:99px;font-size:13.5px;text-align:left;transition:background .3s}
+.tray__toggle:hover{background:rgba(58,31,43,.06)}
+.tray__toggle svg{width:18px;height:18px;flex:none}
+.tray__toggle .chev{width:12px;height:12px;margin-left:auto;transition:transform .4s var(--spring)}
+.tray.open .tray__toggle .chev{transform:rotate(180deg)}
+.tray__count{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--rose-deep);color:#fff;font-size:12px;font-weight:700}
+.tray__sum{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray__sum b{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:16px}
+.tray .pill{height:44px;padding:0 16px;font-size:13.5px}
+.tray__panel{position:absolute;left:0;right:0;bottom:calc(100% + 10px);max-height:min(60vh,420px);overflow:auto;padding:18px;border-radius:24px;background:var(--cream);box-shadow:0 24px 50px -20px rgba(58,31,43,.5),inset 0 0 0 1px var(--line);opacity:0;transform:translateY(12px) scale(.98);transform-origin:bottom;pointer-events:none;transition:opacity .3s,transform .45s var(--spring)}
+.tray.open .tray__panel{opacity:1;transform:none;pointer-events:auto}
+.tray__panel h4{font-family:var(--f-display);font-weight:500;font-size:22px;margin-bottom:10px;font-variation-settings:"opsz" 144,"SOFT" 100}
+.tray__list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+.tray__list li small{grid-column:1;color:var(--ink-soft);font-size:12.5px}
+.tray__list .step{grid-row:span 2;height:34px}
+.tray__list .step button{width:32px;height:34px}
+.tray__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft)}
+.tray__foot button{text-decoration:underline;text-underline-offset:3px}
+.tray__foot b{font-family:var(--f-display);font-style:italic;font-size:18px;color:var(--ink)}
+
+/* ---------- botón flotante de WhatsApp ---------- */
+.fab{position:fixed;right:14px;bottom:14px;z-index:45;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 14px 30px -10px rgba(11,59,34,.6);transition:transform .45s var(--spring),bottom .6s var(--spring)}
+.fab svg{width:28px;height:28px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.5);animation:ring 2.8s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+.fab:hover{transform:scale(1.08) rotate(-8deg)}
+.fab__tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(8px,-50%);padding:9px 14px;border-radius:99px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .45s var(--spring)}
+.fab:hover .fab__tip,.fab.tip .fab__tip{opacity:1;transform:translate(0,-50%)}
+body.has-order .fab{bottom:80px}
+
