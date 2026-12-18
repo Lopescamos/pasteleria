@@ -733,4 +733,117 @@ xmasScroller.addEventListener('scroll', () => {
   if (DESK.matches) xmasScene.classList.toggle('xmas-scrolled', xmasScroller.scrollTop > 60);
 }, { passive: true });
 
+/* =========================================================
+   TELÉFONO / TABLET: página normal, aparece al desplazarse
+   ========================================================= */
+let mobileObs = [];
+function teardownMobile() {
+  mobileObs.forEach(o => o.disconnect()); mobileObs = [];
+}
+function setupMobile() {
+  teardownMobile();
+  cards.forEach(c => c.classList.add('seen'));
+  if (RM || !('IntersectionObserver' in window)) return;
+  const reveal = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    reveal.unobserve(en.target);
+    anim(en.target, [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: COUT }, true);
+    $$('.ch', en.target).forEach((c, j) => anim(c, [{ opacity: 0, transform: 'translateY(.5em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], { delay: 120 + Math.min(j, 20) * 28, duration: 800, easing: SPR }, true));
+  }), { threshold: .15 });
+  $$('.scene:not(.s-hero) .ui').forEach(el => { el.style.opacity = 0; reveal.observe(el); });
+  const vio = new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? playVideo() : stopVideo()), { threshold: .4 });
+  vio.observe(video);
+  mobileObs = [reveal, vio];
+}
+if (!DESK.matches) setupMobile();
+
+/* qué escena se está viendo (en móvil, la que cruza el centro de la pantalla) */
+let lastScene = 0;
+function trackScene() {
+  if (DESK.matches) { lastScene = cur; return; }
+  const mid = innerHeight / 2;
+  const i = scenes.findIndex(sc => { const r = sc.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+  if (i >= 0) lastScene = i;
+}
+let scrollTick = 0;
+addEventListener('scroll', () => {
+  if (DESK.matches || scrollTick) return;
+  scrollTick = requestAnimationFrame(() => { scrollTick = 0; trackScene(); xmasScroll(); });
+}, { passive: true });
+
+/* ---------- cambio de dispositivo / tamaño de ventana ---------- */
+function resetVisuals() {
+  live.forEach(a => a.cancel()); live = [];
+  document.getAnimations().forEach(a => { if (!(a instanceof CSSAnimation) && !(a instanceof CSSTransition)) a.cancel(); });
+  $$('.scene, .ui, .ch, .mask > span, .word i, .mi, .blobs').forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.clipPath = ''; });
+  tint.style.background = '';
+}
+function onModeChange() {
+  const was = DESK.matches ? lastScene : cur;
+  resetVisuals();
+  stopSnow(); stopChime();
+  cancelAnimationFrame(xmasRaf); xmasOn = false; setXmas(0);
+  xmasScene.classList.remove('xmas-live', 'xmas-scrolled');
+  lock = false; setPush(0);
+  if (DESK.matches) {
+    teardownMobile();
+    cur = Math.max(0, Math.min(scenes.length - 1, was));
+    scenes.forEach((sc, k) => sc.classList.toggle('on', k === cur));
+    document.body.classList.toggle('at-foot', cur === scenes.length - 1);
+    tint.style.background = scenes[cur].dataset.tint;
+    blobs.style.transform = BLOB_POSE[cur];
+    mark(cur);
+    cards.forEach(c => c.classList.add('seen'));
+    setupCardIO();
+    if (scenes[cur].classList.contains('s-obr')) playVideo(); else stopVideo();
+    history.replaceState(null, '', '#' + scenes[cur].id);
+    syncXmas();
+  } else {
+    document.body.classList.remove('at-foot');
+    setupMobile();
+    requestAnimationFrame(() => {
+      scenes[was].scrollIntoView({ behavior: 'instant', block: 'start' });
+      trackScene(); xmasScroll(true);
+    });
+  }
+}
+DESK.addEventListener('change', onModeChange);
+let resizeT = 0;
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(syncXmas, 120); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { stopSnow(); stopChime(); } else syncXmas();
+});
+addEventListener('pageshow', syncXmas);
+
+/* =========================================================
+   CARGA
+   ========================================================= */
+let started = false;
+function start() {
+  if (started) return; started = true;
+  stage.classList.remove('pre');
+  if (!DESK.matches) { trackScene(); xmasScroll(true); }
+  if (DESK.matches) {
+    const want = scenes.findIndex(s => '#' + s.id === location.hash);
+    if (want > 0) {                       // llegó con un enlace directo (#carta, #visitanos…)
+      scenes[0].classList.remove('on'); scenes[want].classList.add('on');
+      cur = want; mark(want); document.body.classList.toggle('at-foot', want === scenes.length - 1); tint.style.background = scenes[want].dataset.tint; onEnter(want, 1);
+      if (!RM) sceneIn(scenes[want], 1, 100);
+      setTimeout(() => { lock = false; }, RM ? 0 : 1200);
+      return;
+    }
+  }
+  if (RM) { lock = false; return; }
+  heroIn(0, true);
+  setTimeout(() => { lock = false; }, 1500);
+}
+const fontsReady = Promise.all([
+  document.fonts.load('900 100px "Fraunces"'),
+  document.fonts.load('italic 300 100px "Fraunces"'),
+  document.fonts.load('400 40px "Pinyon Script"'),
+  document.fonts.load('400 16px "DM Sans"')
+]).catch(() => {});
+const imgReady = $('.arch img').decode().catch(() => {});
+Promise.all([fontsReady, imgReady]).then(() => requestAnimationFrame(() => requestAnimationFrame(start)));
+setTimeout(start, 1400);
 })();
