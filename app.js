@@ -78,6 +78,39 @@ const DETALLES = {
     ingredientes: ['Masa sablée', 'Crema pastelera', 'Plátano', 'Piña', 'Kiwi', 'Fresas', 'Uvas'],
     alergenos: 'gluten, huevo y lácteos'
   },
+  /* ---- edición navideña (mismos campos que arriba) ---- */
+  'x-paneton': {
+    etiqueta: 'Lo más vendido',
+    descripcion: 'Panetón de masa madre, esponjoso y aromático, con fruta confitada, cáscara de naranja y mantequilla real. Viene en cajita navideña lista para regalar.',
+    datos: [['Peso', '1 kg'], ['Porciones', '10'], ['Aviso', '48 h']],
+    ingredientes: ['Masa madre', 'Fruta confitada', 'Cáscara de naranja', 'Mantequilla', 'Huevos de granja', 'Pasas', 'Vainilla'],
+    alergenos: 'gluten, huevo y lácteos', nota: 'Se conserva 7 días en su caja, en un lugar fresco.'
+  },
+  'x-moka': {
+    etiqueta: 'Nochebuena',
+    descripcion: 'Bizcocho de cacao en capas con crema de café y un toque de canela, espolvoreado con azúcar impalpable.',
+    datos: [['Porciones', '10'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Bizcocho de cacao', 'Crema de café', 'Canela', 'Mantequilla', 'Azúcar impalpable', 'Huevos'],
+    alergenos: 'gluten, huevo y lácteos'
+  },
+  'x-frutas': {
+    descripcion: 'Masa sablée crocante, crema pastelera de vainilla y fruta fresca con brillo de damasco.',
+    datos: [['Porciones', '8'], ['Tamaño', '22 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Masa sablée', 'Crema pastelera', 'Kiwi', 'Durazno', 'Frambuesas', 'Uvas', 'Brillo de damasco'],
+    alergenos: 'gluten, huevo y lácteos', nota: 'La fruta cambia según la temporada.'
+  },
+  'x-cupcakes': {
+    descripcion: 'Seis cupcakes de vainilla con crema suave, decorados a mano y empacados en caja para regalar.',
+    datos: [['Unidades', '6'], ['Tamaño', '7 cm'], ['Aviso', '48 h']],
+    ingredientes: ['Bizcocho de vainilla', 'Crema de mantequilla', 'Frambuesa', 'Huevos', 'Azúcar'],
+    alergenos: 'gluten, huevo y lácteos'
+  },
+  'x-canela': {
+    descripcion: 'Masa hojaldrada enrollada con canela y pasas, terminada con un glaseado suave. Caja de ocho unidades.',
+    datos: [['Unidades', '8'], ['Variedad', 'Canela'], ['Aviso', '24 h']],
+    ingredientes: ['Masa hojaldrada', 'Canela', 'Pasas', 'Mantequilla', 'Glaseado'],
+    alergenos: 'gluten, huevo y lácteos'
+  }
 };
 
 (() => {
@@ -127,5 +160,113 @@ function splitText(el) {
 }
 $$('.split').forEach(splitText);
 $$('.word i').forEach((l, i) => l.style.setProperty('--hc', ['#F6C3D1', '#DCD0F4', '#CBE6CF', '#FBE7A6', '#FFD5BE'][i % 5]));
+
+/* =========================================================
+   NAVIDAD: un solo estado (--xmas, de 0 a 1)
+   Lo mueve la escena (escritorio) o el scroll (móvil). Fondo, círculos,
+   nav y textos se mezclan con esa variable, así nada cambia de golpe.
+   ========================================================= */
+const xmasScene = $('.s-xmas'), snowLayer = $('.snow', xmasScene);
+const root = document.documentElement;
+let xmasOn = false, xmasVal = 0, xmasRaf = 0, flakesOn = false, snowTimer = 0;
+const smoothstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const setXmas = v => { xmasVal = v; root.style.setProperty('--xmas', v.toFixed(3)); };
+function tweenXmas(to, ms) {
+  cancelAnimationFrame(xmasRaf);
+  const from = xmasVal, t0 = performance.now();
+  if (RM || !ms || from === to) { setXmas(to); return; }
+  const step = now => {
+    const x = Math.min(1, (now - t0) / ms), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    setXmas(from + (to - from) * e);
+    if (x < 1) xmasRaf = requestAnimationFrame(step);
+  };
+  xmasRaf = requestAnimationFrame(step);
+}
+
+function spawnFlake() {
+  const f = document.createElement('span');
+  f.className = 'flake';
+  f.textContent = '❄';
+  f.style.left = (Math.random() * 100).toFixed(1) + '%';
+  f.style.fontSize = (6 + Math.random() * 11).toFixed(1) + 'px';
+  f.style.opacity = (.5 + Math.random() * .4).toFixed(2);
+  f.style.animationDuration = (7 + Math.random() * 6).toFixed(1) + 's,' + (2 + Math.random() * 2).toFixed(1) + 's';
+  f.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's,' + (-Math.random() * 3).toFixed(1) + 's';
+  snowLayer.appendChild(f);
+  setTimeout(() => f.remove(), 14000);
+}
+function startSnow() {
+  if (flakesOn || RM || document.hidden) return;
+  flakesOn = true;
+  for (let i = 0; i < 14; i++) setTimeout(() => flakesOn && spawnFlake(), i * 110);
+  snowTimer = setInterval(spawnFlake, 450);
+}
+function stopSnow() {
+  flakesOn = false;
+  clearInterval(snowTimer);
+  snowLayer.innerHTML = '';
+}
+/* campanita breve sintetizada (sin archivo de audio): fácil de cortar al instante */
+let actx = null, chimeNodes = [];
+function chime() {
+  if (RM) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const now = actx.currentTime;
+    [987.77, 1318.51, 1567.98].forEach((freq, i) => {
+      const t0 = now + i * .14;
+      const osc = actx.createOscillator(), gain = actx.createGain();
+      osc.type = 'triangle'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(.0001, t0);
+      gain.gain.linearRampToValueAtTime(.16, t0 + .02);
+      gain.gain.exponentialRampToValueAtTime(.0001, t0 + .9);
+      osc.connect(gain).connect(actx.destination);
+      osc.start(t0); osc.stop(t0 + .95);
+      chimeNodes.push(osc);
+    });
+  } catch (e) {}
+}
+function stopChime() {
+  chimeNodes.forEach(o => { try { o.stop(); } catch (e) {} });
+  chimeNodes = [];
+}
+
+/* active = la escena navideña es la que se ve. Todo lo demás (nieve, campanita,
+   guirnalda, color) se deriva de aquí; al salir se corta de inmediato. */
+function xmasSet(active, o = {}) {
+  const { chimeOn = true, ms = 1300 } = o, was = xmasOn;
+  xmasOn = active;
+  if (active) {
+    if (!was) {
+      if (chimeOn) chime();
+      requestAnimationFrame(() => xmasOn && xmasScene.classList.add('xmas-live'));
+    }
+    startSnow();
+  } else {
+    stopSnow(); stopChime();
+    xmasScene.classList.remove('xmas-live', 'xmas-scrolled');
+  }
+  if (DESK.matches) tweenXmas(active ? 1 : 0, ms);
+}
+/* móvil: el verde sube con el scroll, a medida que la sección cubre la pantalla */
+function xmasScroll(quiet) {
+  if (DESK.matches || document.hidden) return;
+  const r = xmasScene.getBoundingClientRect(), H = innerHeight;
+  const cover = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / H;
+  cancelAnimationFrame(xmasRaf);
+  setXmas(smoothstep(.08, .7, cover));
+  xmasSet(cover > .35, { chimeOn: !quiet });
+}
+/* vuelve a calcular el estado real (sin campanita ni animaciones largas) */
+function syncXmas() {
+  cancelAnimationFrame(xmasRaf);
+  if (DESK.matches) {
+    const on = scenes[cur] === xmasScene;
+    xmasOn = on; setXmas(on ? 1 : 0);
+    xmasScene.classList.toggle('xmas-live', on);
+    if (on) startSnow(); else { stopSnow(); stopChime(); xmasScene.classList.remove('xmas-scrolled'); }
+  } else xmasScroll(true);
+}
 
 })();
