@@ -1,10 +1,10 @@
 # Conectar la página con Supabase
 
-La página sigue en GitHub Pages. Supabase guarda los **productos, la temporada y las fotos**, y la clienta los edita en `/admin` con correo y contraseña.
+La página sigue en GitHub Pages. Supabase guarda los **productos, las temporadas y las fotos**, y la clienta los edita en `/admin` con correo y contraseña.
 
 ```
-Visitante ──► página (GitHub Pages) ──► lee Supabase ──► dibuja carta y temporada
-Clienta   ──► /admin (correo + clave) ──► escribe en Supabase (productos, temporada, fotos)
+Visitante ──► página (GitHub Pages) ──► lee Supabase ──► dibuja carta y temporada vigente
+Clienta   ──► /admin (correo + clave) ──► escribe en Supabase (productos, temporadas, fotos)
 ```
 
 Mientras `js/supabase-config.js` esté vacío, la página usa `contenido.json` y se ve igual que siempre.
@@ -20,7 +20,7 @@ Los nombres de los menús de Supabase cambian con el tiempo; si alguno no coinci
 
 ### 2. Crear las tablas, la seguridad y las fotos
 1. **SQL Editor → New query**, pega todo `supabase/schema.sql` y pulsa **Run**.
-2. Otra consulta nueva: pega `supabase/seed.sql` y **Run**. Carga los 13 productos y la temporada que hoy tiene la página.
+2. Otra consulta nueva: pega `supabase/seed.sql` y **Run**. Carga la carta y ocho temporadas con productos de ejemplo. Solo Navidad queda activada; las demás esperan a que ella revise sus productos.
 
 ### 3. Crear el usuario de la clienta
 1. **Authentication → Users → Add user → Create new user**.
@@ -62,6 +62,16 @@ Los nombres de los menús de Supabase cambian con el tiempo; si alguno no coinci
 - **CORS**: Supabase acepta peticiones desde cualquier origen por defecto.
 - **Bucket de fotos**: lo crea `schema.sql` (`imagenes`, público, 5 MB, JPG/PNG/WebP/SVG).
 - **Servidor propio**: no hay ninguno.
+
+## Temporadas
+
+Cada fecha festiva trae hecho su diseño (colores, guirnalda, adorno, animación, fechas y textos de ejemplo): Navidad, Año Nuevo, San Valentín, Pascua, Día de la Madre, Día del Padre, Fiestas Patrias y Halloween. Hay uno más, Celebración, para fechas propias.
+
+- Al crear una temporada, el panel reconoce el nombre y elige el diseño. Ella solo escribe los textos y agrega los productos.
+- Una temporada se ve cuando está **activada**, es su fecha y tiene productos visibles. Si coinciden dos, gana la que empezó más tarde.
+- **Vista previa** abre `/?temporada=<id>` y la muestra aunque esté apagada. Esa dirección funciona para cualquiera que la tenga.
+- Para agregar otro diseño, sigue las instrucciones al inicio de `js/temporadas.js`.
+- Si cambias `contenido.json`, ejecuta `node supabase/generar-seed.mjs` para que `seed.sql` diga lo mismo.
 
 ## Cosas a tener en cuenta
 - **Copia de respaldo**: si Supabase no responde en 4,5 s, la página usa la última copia guardada en el navegador y, si no hay, `contenido.json` (el catálogo original). Ese archivo no se actualiza solo.

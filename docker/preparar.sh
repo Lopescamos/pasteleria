@@ -6,8 +6,9 @@ sql() { psql -v ON_ERROR_STOP=1 -q "$@"; }
 echo "· esquema y seguridad"
 sql -f /sql/schema.sql
 
-if [ "$(sql -tAc 'select count(*) from public.productos')" = "0" ]; then
-  echo "· catálogo inicial"
+# "navidad" sola = base vacía o recién pasada desde la versión de una temporada
+if [ "$(sql -tAc "select count(*) from public.temporadas where id <> 'navidad'")" = "0" ]; then
+  echo "· catálogo y temporadas de ejemplo"
   sql -f /sql/seed.sql
   sql -f /docker-local/db/datos-prueba.sql
 fi

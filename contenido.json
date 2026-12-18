@@ -3,6 +3,7 @@
     {
       "id": "fudge",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "tortas",
       "orden": 1,
       "activo": true,
@@ -49,6 +50,7 @@
     {
       "id": "rosas",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "tortas",
       "orden": 2,
       "activo": true,
@@ -95,6 +97,7 @@
     {
       "id": "moka",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "tortas",
       "orden": 3,
       "activo": true,
@@ -140,6 +143,7 @@
     {
       "id": "avellana",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "tortas",
       "orden": 4,
       "activo": true,
@@ -185,6 +189,7 @@
     {
       "id": "cupcake",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "mostrador",
       "orden": 1,
       "activo": true,
@@ -229,6 +234,7 @@
     {
       "id": "caracola",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "mostrador",
       "orden": 2,
       "activo": true,
@@ -273,6 +279,7 @@
     {
       "id": "frutas",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "tartas",
       "orden": 1,
       "activo": true,
@@ -319,6 +326,7 @@
     {
       "id": "tropical",
       "seccion": "carta",
+      "temporada_id": null,
       "grupo": "tartas",
       "orden": 2,
       "activo": true,
@@ -365,6 +373,7 @@
     {
       "id": "x-paneton",
       "seccion": "temporada",
+      "temporada_id": "navidad",
       "grupo": "vendido",
       "orden": 1,
       "activo": true,
@@ -411,6 +420,7 @@
     {
       "id": "x-moka",
       "seccion": "temporada",
+      "temporada_id": "navidad",
       "grupo": "mesa",
       "orden": 1,
       "activo": true,
@@ -456,6 +466,7 @@
     {
       "id": "x-frutas",
       "seccion": "temporada",
+      "temporada_id": "navidad",
       "grupo": "mesa",
       "orden": 2,
       "activo": true,
@@ -502,6 +513,7 @@
     {
       "id": "x-cupcakes",
       "seccion": "temporada",
+      "temporada_id": "navidad",
       "grupo": "mesa",
       "orden": 3,
       "activo": true,
@@ -546,6 +558,7 @@
     {
       "id": "x-canela",
       "seccion": "temporada",
+      "temporada_id": "navidad",
       "grupo": "mesa",
       "orden": 4,
       "activo": true,
@@ -586,27 +599,1078 @@
       ],
       "alergenos": "gluten, huevo y lácteos",
       "nota": null
+    },
+    {
+      "id": "an-brindis",
+      "seccion": "temporada",
+      "temporada_id": "ano-nuevo",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta brindis de chocolate",
+      "titulo": "Torta",
+      "titulo_em": "brindis",
+      "descripcion": "Bizcocho de avellana, praliné y cobertura de chocolate. Para el centro de la mesa.",
+      "precio": 98,
+      "imagen_url": "img/torta-chocolate-entera.jpg",
+      "imagen_alt": "Porción de torta con cobertura de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 956,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "12"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Avellana",
+        "Praliné",
+        "Chocolate"
+      ],
+      "alergenos": "frutos secos, gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "an-uvas",
+      "seccion": "temporada",
+      "temporada_id": "ano-nuevo",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Tarta de uvas y frutas",
+      "titulo": "Tarta",
+      "titulo_em": "de las uvas",
+      "descripcion": "Crema pastelera, uvas y fruta fresca. 8 porciones.",
+      "precio": 88,
+      "imagen_url": "img/tarta-frutas.jpg",
+      "imagen_alt": "Tarta cubierta de kiwi, durazno, frambuesas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 640,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Crema pastelera",
+        "Uvas",
+        "Kiwi",
+        "Frambuesas"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "an-cupcakes",
+      "seccion": "temporada",
+      "temporada_id": "ano-nuevo",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Cupcakes de medianoche (x6)",
+      "titulo": "Cupcakes",
+      "titulo_em": "de medianoche",
+      "descripcion": "Caja de seis, de vainilla con crema de frambuesa.",
+      "precio": 42,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "6"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Frambuesa",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "sv-rosas",
+      "seccion": "temporada",
+      "temporada_id": "san-valentin",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta ramo de rosas",
+      "titulo": "Ramo",
+      "titulo_em": "de rosas",
+      "descripcion": "Vainilla y manjar, cubierta de rosas de crema hechas a mano. Con tu mensaje.",
+      "precio": 115,
+      "imagen_url": "img/torta-cumpleanos.jpg",
+      "imagen_alt": "Torta cubierta de rosas de crema en tonos pastel",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 869,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "14"
+        ],
+        [
+          "Tamaño",
+          "26 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Manjar blanco",
+        "Crema batida"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "sv-cupcakes",
+      "seccion": "temporada",
+      "temporada_id": "san-valentin",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Cupcakes para dos (x2)",
+      "titulo": "Cupcakes",
+      "titulo_em": "para dos",
+      "descripcion": "Dos cupcakes de frambuesa en cajita para regalar.",
+      "precio": 16,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "2"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Frambuesa",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "sv-fudge",
+      "seccion": "temporada",
+      "temporada_id": "san-valentin",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Torta de chocolate para enamorados",
+      "titulo": "Chocolate",
+      "titulo_em": "para enamorados",
+      "descripcion": "Bizcocho húmedo, fudge y cacao amargo. 6 porciones.",
+      "precio": 58,
+      "imagen_url": "img/torta-chocolate.jpg",
+      "imagen_alt": "Porción de torta en capas con cacao y salsa de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 653,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "6"
+        ],
+        [
+          "Tamaño",
+          "16 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Cacao amargo",
+        "Fudge",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "pa-tarta",
+      "seccion": "temporada",
+      "temporada_id": "pascua",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Tarta de Pascua",
+      "titulo": "Tarta",
+      "titulo_em": "de Pascua",
+      "descripcion": "Plátano, piña, kiwi y fresas sobre masa sablée. Fresca y de colores.",
+      "precio": 86,
+      "imagen_url": "img/tarta-frutas-2.jpg",
+      "imagen_alt": "Tarta con plátano, kiwi, piña, fresas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 1238,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Masa sablée",
+        "Crema pastelera",
+        "Fruta de estación"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "pa-cupcakes",
+      "seccion": "temporada",
+      "temporada_id": "pascua",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Cupcakes de Pascua (x6)",
+      "titulo": "Cupcakes",
+      "titulo_em": "de Pascua",
+      "descripcion": "Caja de seis con crema en tonos pastel.",
+      "precio": 42,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "6"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Frambuesa",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "pa-caracolas",
+      "seccion": "temporada",
+      "temporada_id": "pascua",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Caracolas del domingo (x8)",
+      "titulo": "Caracolas",
+      "titulo_em": "del domingo",
+      "descripcion": "Canela, pasas y glaseado. Caja de ocho.",
+      "precio": 36,
+      "imagen_url": "img/vitrina.jpg",
+      "imagen_alt": "Plato con caracolas de canela y empanadas dulces",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 889,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "8"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Canela",
+        "Pasas",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "ma-jardin",
+      "seccion": "temporada",
+      "temporada_id": "dia-madre",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta jardín para mamá",
+      "titulo": "Torta",
+      "titulo_em": "jardín",
+      "descripcion": "Vainilla y manjar, cubierta de flores de crema. Escribimos tu mensaje.",
+      "precio": 118,
+      "imagen_url": "img/torta-cumpleanos.jpg",
+      "imagen_alt": "Torta cubierta de rosas de crema en tonos pastel",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 869,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "14"
+        ],
+        [
+          "Tamaño",
+          "26 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Manjar blanco",
+        "Crema batida"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "ma-frutas",
+      "seccion": "temporada",
+      "temporada_id": "dia-madre",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Tarta de frutas para mamá",
+      "titulo": "Tarta",
+      "titulo_em": "de frutas",
+      "descripcion": "Crema pastelera y fruta fresca de estación. 8 porciones.",
+      "precio": 84.5,
+      "imagen_url": "img/tarta-frutas.jpg",
+      "imagen_alt": "Tarta cubierta de kiwi, durazno, frambuesas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 640,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Crema pastelera",
+        "Kiwi",
+        "Durazno",
+        "Frambuesas"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "ma-cupcakes",
+      "seccion": "temporada",
+      "temporada_id": "dia-madre",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Cupcakes para mamá (x6)",
+      "titulo": "Cupcakes",
+      "titulo_em": "para mamá",
+      "descripcion": "Caja de seis con crema de frambuesa, lista para regalar.",
+      "precio": 45,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "6"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Frambuesa",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "pp-moka",
+      "seccion": "temporada",
+      "temporada_id": "dia-padre",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta moka de papá",
+      "titulo": "Moka",
+      "titulo_em": "de papá",
+      "descripcion": "Bizcocho de cacao y crema de café pasado. Intensa y poco dulce.",
+      "precio": 89,
+      "imagen_url": "img/torta-cremino.jpg",
+      "imagen_alt": "Porción de torta de chocolate con crema de café",
+      "imagen_pos": "50% 80%",
+      "imagen_w": 1280,
+      "imagen_h": 1195,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "10"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Cacao",
+        "Café pasado",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "pp-avellana",
+      "seccion": "temporada",
+      "temporada_id": "dia-padre",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta de avellana para papá",
+      "titulo": "Choco",
+      "titulo_em": "avellana",
+      "descripcion": "Avellana tostada, praliné y chocolate. 12 porciones.",
+      "precio": 92,
+      "imagen_url": "img/torta-chocolate-entera.jpg",
+      "imagen_alt": "Porción de torta con cobertura de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 956,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "12"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Avellana",
+        "Praliné",
+        "Chocolate"
+      ],
+      "alergenos": "frutos secos, gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "pp-fudge",
+      "seccion": "temporada",
+      "temporada_id": "dia-padre",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Torta doble fudge",
+      "titulo": "Doble",
+      "titulo_em": "fudge",
+      "descripcion": "Tres capas de cacao con fudge de chocolate amargo.",
+      "precio": 95,
+      "imagen_url": "img/torta-chocolate.jpg",
+      "imagen_alt": "Porción de torta en capas con cacao y salsa de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 653,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "12"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Cacao amargo",
+        "Fudge",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "fp-manjar",
+      "seccion": "temporada",
+      "temporada_id": "fiestas-patrias",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta de manjar para compartir",
+      "titulo": "Torta",
+      "titulo_em": "de manjar",
+      "descripcion": "Bizcocho de vainilla relleno de manjar blanco, decorado a mano.",
+      "precio": 112,
+      "imagen_url": "img/torta-cumpleanos.jpg",
+      "imagen_alt": "Torta cubierta de rosas de crema en tonos pastel",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 869,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "14"
+        ],
+        [
+          "Tamaño",
+          "26 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Manjar blanco",
+        "Crema batida"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "fp-caracolas",
+      "seccion": "temporada",
+      "temporada_id": "fiestas-patrias",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Dulces del feriado (x8)",
+      "titulo": "Dulces",
+      "titulo_em": "del feriado",
+      "descripcion": "Caracolas y empanadas dulces recién horneadas. Caja de ocho.",
+      "precio": 38,
+      "imagen_url": "img/vitrina.jpg",
+      "imagen_alt": "Plato con caracolas de canela y empanadas dulces",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 889,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "8"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Canela",
+        "Manjar blanco",
+        "Pasas"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "fp-tropical",
+      "seccion": "temporada",
+      "temporada_id": "fiestas-patrias",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Tarta de frutas de la selva",
+      "titulo": "Tarta",
+      "titulo_em": "tropical",
+      "descripcion": "Plátano, piña y kiwi sobre masa sablée. 8 porciones.",
+      "precio": 82,
+      "imagen_url": "img/tarta-frutas-2.jpg",
+      "imagen_alt": "Tarta con plátano, kiwi, piña, fresas y uvas",
+      "imagen_pos": null,
+      "imagen_w": 1280,
+      "imagen_h": 1238,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "8"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Plátano",
+        "Piña",
+        "Kiwi",
+        "Fresas"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "ha-noche",
+      "seccion": "temporada",
+      "temporada_id": "halloween",
+      "grupo": "vendido",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Torta noche de brujas",
+      "titulo": "Torta",
+      "titulo_em": "noche de brujas",
+      "descripcion": "Cacao intenso y mucho fudge, oscura como la noche.",
+      "precio": 96,
+      "imagen_url": "img/torta-chocolate.jpg",
+      "imagen_alt": "Porción de torta en capas con cacao y salsa de chocolate",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 653,
+      "destacado": true,
+      "kicker": "Especial de temporada",
+      "etiqueta": "Edición limitada",
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "12"
+        ],
+        [
+          "Tamaño",
+          "24 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Cacao amargo",
+        "Fudge",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "ha-cupcakes",
+      "seccion": "temporada",
+      "temporada_id": "halloween",
+      "grupo": "mesa",
+      "orden": 1,
+      "activo": true,
+      "nombre": "Cupcakes dulce o dulce (x6)",
+      "titulo": "Cupcakes",
+      "titulo_em": "dulce o dulce",
+      "descripcion": "Caja de seis para compartir. Sin trucos.",
+      "precio": 42,
+      "imagen_url": "img/cupcakes.jpg",
+      "imagen_alt": "Cupcakes con crema rosada",
+      "imagen_pos": null,
+      "imagen_w": 960,
+      "imagen_h": 720,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Unidades",
+          "6"
+        ],
+        [
+          "Aviso",
+          "24 h"
+        ]
+      ],
+      "ingredientes": [
+        "Vainilla",
+        "Frambuesa",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
+    },
+    {
+      "id": "ha-moka",
+      "seccion": "temporada",
+      "temporada_id": "halloween",
+      "grupo": "mesa",
+      "orden": 2,
+      "activo": true,
+      "nombre": "Torta moka de medianoche",
+      "titulo": "Moka",
+      "titulo_em": "de medianoche",
+      "descripcion": "Café y cacao para los que se quedan despiertos.",
+      "precio": 87,
+      "imagen_url": "img/torta-cremino.jpg",
+      "imagen_alt": "Porción de torta de chocolate con crema de café",
+      "imagen_pos": "50% 80%",
+      "imagen_w": 1280,
+      "imagen_h": 1195,
+      "destacado": false,
+      "kicker": null,
+      "etiqueta": null,
+      "descripcion_larga": null,
+      "datos": [
+        [
+          "Porciones",
+          "10"
+        ],
+        [
+          "Tamaño",
+          "22 cm"
+        ],
+        [
+          "Aviso",
+          "48 h"
+        ]
+      ],
+      "ingredientes": [
+        "Cacao",
+        "Café pasado",
+        "Mantequilla"
+      ],
+      "alergenos": "gluten, huevo y lácteos",
+      "nota": null
     }
   ],
-  "temporada": {
-    "id": 1,
-    "activa": true,
-    "fecha_inicio": null,
-    "fecha_fin": null,
-    "nombre_menu": "Navidad",
-    "etiqueta": "Edición navideña",
-    "titulo": "Endulza tu",
-    "titulo_em": "Navidad",
-    "texto": "Tortas, panetón y postres para compartir en familia. Agrégalos a tu pedido igual que el resto de la carta; las tortas navideñas se encargan con anticipación.",
-    "fantasma": "navidad",
-    "destacados_titulo": "Lo más vendido",
-    "destacados_nota": "Edición limitada",
-    "mesa_titulo": "Más para tu mesa",
-    "mesa_nota": "Con 48 h de aviso",
-    "guirnalda_url": "img/guirnalda.svg",
-    "adorno_url": "img/adorno.svg",
-    "color_principal": null,
-    "color_acento": null,
-    "color_fondo": null
-  }
+  "temporadas": [
+    {
+      "id": "navidad",
+      "nombre_menu": "Navidad",
+      "diseno": "navidad",
+      "activa": true,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Edición navideña",
+      "titulo": "Endulza tu",
+      "titulo_em": "Navidad",
+      "fantasma": "navidad",
+      "texto": "Tortas, panetón y postres para compartir en familia. Agrégalos a tu pedido igual que el resto de la carta; las tortas navideñas se encargan con anticipación.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "ano-nuevo",
+      "nombre_menu": "Año Nuevo",
+      "diseno": "ano-nuevo",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Edición de Año Nuevo",
+      "titulo": "Brinda con",
+      "titulo_em": "algo dulce",
+      "fantasma": "brindis",
+      "texto": "Tortas y bocaditos para recibir el año en buena compañía. Encarga con 48 horas de aviso.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "san-valentin",
+      "nombre_menu": "San Valentín",
+      "diseno": "san-valentin",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Edición de San Valentín",
+      "titulo": "Dilo con",
+      "titulo_em": "algo dulce",
+      "fantasma": "amor",
+      "texto": "Tortas y detalles para regalar a quien más quieres. Escribimos tu mensaje sobre la torta.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "pascua",
+      "nombre_menu": "Pascua",
+      "diseno": "pascua",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Edición de Pascua",
+      "titulo": "Una Pascua",
+      "titulo_em": "muy dulce",
+      "fantasma": "pascua",
+      "texto": "Postres frescos y de colores para la mesa del domingo. Encarga con 48 horas de aviso.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "dia-madre",
+      "nombre_menu": "Día de la Madre",
+      "diseno": "dia-madre",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Especial Día de la Madre",
+      "titulo": "Para la que",
+      "titulo_em": "siempre está",
+      "fantasma": "mamá",
+      "texto": "Tortas con flores y postres para consentirla en su día. Podemos escribir tu mensaje.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "dia-padre",
+      "nombre_menu": "Día del Padre",
+      "diseno": "dia-padre",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Especial Día del Padre",
+      "titulo": "Para el que",
+      "titulo_em": "repite postre",
+      "fantasma": "papá",
+      "texto": "Chocolate, café y avellana: los sabores que más pide papá, listos para celebrar.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "fiestas-patrias",
+      "nombre_menu": "Fiestas Patrias",
+      "diseno": "fiestas-patrias",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Edición Fiestas Patrias",
+      "titulo": "Celebra con",
+      "titulo_em": "sabor peruano",
+      "fantasma": "perú",
+      "texto": "Postres para compartir en el feriado con la familia. Encarga con 48 horas de aviso.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    },
+    {
+      "id": "halloween",
+      "nombre_menu": "Halloween",
+      "diseno": "halloween",
+      "activa": false,
+      "cuando": "auto",
+      "fecha_inicio": null,
+      "fecha_fin": null,
+      "animacion": true,
+      "etiqueta": "Edición Halloween",
+      "titulo": "Dulce",
+      "titulo_em": "o dulce",
+      "fantasma": "boo",
+      "texto": "Postres para la noche más divertida del año. Pídelos en caja para compartir.",
+      "destacados_titulo": "Lo más vendido",
+      "destacados_nota": "Edición limitada",
+      "mesa_titulo": "Más para tu mesa",
+      "mesa_nota": "Con 48 h de aviso",
+      "guirnalda_url": null,
+      "adorno_url": null,
+      "color_principal": null,
+      "color_acento": null,
+      "color_fondo": null
+    }
+  ]
 }
