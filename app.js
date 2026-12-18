@@ -161,6 +161,74 @@ function splitText(el) {
 $$('.split').forEach(splitText);
 $$('.word i').forEach((l, i) => l.style.setProperty('--hc', ['#F6C3D1', '#DCD0F4', '#CBE6CF', '#FBE7A6', '#FFD5BE'][i % 5]));
 
+/* =========================================================
+   PEDIDO (bandeja) — se guarda en el navegador
+   ========================================================= */
+const cards = $$('.card[data-id]');
+const catalog = Object.fromEntries(cards.map(c => [c.dataset.id, { name: c.dataset.name, price: parseFloat(c.dataset.price) }]));
+let order = store.get('velma-pedido') || {};
+Object.keys(order).forEach(k => { if (!catalog[k] || !(order[k] > 0)) delete order[k]; });
+
+const tray = $('.tray'), trayList = $('.tray__list'), trayToggle = $('.tray__toggle');
+const stepper = (id, q) => `<span class="step" role="group" aria-label="Cantidad de ${catalog[id].name}"><button type="button" data-dec="${id}" aria-label="Quitar uno">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Agregar uno">+</button></span>`;
+
+function renderQty(card, pop) {
+  const id = card.dataset.id, q = order[id] || 0, box = $('.qty', card);
+  box.innerHTML = q ? stepper(id, q) : `<button class="add" type="button" data-inc="${id}">Agregar<svg aria-hidden="true"><use href="#i-plus"/></svg></button>`;
+  if (pop) box.firstElementChild.classList.add('pop');
+}
+function orderText() {
+  const lines = Object.entries(order).map(([id, q]) => `• ${q} × ${catalog[id].name} (${soles(catalog[id].price * q)})`);
+  return `¡Hola ${NEGOCIO.nombre}! Quiero hacer este pedido:\n${lines.join('\n')}\nTotal referencial: ${soles(total())}\n\nNombre:\nFecha de recojo:`;
+}
+const count = () => Object.values(order).reduce((a, b) => a + b, 0);
+const total = () => Object.entries(order).reduce((a, [id, q]) => a + catalog[id].price * q, 0);
+function renderTray() {
+  const n = count();
+  tray.classList.toggle('show', n > 0);
+  document.body.classList.toggle('has-order', n > 0);
+  if (!n) setTrayOpen(false);
+  $('.tray__count').textContent = n;
+  $$('.tray__total').forEach(t => { t.textContent = soles(total()); });
+  trayList.innerHTML = Object.entries(order).map(([id, q]) =>
+    `<li><span>${catalog[id].name}</span>${stepper(id, q)}<small>${soles(catalog[id].price)} c/u</small></li>`).join('');
+  $('[data-send]').href = n ? waLink(orderText()) : waLink(NEGOCIO.mensajes.general);
+  store.set('velma-pedido', order);
+}
+function change(id, d) {
+  order[id] = Math.max(0, (order[id] || 0) + d);
+  if (!order[id]) delete order[id];
+  const card = cards.find(c => c.dataset.id === id);
+  if (card) renderQty(card, true);
+  if (pm.id === id) renderPmQty(true);
+  renderTray();
+  if (d > 0) { const c = $('.tray__count'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+}
+function setTrayOpen(open) {
+  tray.classList.toggle('open', open);
+  trayToggle.setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('click', e => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) change(inc.dataset.inc, 1);
+  else if (dec) change(dec.dataset.dec, -1);
+  else if (e.target.closest('[data-clear]')) { order = {}; cards.forEach(c => renderQty(c)); if (pm.id) renderPmQty(); renderTray(); }
+  else if (e.target.closest('[data-close]')) closePm();
+  else if (e.target.closest('.tray__toggle')) setTrayOpen(!tray.classList.contains('open'));
+  else {
+    if (!e.target.closest('.tray')) setTrayOpen(false);
+    const card = e.target.closest('.card');
+    if (card && !e.target.closest('.qty') && !pm.id) openPm(card);
+  }
+});
+
+cards.forEach(c => renderQty(c));
+renderTray();
+
+/* el globo del botón flotante aparece una vez */
+const fab = $('.fab');
+setTimeout(() => { fab.classList.add('tip'); setTimeout(() => fab.classList.remove('tip'), 3500); }, 5000);
+
 /* video: pausa / reproducir */
 const video = $('.vid video'), playBtn = $('.vid .play');
 let userPaused = false;
