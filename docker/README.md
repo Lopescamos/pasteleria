@@ -26,7 +26,7 @@ La primera vez descarga las imágenes y tarda unos minutos. Cuando el comando te
 
 | Comando | Qué hace |
 |---|---|
-| `node docker/probar.mjs` | Prueba permisos, productos, fotos y temporada |
+| `node docker/probar.mjs` | Prueba permisos, productos, fotos, temporadas y sus fechas |
 | `docker compose logs preparar` | Muestra si el esquema y los datos se cargaron bien |
 | `docker compose down` | Apaga y **conserva** los datos |
 | `docker compose down -v` | Apaga y **borra** los datos: el próximo arranque vuelve al catálogo inicial |

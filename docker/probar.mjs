@@ -9,7 +9,7 @@ let fallos = 0;
 const ok = (nombre, pasa, detalle = '') => { if (!pasa) fallos++; console.log(`${pasa ? '  ok  ' : 'FALLA '} ${nombre}${pasa ? '' : '  → ' + detalle}`); };
 
 async function pedir(ruta, { token, metodo = 'GET', cuerpo, prefer, tipo = 'application/json', clave = true } = {}) {
-  const headers = { 'Content-Type': tipo };
+  const headers = cuerpo === undefined ? {} : { 'Content-Type': tipo }; // Storage rechaza un tipo sin cuerpo
   if (clave) headers.apikey = ANON;
   if (token) headers.Authorization = 'Bearer ' + token;
   if (prefer) headers.Prefer = prefer;
@@ -31,7 +31,7 @@ console.log('\nVisitante (sin sesión)');
 const publicos = await pedir('/rest/v1/productos?select=id,activo');
 ok('lee productos', publicos.estado === 200 && publicos.datos.length > 0, publicos.texto);
 ok('no ve productos ocultos', publicos.estado === 200 && publicos.datos.every(p => p.activo), publicos.texto);
-ok('lee la temporada', (await pedir('/rest/v1/temporada?id=eq.1')).datos?.length === 1);
+ok('lee las temporadas', (await pedir('/rest/v1/temporadas?select=id')).datos?.length > 0);
 ok('sin clave de API, rechazado', (await pedir('/rest/v1/productos', { clave: false })).estado === 401);
 ok('no puede leer admins', (await pedir('/rest/v1/admins')).estado >= 400);
 ok('no puede crear productos', (await pedir('/rest/v1/productos', { metodo: 'POST', cuerpo: { id: 'x-hack', grupo: 'tortas', nombre: 'x', titulo: 'x', precio: 1 } })).estado >= 400);
@@ -46,6 +46,8 @@ const r1 = await pedir('/rest/v1/productos?id=eq.fudge', { metodo: 'PATCH', cuer
 ok('no puede cambiar precios', r1.estado >= 400 || r1.datos.length === 0, r1.texto);
 const r2 = await pedir('/rest/v1/productos?id=eq.fudge', { metodo: 'DELETE', token: intrusa, prefer: VER });
 ok('no puede borrar', r2.estado >= 400 || r2.datos.length === 0, r2.texto);
+const r3 = await pedir('/rest/v1/temporadas?id=eq.navidad', { metodo: 'DELETE', token: intrusa, prefer: VER });
+ok('no puede borrar temporadas', r3.estado >= 400 || r3.datos.length === 0, r3.texto);
 ok('no puede hacerse admin', (await pedir('/rest/v1/admins', { metodo: 'POST', cuerpo: { email: 'intrusa@velma.test' }, token: intrusa })).estado >= 400);
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 ok('no puede subir fotos', (await pedir('/storage/v1/object/imagenes/prueba/intrusa.png', { metodo: 'POST', cuerpo: PNG, tipo: 'image/png', token: intrusa })).estado >= 400);
@@ -59,6 +61,7 @@ ok('ve también los ocultos', todos.datos.some?.(p => !p.activo), todos.texto);
 
 const ID = 'prueba-auto', ruta = `/storage/v1/object/imagenes/prueba/${ID}.png`;
 await pedir('/rest/v1/productos?id=eq.' + ID, { metodo: 'DELETE', token: ella });
+await pedir(ruta, { metodo: 'DELETE', token: ella });
 const foto = await pedir(ruta, { metodo: 'POST', cuerpo: PNG, tipo: 'image/png', token: ella });
 ok('sube una foto', foto.estado === 200, foto.texto);
 const publica = await fetch(`${API}/storage/v1/object/public/imagenes/prueba/${ID}.png`);
@@ -74,12 +77,32 @@ ok('el visitante ve el cambio', (await pedir(`/rest/v1/productos?id=eq.${ID}`)).
 ok('precio negativo, rechazado', (await pedir('/rest/v1/productos?id=eq.' + ID, { metodo: 'PATCH', cuerpo: { precio: -1 }, token: ella })).estado >= 400);
 ok('lo elimina', (await pedir('/rest/v1/productos?id=eq.' + ID, { metodo: 'DELETE', token: ella, prefer: VER })).datos?.length === 1);
 
-const antes = (await pedir('/rest/v1/temporada?id=eq.1')).datos[0];
-const temp = await pedir('/rest/v1/temporada?on_conflict=id', { metodo: 'POST', cuerpo: { id: 1, nombre_menu: 'Prueba' }, token: ella, prefer: 'resolution=merge-duplicates,' + VER });
-ok('guarda la temporada', temp.datos?.[0]?.nombre_menu === 'Prueba' && temp.datos[0].titulo === antes.titulo, temp.texto);
-const vuelta = await pedir('/rest/v1/temporada?id=eq.1', { metodo: 'PATCH', cuerpo: antes, token: ella, prefer: VER });
-ok('la temporada queda como estaba', vuelta.datos?.[0]?.nombre_menu === antes.nombre_menu, vuelta.texto);
-await pedir(ruta, { metodo: 'DELETE', token: ella });
+const TEMP = 'prueba-temporada', crear = (tabla, cuerpo) => pedir('/rest/v1/' + tabla, { metodo: 'POST', token: ella, prefer: VER, cuerpo });
+await pedir('/rest/v1/temporadas?id=eq.' + TEMP, { metodo: 'DELETE', token: ella });
+const nueva = await crear('temporadas', { id: TEMP, nombre_menu: 'Aniversario', cuando: 'anual', fecha_inicio: '2027-03-01', fecha_fin: '2027-03-10' });
+ok('crea una temporada propia', nueva.estado === 201 && nueva.datos[0].diseno === 'celebracion', nueva.texto);
+ok('fechas anuales incompletas, rechazadas', (await pedir('/rest/v1/temporadas?id=eq.' + TEMP, { metodo: 'PATCH', cuerpo: { fecha_fin: null }, token: ella })).estado >= 400);
+const suyo = await crear('productos', { id: ID, seccion: 'temporada', temporada_id: TEMP, grupo: 'mesa', nombre: 'P', titulo: 'P', precio: 1 });
+ok('le agrega un producto', suyo.estado === 201, suyo.texto);
+ok('producto de temporada sin temporada, rechazado', (await crear('productos', { id: ID + '2', seccion: 'temporada', grupo: 'mesa', nombre: 'P', titulo: 'P', precio: 1 })).estado >= 400);
+await pedir('/rest/v1/temporadas?id=eq.' + TEMP, { metodo: 'DELETE', token: ella });
+ok('al borrarla se van sus productos', (await pedir('/rest/v1/productos?id=eq.' + ID, { token: ella })).datos?.length === 0);
+ok('borra la foto', (await pedir(ruta, { metodo: 'DELETE', token: ella })).estado === 200);
+
+console.log('\nFechas y colores de las temporadas');
+globalThis.window = {};
+(0, eval)(readFileSync(new URL('../js/temporadas.js', import.meta.url), 'utf8'));
+const T = window.VELMA_TEMPORADAS;
+const todas = Object.keys(T.DISENOS).filter(k => T.DISENOS[k].fechas).map(k => ({ id: k, diseno: k, cuando: 'auto', activa: true }));
+const toca = (hoy, lista = todas) => (T.elegir(lista, () => true, hoy) || { id: 'ninguna' }).id;
+const DIAS = { '2026-12-18': 'navidad', '2026-12-27': 'ano-nuevo', '2027-01-02': 'ano-nuevo', '2027-01-03': 'ninguna', '2027-02-14': 'san-valentin', '2027-02-15': 'ninguna',
+  '2027-03-28': 'pascua', '2028-04-16': 'pascua', '2027-05-09': 'dia-madre', '2028-05-14': 'dia-madre', '2027-06-20': 'dia-padre', '2027-07-28': 'fiestas-patrias', '2027-10-31': 'halloween' };
+for (const [dia, esperada] of Object.entries(DIAS)) ok(`${dia} → ${esperada}`, toca(dia) === esperada, toca(dia));
+const propia = { id: 'x', diseno: 'celebracion', cuando: 'anual', fecha_inicio: '2025-12-20', fecha_fin: '2026-01-05', activa: true };
+ok('una propia se repite y cruza el año', toca('2030-01-04', [propia]) === 'x' && toca('2030-01-06', [propia]) === 'ninguna');
+ok('apagada o sin productos, no sale', toca('2026-12-18', [{ ...todas[0], activa: false }]) === 'ninguna' && T.elegir(todas, () => false, '2026-12-18') === null);
+const raros = T.colores({ diseno: 'navidad', color_fondo: '#FFFFFF', color_acento: '#000000', color_principal: '#FFFF00' });
+ok('los colores ilegibles se corrigen', T.contraste(raros.fondo, '#FBF6EE') >= 7 && T.contraste(raros.acento, raros.fondo) >= 4.5 && raros.tarjetas.every(x => T.contraste(raros.principal, x) >= 4.5));
 
 console.log(fallos ? `\n${fallos} prueba(s) fallaron\n` : '\nTodo en orden\n');
 process.exitCode = fallos ? 1 : 0;
