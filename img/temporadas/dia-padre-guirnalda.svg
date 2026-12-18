@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><g id="b1"><path d="M-21 0H21L0 44Z" fill="#D9B277"/><path d="M-21 0H21L18 6H-18Z" fill="#F3DDB4"/></g><g id="b2"><path d="M-21 0H21L0 44Z" fill="#8FB0C9"/><path d="M-21 0H21L18 6H-18Z" fill="#C9DCE8"/></g><g id="m1"><g transform="translate(0 14)"><path d="M0 0C-8-9-24-13-27-9C-30-4-30 10-27 14C-24 18-8 12 0 5C8 12 24 18 27 14C30 10 30-4 27-9C24-13 8-9 0 0Z" fill="#C75B4A"/><rect x="-6" y="-5" width="12" height="14" rx="4" fill="#93392C"/></g></g><g id="m2"><g transform="translate(0 14)"><path d="M0 0C-8-9-24-13-27-9C-30-4-30 10-27 14C-24 18-8 12 0 5C8 12 24 18 27 14C30 10 30-4 27-9C24-13 8-9 0 0Z" fill="#F4EBDC"/><rect x="-6" y="-5" width="12" height="14" rx="4" fill="#CDBB9C"/></g></g></defs>
+  <path d="M-20 15.0 L40 23.8 L100 32.0 L160 39.3 L220 46.0 L280 51.8 L340 57.0 L400 61.3 L460 65.0 L520 67.8 L580 70.0 L640 71.3 L700 72.0 L760 71.8 L820 71.0 L880 69.3 L940 67.0 L1000 63.8 L1060 60.0 L1120 55.3 L1180 50.0 L1240 43.8 L1300 37.0 L1360 29.3 L1420 21.0 L1480 11.8" fill="none" stroke="#D9B277" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#b1" transform="translate(7 19.0) rotate(6.8)"/>
+  <use href="#m1" transform="translate(61 26.8) rotate(6.3)"/>
+  <use href="#b2" transform="translate(115 33.9) rotate(5.7)"/>
+  <use href="#m2" transform="translate(169 40.4) rotate(5.2)"/>
+  <use href="#b1" transform="translate(223 46.3) rotate(4.7)"/>
+  <use href="#m1" transform="translate(277 51.6) rotate(4.2)"/>
+  <use href="#b2" transform="translate(331 56.2) rotate(3.7)"/>
+  <use href="#m2" transform="translate(385 60.3) rotate(3.2)"/>
+  <use href="#b1" transform="translate(439 63.8) rotate(2.7)"/>
+  <use href="#m1" transform="translate(493 66.6) rotate(2.2)"/>
+  <use href="#b2" transform="translate(547 68.9) rotate(1.7)"/>
+  <use href="#m2" transform="translate(601 70.5) rotate(1.1)"/>
+  <use href="#b1" transform="translate(655 71.6) rotate(0.6)"/>
+  <use href="#m1" transform="translate(709 72.0) rotate(0.1)"/>
+  <use href="#b2" transform="translate(763 71.8) rotate(-0.4)"/>
+  <use href="#m2" transform="translate(817 71.0) rotate(-0.9)"/>
+  <use href="#b1" transform="translate(871 69.6) rotate(-1.4)"/>
+  <use href="#m1" transform="translate(925 67.6) rotate(-2.0)"/>
+  <use href="#b2" transform="translate(979 65.0) rotate(-2.5)"/>
+  <use href="#m2" transform="translate(1033 61.8) rotate(-3.0)"/>
+  <use href="#b1" transform="translate(1087 58.0) rotate(-3.5)"/>
+  <use href="#m1" transform="translate(1141 53.5) rotate(-4.0)"/>
+  <use href="#b2" transform="translate(1195 48.5) rotate(-4.5)"/>
+  <use href="#m2" transform="translate(1249 42.8) rotate(-5.0)"/>
+  <use href="#b1" transform="translate(1303 36.6) rotate(-5.5)"/>
+  <use href="#m1" transform="translate(1357 29.7) rotate(-6.0)"/>
+  <use href="#b2" transform="translate(1411 22.3) rotate(-6.6)"/>
+</svg>

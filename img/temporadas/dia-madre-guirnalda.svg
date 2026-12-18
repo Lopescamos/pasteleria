@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><g id="h"><path d="M0 0C6 -9 20 -9 28 0C20 9 6 9 0 0Z" fill="#8FB089" transform="translate(0 2) rotate(40)"/><path d="M0 0C6 -9 20 -9 28 0C20 9 6 9 0 0Z" fill="#6C9270" transform="translate(0 2) rotate(140)"/><circle cy="16" r="5" fill="#F8D9A8"/></g><g id="h2"><path d="M0 0C6 -9 20 -9 28 0C20 9 6 9 0 0Z" fill="#6C9270" transform="translate(0 2) rotate(60)"/><path d="M0 0C6 -9 20 -9 28 0C20 9 6 9 0 0Z" fill="#8FB089" transform="translate(0 2) rotate(120)"/></g><g id="f1"><g transform="translate(0 14)"><path d="M0 0C4.800000000000001 -7.2 16 -7.2 22.400000000000002 0C16 7.2 4.800000000000001 7.2 0 0Z" fill="#6C9270" transform="translate(8 8) rotate(30)"/><path d="M0 0C4.800000000000001 -7.2 16 -7.2 22.400000000000002 0C16 7.2 4.800000000000001 7.2 0 0Z" fill="#8FB089" transform="translate(-8 8) rotate(150)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(0)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(51.42857142857143)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(102.85714285714286)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(154.28571428571428)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(205.71428571428572)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(257.14285714285717)"/><ellipse cx="0" cy="-15.5" rx="9" ry="13" fill="#F3A6BC" transform="rotate(308.57142857142856)"/><circle r="7.000000000000001" fill="#F8D36B"/></g></g><g id="f2"><g transform="translate(0 12)"><ellipse cx="0" cy="-12.4" rx="7.199999999999999" ry="10.4" fill="#FFF1F3" transform="rotate(0)"/><ellipse cx="0" cy="-12.4" rx="7.199999999999999" ry="10.4" fill="#FFF1F3" transform="rotate(60)"/><ellipse cx="0" cy="-12.4" rx="7.199999999999999" ry="10.4" fill="#FFF1F3" transform="rotate(120)"/><ellipse cx="0" cy="-12.4" rx="7.199999999999999" ry="10.4" fill="#FFF1F3" transform="rotate(180)"/><ellipse cx="0" cy="-12.4" rx="7.199999999999999" ry="10.4" fill="#FFF1F3" transform="rotate(240)"/><ellipse cx="0" cy="-12.4" rx="7.199999999999999" ry="10.4" fill="#FFF1F3" transform="rotate(300)"/><circle r="5.6000000000000005" fill="#E98BA6"/></g></g><g id="f3"><g transform="translate(0 14)"><path d="M0 0C4.800000000000001 -7.2 16 -7.2 22.400000000000002 0C16 7.2 4.800000000000001 7.2 0 0Z" fill="#8FB089" transform="translate(8 8) rotate(30)"/><path d="M0 0C4.800000000000001 -7.2 16 -7.2 22.400000000000002 0C16 7.2 4.800000000000001 7.2 0 0Z" fill="#6C9270" transform="translate(-8 8) rotate(150)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(0)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(51.42857142857143)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(102.85714285714286)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(154.28571428571428)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(205.71428571428572)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(257.14285714285717)"/><ellipse cx="0" cy="-14.26" rx="8.28" ry="11.96" fill="#D9B3E0" transform="rotate(308.57142857142856)"/><circle r="6.44" fill="#FBE7A6"/></g></g></defs>
+  <path d="M-20 15.0 L40 23.8 L100 32.0 L160 39.3 L220 46.0 L280 51.8 L340 57.0 L400 61.3 L460 65.0 L520 67.8 L580 70.0 L640 71.3 L700 72.0 L760 71.8 L820 71.0 L880 69.3 L940 67.0 L1000 63.8 L1060 60.0 L1120 55.3 L1180 50.0 L1240 43.8 L1300 37.0 L1360 29.3 L1420 21.0 L1480 11.8" fill="none" stroke="#8FB089" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#f1" transform="translate(7 19.0) rotate(6.8)"/>
+  <use href="#h" transform="translate(61 26.8) rotate(6.3)"/>
+  <use href="#f2" transform="translate(115 33.9) rotate(5.7)"/>
+  <use href="#h2" transform="translate(169 40.4) rotate(5.2)"/>
+  <use href="#f3" transform="translate(223 46.3) rotate(4.7)"/>
+  <use href="#h" transform="translate(277 51.6) rotate(4.2)"/>
+  <use href="#f1" transform="translate(331 56.2) rotate(3.7)"/>
+  <use href="#h" transform="translate(385 60.3) rotate(3.2)"/>
+  <use href="#f2" transform="translate(439 63.8) rotate(2.7)"/>
+  <use href="#h2" transform="translate(493 66.6) rotate(2.2)"/>
+  <use href="#f3" transform="translate(547 68.9) rotate(1.7)"/>
+  <use href="#h" transform="translate(601 70.5) rotate(1.1)"/>
+  <use href="#f1" transform="translate(655 71.6) rotate(0.6)"/>
+  <use href="#h" transform="translate(709 72.0) rotate(0.1)"/>
+  <use href="#f2" transform="translate(763 71.8) rotate(-0.4)"/>
+  <use href="#h2" transform="translate(817 71.0) rotate(-0.9)"/>
+  <use href="#f3" transform="translate(871 69.6) rotate(-1.4)"/>
+  <use href="#h" transform="translate(925 67.6) rotate(-2.0)"/>
+  <use href="#f1" transform="translate(979 65.0) rotate(-2.5)"/>
+  <use href="#h" transform="translate(1033 61.8) rotate(-3.0)"/>
+  <use href="#f2" transform="translate(1087 58.0) rotate(-3.5)"/>
+  <use href="#h2" transform="translate(1141 53.5) rotate(-4.0)"/>
+  <use href="#f3" transform="translate(1195 48.5) rotate(-4.5)"/>
+  <use href="#h" transform="translate(1249 42.8) rotate(-5.0)"/>
+  <use href="#f1" transform="translate(1303 36.6) rotate(-5.5)"/>
+  <use href="#h" transform="translate(1357 29.7) rotate(-6.0)"/>
+  <use href="#f2" transform="translate(1411 22.3) rotate(-6.6)"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><g id="c"><path d="M0 0V10" stroke="#B79AD1" stroke-width="1.4"/><g transform="translate(0 32)"><ellipse cx="-11" cy="0" rx="12" ry="15" fill="#D8641C"/><ellipse cx="11" cy="0" rx="12" ry="15" fill="#D8641C"/><ellipse rx="11" ry="16.5" fill="#F28A35"/><path d="M-2-15C-2-21 2-23 6-23L7-20C4-20 3-18 3-15Z" fill="#7FA05A"/><path d="M-12-4L-4-4L-8-10ZM12-4L4-4L8-10Z" fill="#2B1B3D"/><path d="M-13 4Q0 15 13 4L8 5L5 9L1 6L-3 9L-7 5Z" fill="#2B1B3D"/></g></g><g id="m"><path d="M0 0V12" stroke="#B79AD1" stroke-width="1.4"/><g transform="translate(0 20) scale(.95)"><path d="M0-5L3-9L5-4C12-11 24-10 31-3C25-3 23 1 22 5C18 1 13 2 11 7C8 3 4 4 0 11C-4 4-8 3-11 7C-13 2-18 1-22 5C-23 1-25-3-31-3C-24-10-12-11-5-4L-3-9Z" fill="#9F7CC0"/></g></g><g id="e"><path d="M0 0V22" stroke="#B79AD1" stroke-width="1.4"/><path d="M0.0 -14.0L3.5 -4.8L13.3 -4.3L5.6 1.8L8.2 11.3L0.0 5.9L-8.2 11.3L-5.6 1.8L-13.3 -4.3L-3.5 -4.8Z" transform="translate(0 34)" fill="#F7D27A"/></g></defs>
+  <path d="M-20 15.0 L40 23.8 L100 32.0 L160 39.3 L220 46.0 L280 51.8 L340 57.0 L400 61.3 L460 65.0 L520 67.8 L580 70.0 L640 71.3 L700 72.0 L760 71.8 L820 71.0 L880 69.3 L940 67.0 L1000 63.8 L1060 60.0 L1120 55.3 L1180 50.0 L1240 43.8 L1300 37.0 L1360 29.3 L1420 21.0 L1480 11.8" fill="none" stroke="#B79AD1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#c" transform="translate(10 19.5) rotate(6.7)"/>
+  <use href="#m" transform="translate(70 28.0) rotate(6.2)"/>
+  <use href="#e" transform="translate(130 35.7) rotate(5.6)"/>
+  <use href="#m" transform="translate(190 42.7) rotate(5.0)"/>
+  <use href="#c" transform="translate(250 49.0) rotate(4.5)"/>
+  <use href="#m" transform="translate(310 54.5) rotate(3.9)"/>
+  <use href="#e" transform="translate(370 59.2) rotate(3.3)"/>
+  <use href="#m" transform="translate(430 63.2) rotate(2.8)"/>
+  <use href="#c" transform="translate(490 66.5) rotate(2.2)"/>
+  <use href="#m" transform="translate(550 69.0) rotate(1.6)"/>
+  <use href="#e" transform="translate(610 70.7) rotate(1.1)"/>
+  <use href="#m" transform="translate(670 71.7) rotate(0.5)"/>
+  <use href="#c" transform="translate(730 72.0) rotate(-0.1)"/>
+  <use href="#m" transform="translate(790 71.5) rotate(-0.7)"/>
+  <use href="#e" transform="translate(850 70.2) rotate(-1.2)"/>
+  <use href="#m" transform="translate(910 68.2) rotate(-1.8)"/>
+  <use href="#c" transform="translate(970 65.5) rotate(-2.4)"/>
+  <use href="#m" transform="translate(1030 62.0) rotate(-3.0)"/>
+  <use href="#e" transform="translate(1090 57.7) rotate(-3.5)"/>
+  <use href="#m" transform="translate(1150 52.7) rotate(-4.1)"/>
+  <use href="#c" transform="translate(1210 47.0) rotate(-4.7)"/>
+  <use href="#m" transform="translate(1270 40.5) rotate(-5.2)"/>
+  <use href="#e" transform="translate(1330 33.2) rotate(-5.8)"/>
+  <use href="#m" transform="translate(1390 25.2) rotate(-6.4)"/>
+</svg>
