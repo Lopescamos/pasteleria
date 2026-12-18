@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Velma</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ============ inicio de sesión ============ -->
+<main class="login" id="login" hidden>
+  <form class="card" id="form-login" autocomplete="on">
+    <h1>Velma <em>· panel</em></h1>
+    <p class="sub">Entra con tu correo y contraseña para editar la carta y la temporada.</p>
+    <label>Correo<input type="email" name="email" autocomplete="username" required></label>
+    <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="error" id="login-error" role="alert" hidden></p>
+    <button class="btn btn--main" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- ============ aviso: falta configurar ============ -->
+<main class="login" id="sin-config" hidden>
+  <div class="card">
+    <h1>Falta conectar Supabase</h1>
+    <p class="sub">Abre <code>js/supabase-config.js</code>, pega la URL y la clave pública (anon) de tu proyecto y vuelve a cargar esta página. Los pasos están en <code>supabase/README.md</code>.</p>
+  </div>
+</main>
+
+<!-- ============ panel ============ -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <strong class="brand">Velma <em>· panel</em></strong>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="productos" aria-selected="true">Productos</button>
+      <button role="tab" data-tab="temporada" aria-selected="false">Temporada</button>
+      <button role="tab" data-tab="cuenta" aria-selected="false">Cuenta</button>
+    </nav>
+    <span class="who" id="who"></span>
+    <a class="btn btn--ghost" href="../index.html" target="_blank" rel="noopener">Ver la página</a>
+    <button class="btn btn--ghost" id="salir" type="button">Salir</button>
+  </header>
+
+  <!-- productos -->
+  <section class="view" id="view-productos">
+    <div class="bar">
+      <div class="seg" id="seg-seccion">
+        <button type="button" data-seccion="carta" aria-pressed="true">La carta</button>
+        <button type="button" data-seccion="temporada" aria-pressed="false">Temporada</button>
+      </div>
+      <button class="btn btn--main" id="nuevo" type="button">+ Nuevo producto</button>
+    </div>
+    <p class="hint" id="aviso-temporada" hidden>Los productos de temporada solo se ven en la página mientras la temporada esté activa (pestaña “Temporada”).</p>
+    <div id="lista"></div>
+  </section>
+
+  <!-- temporada -->
+  <section class="view" id="view-temporada" hidden>
+    <form class="panel" id="form-temporada">
+      <h2>Edición de temporada</h2>
+      <p class="hint">Cambia textos, fotos y colores. Activa la temporada para que aparezca en la página; con fechas, se enciende y se apaga sola.</p>
+
+      <fieldset>
+        <legend>Cuándo se muestra</legend>
+        <label class="check"><input type="checkbox" name="activa"> Temporada activa</label>
+        <div class="row2">
+          <label>Desde (opcional)<input type="date" name="fecha_inicio"></label>
+          <label>Hasta (opcional)<input type="date" name="fecha_fin"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Textos</legend>
+        <label>Nombre en el menú<input name="nombre_menu" maxlength="24" required placeholder="Navidad"></label>
+        <label>Rótulo pequeño<input name="etiqueta" maxlength="40" placeholder="Edición navideña"></label>
+        <div class="row2">
+          <label>Título<input name="titulo" maxlength="40" required placeholder="Endulza tu"></label>
+          <label>Título en cursiva<input name="titulo_em" maxlength="30" placeholder="Navidad"></label>
+        </div>
+        <label>Texto de presentación<textarea name="texto" rows="3" maxlength="320"></textarea></label>
+        <label>Palabra grande de fondo<input name="fantasma" maxlength="16" placeholder="navidad"></label>
+        <div class="row2">
+          <label>Primer grupo (título)<input name="destacados_titulo" maxlength="40"></label>
+          <label>Primer grupo (etiqueta)<input name="destacados_nota" maxlength="40"></label>
+        </div>
+        <div class="row2">
+          <label>Segundo grupo (título)<input name="mesa_titulo" maxlength="40"></label>
+          <label>Segundo grupo (etiqueta)<input name="mesa_nota" maxlength="40"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Decoración (el tamaño es fijo, la foto se ajusta sola)</legend>
+        <div class="row2">
+          <div class="img-slot" data-slot="guirnalda_url">
+            <span class="slot-title">Guirnalda superior <small>1440 × 160</small></span>
+            <img class="slot-prev slot-prev--wide" alt="">
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <button class="btn btn--ghost btn--sm" type="button" data-reset>Usar la de siempre</button>
+          </div>
+          <div class="img-slot" data-slot="adorno_url">
+            <span class="slot-title">Adorno <small>160 × 160</small></span>
+            <img class="slot-prev" alt="">
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+            <button class="btn btn--ghost btn--sm" type="button" data-reset>Usar el de siempre</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Colores</legend>
+        <div class="row3">
+          <div class="color-slot" data-color="color_fondo"><span>Fondo de la sección</span><input type="color" value="#1f4b3a"><button class="btn btn--ghost btn--sm" type="button" data-reset>Por defecto</button></div>
+          <div class="color-slot" data-color="color_principal"><span>Color principal</span><input type="color" value="#2f6b4f"><button class="btn btn--ghost btn--sm" type="button" data-reset>Por defecto</button></div>
+          <div class="color-slot" data-color="color_acento"><span>Color de acento</span><input type="color" value="#e5b96b"><button class="btn btn--ghost btn--sm" type="button" data-reset>Por defecto</button></div>
+        </div>
+        <p class="hint">“Por defecto” vuelve al verde y dorado navideños.</p>
+      </fieldset>
+
+      <p class="error" id="temp-error" role="alert" hidden></p>
+      <button class="btn btn--main" type="submit">Guardar temporada</button>
+    </form>
+  </section>
+
+  <!-- cuenta -->
+  <section class="view" id="view-cuenta" hidden>
+    <form class="panel panel--narrow" id="form-cuenta">
+      <h2>Cambiar contraseña</h2>
+      <label>Nueva contraseña (mínimo 8 caracteres)<input type="password" name="nueva" minlength="8" autocomplete="new-password" required></label>
+      <p class="error" id="cuenta-error" role="alert" hidden></p>
+      <button class="btn btn--main" type="submit">Guardar contraseña</button>
+    </form>
+  </section>
+</div>
+
+<!-- ============ editor de producto ============ -->
+<dialog id="dlg-producto">
+  <form id="form-producto" method="dialog">
+    <header class="dlg-head">
+      <h2 id="dlg-titulo">Producto</h2>
+      <button class="btn btn--ghost btn--sm" type="button" data-cerrar>Cerrar</button>
+    </header>
+
+    <div class="dlg-body">
+      <div class="row2">
+        <label>Sección
+          <select name="seccion"><option value="carta">La carta</option><option value="temporada">Temporada</option></select>
+        </label>
+        <label>Grupo<select name="grupo"></select></label>
+      </div>
+
+      <label>Nombre completo <small>(sale en el mensaje de WhatsApp)</small><input name="nombre" maxlength="80" required placeholder="Torta de chocolate y fudge"></label>
+      <div class="row2">
+        <label>Título de la tarjeta<input name="titulo" maxlength="40" required placeholder="Chocolate"></label>
+        <label>Parte en cursiva<input name="titulo_em" maxlength="40" placeholder="y fudge"></label>
+      </div>
+      <label>Descripción corta<textarea name="descripcion" rows="2" maxlength="180" required></textarea></label>
+      <div class="row2">
+        <label>Precio (S/)<input name="precio" type="number" min="0" step="0.10" required></label>
+        <label class="check check--box"><input type="checkbox" name="activo"> Visible en la página</label>
+      </div>
+
+      <div class="img-slot img-slot--prod" id="slot-foto">
+        <span class="slot-title">Foto</span>
+        <img class="slot-prev" alt="">
+        <input type="file" accept="image/jpeg,image/png,image/webp">
+        <label>Descripción de la foto <small>(para lectores de pantalla)</small><input name="imagen_alt" maxlength="140"></label>
+        <label>Encuadre
+          <select name="imagen_pos"><option value="">Centro</option><option value="50% 20%">Más arriba</option><option value="50% 80%">Más abajo</option><option value="30% 50%">Más a la izquierda</option><option value="70% 50%">Más a la derecha</option></select>
+        </label>
+      </div>
+
+      <fieldset id="fs-destacado" hidden>
+        <legend>Tarjeta grande</legend>
+        <label class="check"><input type="checkbox" name="destacado"> Mostrar como producto estrella</label>
+        <label>Rótulo<input name="kicker" maxlength="40" placeholder="Especial de temporada"></label>
+      </fieldset>
+
+      <details class="more-info">
+        <summary>Ventana de detalle (opcional)</summary>
+        <label>Insignia<input name="etiqueta" maxlength="30" placeholder="La más pedida"></label>
+        <label>Descripción larga<textarea name="descripcion_larga" rows="3" maxlength="400"></textarea></label>
+        <span class="slot-title">Datos <small>(hasta 4: nombre y valor)</small></span>
+        <div id="datos"></div>
+        <label>Ingredientes <small>(uno por línea)</small><textarea name="ingredientes" rows="5"></textarea></label>
+        <label>Contiene alérgenos<input name="alergenos" maxlength="80" placeholder="gluten, huevo y lácteos"></label>
+        <label>Nota<input name="nota" maxlength="140" placeholder="Se conserva 3 días refrigerada."></label>
+      </details>
+
+      <p class="error" id="prod-error" role="alert" hidden></p>
+    </div>
+
+    <footer class="dlg-foot">
+      <button class="btn btn--danger" type="button" id="borrar">Eliminar</button>
+      <span class="grow"></span>
+      <button class="btn btn--ghost" type="button" data-cerrar>Cancelar</button>
+      <button class="btn btn--main" type="submit" id="guardar">Guardar</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="../js/supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
