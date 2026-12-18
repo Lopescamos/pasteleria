@@ -347,6 +347,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fab:hover .fab__tip,.fab.tip .fab__tip{opacity:1;transform:translate(0,-50%)}
 body.has-order .fab{bottom:80px}
 
+@media (max-width:599px){ .xs-hide{display:none} }
+@media (min-width:600px){
+  .scene,.nav{padding-left:40px;padding-right:40px}
+  .links{margin:0 -40px;padding:0 40px}
+  .caps{grid-template-columns:repeat(3,1fr)}
+  .badge{top:auto;bottom:4%}
+  .wordwrap{margin-left:-40px;margin-right:-40px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .foot{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}
+  .foot__brand{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:24px}
+  .foot__brand .logo{grid-column:1}
+  .foot__brand p{grid-column:1}
+  .foot__cta{grid-column:2;grid-row:1 / span 2;width:auto;margin:0}
+  .foot__grid{grid-template-columns:1fr 1fr 1fr}
+  .foot__social{grid-column:auto}
+  .legal .totop{margin-left:auto}
+  .tray{left:50%;right:auto;width:min(560px,calc(100% - 120px));transform:translate(-50%,140%)}
+  .tray.show{transform:translateX(-50%)}
+  body.has-order .fab{bottom:14px}
+}
+
 /* =========================================================
    ESCRITORIO: pantalla única, cinco escenas
    ========================================================= */
@@ -535,6 +557,13 @@ body.has-order .fab{bottom:80px}
 
   .pre .s-hero .ui,.pre .links a,.pre .logo,.pre .nav .pill,.pre .glyphs,.pre .dots{opacity:0}
 }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .map__pin i,.map:hover .map__pin,.blob,.badge .ring,.fab::after,.next-hint .arrow,.feat-badge .ring{animation:none}
+  .flake{display:none}
+  .card,.card .ph img,.word i,.pill,.split .ch,.tile{transition:none}
+}
+
 /* =========================================================
    VENTANA DE DETALLE DEL PRODUCTO
    ========================================================= */
