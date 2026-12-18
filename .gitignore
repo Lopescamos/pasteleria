@@ -1,0 +1,9 @@
+# Editor y herramientas locales
+.idea/
+.claude/
+.impeccable/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+desktop.ini

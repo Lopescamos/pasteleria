@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="gbG" cx=".35" cy=".3">
+      <stop offset="0%" stop-color="#FFF1C9"/>
+      <stop offset="55%" stop-color="#E5B96B"/>
+      <stop offset="100%" stop-color="#9A6B25"/>
+    </radialGradient>
+    <radialGradient id="gbI" cx=".35" cy=".3">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#EFE6D2"/>
+      <stop offset="100%" stop-color="#BFB39A"/>
+    </radialGradient>
+
+    <g id="pine">
+      <g stroke-linecap="round" fill="none">
+        <line x1="0" y1="-2" x2="-26" y2="18" stroke="#3E7A55" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="-20" y2="28" stroke="#4F8F63" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="-12" y2="33" stroke="#3E7A55" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="-4" y2="36" stroke="#4F8F63" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="4" y2="36" stroke="#3E7A55" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="12" y2="33" stroke="#4F8F63" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="20" y2="28" stroke="#3E7A55" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="26" y2="18" stroke="#4F8F63" stroke-width="2.6"/>
+        <line x1="0" y1="-2" x2="-18" y2="8" stroke="#68A97B" stroke-width="2"/>
+        <line x1="0" y1="-2" x2="18" y2="8" stroke="#68A97B" stroke-width="2"/>
+      </g>
+      <!-- nieve sobre las agujas -->
+      <g fill="#fff" opacity=".85">
+        <ellipse cx="-19" cy="12" rx="4" ry="1.6" transform="rotate(35 -19 12)"/>
+        <ellipse cx="19" cy="12" rx="4" ry="1.6" transform="rotate(-35 19 12)"/>
+        <ellipse cx="0" cy="2" rx="3.5" ry="1.5"/>
+      </g>
+    </g>
+
+    <g id="baubleG">
+      <rect x="-3" y="-18" width="6" height="4" fill="#9A6B25" rx="1"/>
+      <path d="M-3 -14 L -3 -10 L 3 -10 L 3 -14" fill="#E5B96B"/>
+      <circle cx="0" cy="0" r="13" fill="url(#gbG)"/>
+      <ellipse cx="-4" cy="-4" rx="3" ry="5" fill="white" opacity=".45"/>
+    </g>
+    <g id="baubleI">
+      <rect x="-3" y="-18" width="6" height="4" fill="#B8A988" rx="1"/>
+      <path d="M-3 -14 L -3 -10 L 3 -10 L 3 -14" fill="#D9CFB8"/>
+      <circle cx="0" cy="0" r="13" fill="url(#gbI)"/>
+      <ellipse cx="-4" cy="-4" rx="3" ry="5" fill="white" opacity=".7"/>
+    </g>
+    <g id="baubleBig">
+      <rect x="-4" y="-24" width="8" height="5" fill="#9A6B25" rx="1"/>
+      <circle cx="0" cy="0" r="20" fill="url(#gbG)"/>
+      <ellipse cx="-6" cy="-6" rx="5" ry="7" fill="white" opacity=".45"/>
+      <path d="M-18 2 Q 0 12 18 2" stroke="#FFF1C9" stroke-width="1.3" fill="none" opacity=".6"/>
+    </g>
+    <!-- bayas de nieve -->
+    <g id="berries">
+      <circle cx="-4" cy="0" r="2.8" fill="#fff"/>
+      <circle cx="4" cy="0" r="2.8" fill="#fff"/>
+      <circle cx="0" cy="5" r="2.8" fill="#F6EBCB"/>
+    </g>
+    <!-- lazo champagne -->
+    <g id="bow">
+      <path d="M-14 -5 Q -6 -8 0 0 Q 6 -8 14 -5 Q 10 2 0 0 Q -10 2 -14 -5 Z" fill="#F0DFB4"/>
+      <path d="M-14 -5 Q -6 -8 0 0 Q 6 -8 14 -5" fill="none" stroke="#C9A65A" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3" fill="#C9A65A"/>
+      <path d="M-2 2 L -5 10 M2 2 L 5 10" stroke="#F0DFB4" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <path d="M0 15 Q 720 160 1440 15" fill="none" stroke="#1A3B2A" stroke-width="2.5" opacity=".6"/>
+
+  <g>
+    <use href="#pine" transform="translate(30 22)"/><use href="#pine" transform="translate(90 36)"/>
+    <use href="#pine" transform="translate(150 49)"/><use href="#pine" transform="translate(210 61)"/>
+    <use href="#pine" transform="translate(270 73)"/><use href="#pine" transform="translate(330 84)"/>
+    <use href="#pine" transform="translate(390 94)"/><use href="#pine" transform="translate(450 102)"/>
+    <use href="#pine" transform="translate(510 109)"/><use href="#pine" transform="translate(570 114)"/>
+    <use href="#pine" transform="translate(630 118)"/><use href="#pine" transform="translate(690 120)"/>
+    <use href="#pine" transform="translate(750 120)"/><use href="#pine" transform="translate(810 118)"/>
+    <use href="#pine" transform="translate(870 114)"/><use href="#pine" transform="translate(930 109)"/>
+    <use href="#pine" transform="translate(990 102)"/><use href="#pine" transform="translate(1050 94)"/>
+    <use href="#pine" transform="translate(1110 84)"/><use href="#pine" transform="translate(1170 73)"/>
+    <use href="#pine" transform="translate(1230 61)"/><use href="#pine" transform="translate(1290 49)"/>
+    <use href="#pine" transform="translate(1350 36)"/><use href="#pine" transform="translate(1410 22)"/>
+  </g>
+
+  <use href="#baubleG" transform="translate(180 60)"/>
+  <use href="#baubleI" transform="translate(360 93)"/>
+  <use href="#baubleG" transform="translate(540 117)"/>
+  <use href="#baubleBig" transform="translate(720 128)"/>
+  <use href="#baubleG" transform="translate(900 117)"/>
+  <use href="#baubleI" transform="translate(1080 93)"/>
+  <use href="#baubleG" transform="translate(1260 60)"/>
+
+  <use href="#berries" transform="translate(240 75)"/>
+  <use href="#berries" transform="translate(630 118)"/>
+  <use href="#berries" transform="translate(810 118)"/>
+  <use href="#berries" transform="translate(1200 75)"/>
+
+  <use href="#bow" transform="translate(130 48)"/>
+  <use href="#bow" transform="translate(1310 48)"/>
+</svg>
