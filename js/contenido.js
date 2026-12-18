@@ -40,7 +40,13 @@
   async function obtener() {
     if (cfg.url && cfg.anonKey) {
       try {
-        const d = await desdeSupabase();
+        const inicio = Date.now();
+        const d = await desdeSupabase().catch(e => {
+          // pestaña en segundo plano: el navegador la congela y el límite salta tarde, aunque
+          // Supabase haya respondido. Se pide otra vez para no mostrar precios viejos.
+          if (Date.now() - inicio > TIMEOUT + 1000) return desdeSupabase();
+          throw e;
+        });
         try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) { /* sin espacio: no pasa nada */ }
         return d;
       } catch (e) {
@@ -180,6 +186,10 @@
     txt('#gx2', t.mesa_titulo || '');       txt('a.chip[href="#g-mesa"]', t.mesa_titulo || '');
     const h2 = q('[data-temp="titulo"]');
     if (h2) h2.innerHTML = esc(t.titulo) + (t.titulo_em ? `<br><em>${esc(t.titulo_em)}</em>` : '');
+    // la carta invita a seguir bajando hacia la temporada
+    const et = t.etiqueta || '', destino = /^edici[oó]n/i.test(et) ? 'la ' + et[0].toLowerCase() + et.slice(1) : (t.nombre_menu || 'la temporada');
+    const carta = q('#carta');
+    if (carta) { carta.dataset.next = 'ver ' + destino; txt('#carta .next-hint > span:not(.bar)', 'Sigue bajando para ver ' + destino); }
     const gar = q('.xmas-garland'), ado = q('.xmas-ornament');
     if (gar && t.guirnalda_url) gar.src = t.guirnalda_url;
     if (ado && t.adorno_url) ado.src = t.adorno_url;
