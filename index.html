@@ -1,20 +1,53 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-PE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Velma · Pastelería</title>
-<meta name="description" content="Tortas por encargo y dulces del día. Arma tu pedido en la carta y envíalo directo a nuestro WhatsApp.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Velma · Pastelería">
-<meta property="og:description" content="Tortas por encargo y dulces del día. Pide por WhatsApp.">
-<meta property="og:image" content="img/torta-cumpleanos.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Velma · Tortas por encargo y dulces del día</title>
+<meta name="description" content="Pastelería artesanal: tortas por encargo y dulces recién horneados cada mañana. Arma tu pedido en la carta y envíalo por WhatsApp.">
 <meta name="theme-color" content="#FFF6EF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram). Tiene que llevar la
+     dirección completa: si la página cambia de dominio, actualiza estas dos líneas. -->
+<meta property="og:url" content="https://lopescamos.github.io/pasteleria/">
+<meta property="og:image" content="https://lopescamos.github.io/pasteleria/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Velma, pastelería: tortas por encargo y dulces del día">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Velma · Pastelería">
+<meta property="og:description" content="Tortas por encargo y dulces del día. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="manifest" href="sitio.webmanifest">
+
+<script>
+/* El inicio aparece cuando llegan las letras, o a los 0,9 s como mucho: nunca espera a los datos
+   de la carta. Sin JavaScript se ve siempre. */
+(function (h) {
+  var n = 0, listo = function () { h.classList.add('listo'); };
+  h.classList.add('js');
+  if (location.hash.length > 1 && location.hash !== '#inicio') h.classList.add('directo');
+  setTimeout(listo, 900);
+  window.letras = function () {
+    if (++n < 2 || !document.fonts) return;
+    Promise.all(['400 80px Fraunces', 'italic 300 80px Fraunces', '900 80px Fraunces', '16px "DM Sans"', '40px "Pinyon Script"']
+      .map(function (f) { return document.fonts.load(f, 'Velma'); })).then(listo, listo);
+  };
+})(document.documentElement);
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:opsz,wght@9..40,400..600&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=9">
+<!-- Solo las variantes que se usan: 105 KB en lugar de 363. La segunda trae nada más que las letras
+     del logotipo y de las frases a mano; si cambias esos textos, agrega sus letras en text=. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,144,400..600,100,0;1,144,300..600,100,1&display=swap" onload="this.rel==='preload'?this.rel='stylesheet':letras()">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,144,900,100,1;1,144,700,100,1&family=Pinyon+Script&text=Velmahco%20ns%C3%ADdrt&display=swap" onload="this.rel==='preload'?this.rel='stylesheet':letras()">
+<link rel="stylesheet" href="estilos.css?v=11">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,144,400..600,100,0;1,144,300..600,100,1&display=swap">
+</noscript>
 </head>
 <body>
 <a class="skip" href="#carta">Ir a la carta</a>
@@ -27,7 +60,8 @@
   <symbol id="i-plus" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-bag" viewBox="0 0 20 20"><path d="M4 6.5h12l-1 11H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8V5.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-chev" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 14 14"><path d="M7 13s4.5-4.2 4.5-7.4A4.5 4.5 0 0 0 2.5 5.6C2.5 8.8 7 13 7 13z" fill="currentColor"/><circle cx="7" cy="5.7" r="1.6" fill="#3A1F2B"/></symbol>
+  <symbol id="i-torta" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33h26M9 33v-9a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v9"/><path d="M9 26.5c1.8 1.8 3.7 1.8 5.5 0s3.7-1.8 5.5 0 3.7 1.8 5.5 0 3.7-1.8 5.5 0"/><path d="M20 21v-6.5M20 11.5c1.7-1.6 1.7-3.2 0-5-1.7 1.8-1.7 3.4 0 5z"/></g></symbol>
+  <symbol id="i-caja" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M7 16h26v16H7z"/><path d="M7 16l4-7h18l4 7M20 9v23"/></g></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z" fill="currentColor"/></symbol>
   <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14.5 3c.3 2.4 1.8 3.9 4.2 4.1v3a7 7 0 0 1-4.1-1.3v5.9a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.1a2.6 2.6 0 1 0 1.8 2.4V3z" fill="currentColor"/></symbol>
@@ -35,16 +69,16 @@
 
 <div class="bg" aria-hidden="true">
   <div class="tint"></div>
-  <div class="xmas-wash"></div>
   <div class="blobs"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span></div>
+  <div class="xmas-wash"></div>
   <div class="grain"></div>
 </div>
 
-<div class="stage pre">
+<div class="stage">
 <div class="frame">
 
   <header class="nav">
-    <a class="logo" href="#inicio" data-go="0" aria-label="Velma, inicio">
+    <a class="logo" href="#inicio" aria-label="Velma, inicio">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="19" fill="#F6C3D1"/>
         <circle cx="20" cy="9.6" r="3" fill="#D96A8C"/>
@@ -55,39 +89,33 @@
       </svg>
       <span class="brand-name">Velma</span>
     </a>
-    <ul class="links">
-      <li><a href="#inicio" data-go="0" aria-current="true">Inicio</a></li>
-      <li><a href="#carta" data-go="1">Carta</a></li>
-      <li><a href="#temporada" data-go="2" data-temp-menu>Navidad</a></li>
-      <li><a href="#como-pedir" data-go="3">Cómo pedir</a></li>
-      <li><a href="#obrador" data-go="4">Nosotros</a></li>
-      <li><a href="#visitanos" data-go="5">Visítanos</a></li>
-    </ul>
-    <a class="pill pill--sm pill--wa" data-wa="general" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir<span class="xs-hide"> por WhatsApp</span></span></a>
+    <nav class="links" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio" aria-current="true">Inicio</a></li>
+        <li><a href="#carta">Carta</a></li>
+        <li data-temporada hidden><a href="#temporada" data-temp-menu>Temporada</a></li>
+        <li><a href="#como-pedir">Cómo pedir</a></li>
+        <li><a href="#obrador">Nosotros</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+      </ul>
+    </nav>
+    <a class="pill pill--sm pill--wa" data-wa="general" data-pedido href="#visitanos" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="pill__t">Pedir<span class="xs-hide"> por WhatsApp</span></span></a>
   </header>
 
-  <div class="glyphs" aria-hidden="true">
-    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1Q9 7 15 8Q9 9 8 15Q7 9 1 8Q7 7 8 1z"/></svg>
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 14S2 10.2 2 6.2A3 3 0 0 1 8 4.6a3 3 0 0 1 6 1.6C14 10.2 8 14 8 14z"/></svg>
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="5" cy="11" r="2.6"/><circle cx="11" cy="11.6" r="2.6"/><path d="M5 8.4C6 5 8 3 11.5 1.8M11 9C10.6 6 10.8 4 11.5 1.8"/></svg>
-    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="2.8" r="1.3"/><circle cx="13.2" cy="8" r="1.3"/><circle cx="8" cy="13.2" r="1.3"/><circle cx="2.8" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/></svg>
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 9.5h10L11.6 14H4.4z"/><path d="M3 9.5C3 6 5.2 3.6 8 3.6s5 2.4 5 5.9"/></svg>
-  </div>
-
   <nav class="dots" aria-label="Secciones">
-    <button type="button" data-go="0" aria-current="true">1<span>Inicio</span></button><i class="rule" aria-hidden="true"></i>
-    <button type="button" data-go="1">2<span>La carta</span></button><i class="rule" aria-hidden="true"></i>
-    <button type="button" data-go="2">3<span data-temp-menu>Navidad</span></button><i class="rule" aria-hidden="true"></i>
-    <button type="button" data-go="3">4<span>Cómo pedir</span></button><i class="rule" aria-hidden="true"></i>
-    <button type="button" data-go="4">5<span>El obrador</span></button><i class="rule" aria-hidden="true"></i>
-    <button type="button" data-go="5">6<span>Visítanos</span></button>
+    <a href="#inicio" aria-current="true"><b>1</b><span>Inicio</span></a>
+    <a href="#carta"><b>2</b><span>La carta</span></a>
+    <a href="#temporada" data-temporada hidden><b>3</b><span data-temp-menu>Temporada</span></a>
+    <a href="#como-pedir"><b>3</b><span>Cómo pedir</span></a>
+    <a href="#obrador"><b>4</b><span>Nosotros</span></a>
+    <a href="#visitanos"><b>5</b><span>Visítanos</span></a>
   </nav>
 
   <div class="push" aria-hidden="true"><span class="push__t">Sigue bajando</span><span class="bar"><i></i></span></div>
 
   <main>
-  <!-- ================= 0 · INICIO ================= -->
-  <section class="scene s-hero on" id="inicio" data-tint="#FFF6EF" aria-labelledby="t-inicio">
+  <!-- ================= INICIO ================= -->
+  <section class="scene s-hero on" id="inicio" aria-labelledby="t-inicio">
     <h1 class="h1 disp ui pos" id="t-inicio">
       <span class="mask"><span>Horneamos</span></span>
       <span class="mask"><span><em>pequeñas</em> alegrías</span></span>
@@ -96,17 +124,23 @@
     <p class="script ui pos" aria-hidden="true">hecho a mano</p>
 
     <div class="intro ui pos">
-      <p>Tortas enteras por encargo y una vitrina que cambia cada mañana. Arma tu pedido en la carta y te llega directo a nuestro WhatsApp.</p>
-      <a class="more" href="#carta" data-go="1">Ver la carta<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      <p>Tortas enteras por encargo y una vitrina que cambia cada mañana. Arma tu pedido y envíalo por WhatsApp.</p>
+      <a class="pill pill--l" href="#carta">Ver la carta<svg aria-hidden="true"><use href="#i-down"/></svg></a>
     </div>
 
     <div class="media">
       <figure class="arch ui pos">
-        <img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada de frambuesa" fetchpriority="high" decoding="async" style="object-position:30% 50%">
-        <figcaption class="sticker"><span>Cupcake<span class="xs-hide"> de frambuesa</span></span> <b>S/ 7.90</b></figcaption>
+        <picture>
+          <source type="image/webp" srcset="img/mini/cupcakes-480.webp 480w, img/mini/cupcakes-960.webp 960w" sizes="(max-width:999px) 100vw, 40vw">
+          <img src="img/cupcakes.jpg" width="960" height="720" alt="Cupcakes con crema rosada de frambuesa" fetchpriority="high" decoding="async" style="object-position:30% 50%">
+        </picture>
+        <figcaption class="sticker"><span>Cupcake<span class="xs-hide"> de frambuesa</span></span> <b data-precio="cupcake">S/ 7.90</b></figcaption>
       </figure>
       <div class="circle ui pos">
-        <img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="img/mini/tarta-frutas-480.webp 480w, img/mini/tarta-frutas-960.webp 960w" sizes="(max-width:999px) 70vw, 20vw">
+          <img src="img/tarta-frutas.jpg" width="960" height="640" alt="Tarta cubierta de kiwi, durazno, frambuesas y uvas" decoding="async">
+        </picture>
       </div>
       <div class="badge ui pos" aria-hidden="true">
         <svg viewBox="0 0 120 120">
@@ -121,9 +155,9 @@
     </div>
 
     <ul class="caps ui pos">
-      <li class="mi"><span class="num">01</span><span class="txt"><strong>Tortas por encargo</strong>con 48 h de aviso</span></li>
-      <li class="mi"><span class="num">02</span><span class="txt"><strong>Pedidos por WhatsApp</strong>te respondemos en el día</span></li>
-      <li class="mi"><span class="num">03</span><span class="txt"><strong>Recojo en tienda</strong>en cajas listas</span></li>
+      <li class="mi"><svg aria-hidden="true"><use href="#i-torta"/></svg><span class="txt"><strong>Tortas por encargo</strong>con 48 h de aviso</span></li>
+      <li class="mi"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="txt"><strong>Pide por WhatsApp</strong>respondemos en el día</span></li>
+      <li class="mi"><svg aria-hidden="true"><use href="#i-caja"/></svg><span class="txt"><strong>Recojo en tienda</strong>en cajas listas</span></li>
     </ul>
 
     <div class="wordwrap ui pos" aria-hidden="true">
@@ -131,14 +165,12 @@
     </div>
   </section>
 
-  <!-- ================= 1 · LA CARTA (scroll propio) ================= -->
-  <section class="scene s-menu" id="carta" data-tint="#FCE9EE" data-prev="volver al inicio" data-next="ver la edición navideña" aria-labelledby="t-carta">
+  <!-- ================= LA CARTA (scroll propio en escritorio) =================
+       Las tarjetas las dibuja js/contenido.js; los .hueco reservan su lugar mientras llegan. -->
+  <section class="scene s-menu" id="carta" data-prev="volver al inicio" data-next="ver cómo pedir" aria-labelledby="t-carta">
     <div class="scroller" tabindex="-1">
       <div class="menu-head ui">
-        <div>
-          <p class="lbl">La carta</p>
-          <h2 class="h2 disp split" id="t-carta">Nuestra <em>carta</em></h2>
-        </div>
+        <h2 class="h2 disp split" id="t-carta">Nuestra <em>carta</em></h2>
         <div>
           <p class="para">Agrega lo que quieras y envía el pedido por WhatsApp. Las tortas enteras se encargan con 48 horas de aviso; lo del mostrador sale cada mañana.</p>
           <nav class="chips" aria-label="Categorías">
@@ -150,48 +182,47 @@
       </div>
 
       <section class="group" id="g-tortas" aria-labelledby="gt1">
-        <div class="group-head ui"><span class="num">01</span><h3 id="gt1">Tortas enteras</h3><span class="note">Con 48 h de aviso</span></div>
-        <div class="grid" data-grupo="tortas"></div>
+        <div class="group-head ui"><h3 id="gt1">Tortas enteras</h3><span class="note">Con 48 h de aviso</span></div>
+        <div class="grid" data-grupo="tortas" aria-busy="true"><i class="hueco"></i><i class="hueco"></i><i class="hueco"></i><i class="hueco"></i></div>
       </section>
 
       <div class="groups-pair">
         <section class="group" id="g-mostrador" aria-labelledby="gt2">
-          <div class="group-head ui"><span class="num">02</span><h3 id="gt2">Del mostrador</h3><span class="note">Cada mañana</span></div>
-          <div class="grid" data-grupo="mostrador"></div>
+          <div class="group-head ui"><h3 id="gt2">Del mostrador</h3><span class="note">Cada mañana</span></div>
+          <div class="grid" data-grupo="mostrador" aria-busy="true"><i class="hueco"></i><i class="hueco"></i></div>
         </section>
         <section class="group" id="g-tartas" aria-labelledby="gt3">
-          <div class="group-head ui"><span class="num">03</span><h3 id="gt3">Tartas</h3><span class="note">Con 48 h de aviso</span></div>
-          <div class="grid" data-grupo="tartas"></div>
+          <div class="group-head ui"><h3 id="gt3">Tartas</h3><span class="note">Con 48 h de aviso</span></div>
+          <div class="grid" data-grupo="tartas" aria-busy="true"><i class="hueco"></i><i class="hueco"></i></div>
         </section>
       </div>
 
       <div class="next-hint" aria-hidden="true">
         <strong>¿Ya elegiste?</strong>
-        <span>Sigue bajando para ver la edición navideña</span>
+        <span>Sigue bajando para ver cómo pedir</span>
         <svg class="arrow"><use href="#i-down"/></svg>
         <span class="bar"><i></i></span>
       </div>
     </div>
   </section>
 
-  <!-- ================= 2 · TEMPORADA (Navidad, San Valentín…) ================= 
-       Textos, colores y decoración salen de la temporada vigente: los diseños están en
-       js/temporadas.js y sus imágenes en img/temporadas/. Lo de abajo es solo el punto de partida.
-       Los productos usan el mismo sistema que La carta (data-id, modal, pedido por WhatsApp). -->
-  <section class="scene s-xmas" id="temporada" data-tint="#FFF6EF" data-prev="volver a la carta" data-next="ver cómo pedir" aria-labelledby="t-xmas">
-    <div class="ghost ui" aria-hidden="true" data-temp="fantasma">navidad</div>
-    <img class="xmas-garland" src="img/temporadas/navidad-guirnalda.svg" width="1440" height="160" alt="" aria-hidden="true">
-    <img class="xmas-ornament" src="img/temporadas/navidad-adorno.svg" width="160" height="160" alt="" aria-hidden="true">
+  <!-- ================= TEMPORADA (Navidad, San Valentín…) =================
+       Oculta hasta saber si hay una vigente. Textos, colores y decoración salen de ella: los
+       diseños están en js/temporadas.js y sus imágenes en img/temporadas/. -->
+  <section class="scene s-xmas" id="temporada" data-prev="volver a la carta" data-next="ver cómo pedir" aria-labelledby="t-xmas" hidden>
+    <div class="ghost ui" aria-hidden="true" data-temp="fantasma"></div>
+    <img class="xmas-garland" src="img/temporadas/celebracion-guirnalda.svg" loading="lazy" width="1440" height="160" alt="">
+    <img class="xmas-ornament" src="img/temporadas/celebracion-adorno.svg" loading="lazy" width="160" height="160" alt="">
 
     <div class="scroller" tabindex="-1">
       <div class="menu-head ui">
         <div>
-          <p class="lbl" data-temp="etiqueta">Edición navideña</p>
-          <h2 class="h2 disp split" id="t-xmas" data-temp="titulo">Endulza tu<br><em>Navidad</em></h2>
+          <p class="lbl" data-temp="etiqueta"></p>
+          <h2 class="h2 disp split" id="t-xmas" data-temp="titulo">Temporada</h2>
         </div>
         <div>
-          <p class="para" data-temp="texto">Tortas, panetón y postres para compartir en familia. Agrégalos a tu pedido igual que el resto de la carta; las tortas navideñas se encargan con anticipación.</p>
-          <nav class="chips" aria-label="Secciones navideñas">
+          <p class="para" data-temp="texto"></p>
+          <nav class="chips" aria-label="Grupos de la temporada">
             <a class="chip" href="#g-vendido">Lo más vendido</a>
             <a class="chip" href="#g-mesa">Más para tu mesa</a>
           </nav>
@@ -199,12 +230,12 @@
       </div>
 
       <section class="group" id="g-vendido" aria-labelledby="gx1">
-        <div class="group-head ui"><span class="num">01</span><h3 id="gx1">Lo más vendido</h3><span class="note" data-temp="destacados_nota">Edición limitada</span></div>
+        <div class="group-head ui"><h3 id="gx1">Lo más vendido</h3><span class="note" data-temp="destacados_nota"></span></div>
         <div data-grupo="vendido"></div>
       </section>
 
       <section class="group" id="g-mesa" aria-labelledby="gx2">
-        <div class="group-head ui"><span class="num">02</span><h3 id="gx2">Más para tu mesa</h3><span class="note" data-temp="mesa_nota">Con 48 h de aviso</span></div>
+        <div class="group-head ui"><h3 id="gx2">Más para tu mesa</h3><span class="note" data-temp="mesa_nota"></span></div>
         <div class="grid" data-grupo="mesa"></div>
       </section>
 
@@ -219,45 +250,46 @@
     <div class="snow" aria-hidden="true"></div>
   </section>
 
-  <!-- ================= 3 · CÓMO PEDIR ================= -->
-  <section class="scene s-how" id="como-pedir" data-tint="#EEF6EC" aria-labelledby="t-how">
-    <p class="lbl ui pos">Cómo pedir</p>
-    <h2 class="h2 disp split ui pos" id="t-how">Así de<br><em>fácil</em></h2>
-    <p class="para ui pos">Sin formularios ni cuentas: el botón arma el mensaje con tu pedido y nos llega directo a WhatsApp. Te respondemos en el día.</p>
-    <div class="row ui pos">
-      <a class="pill" href="#carta" data-go="1">Empezar mi pedido<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="more" data-wa="duda" href="#" target="_blank" rel="noopener">Tengo una duda</a>
-    </div>
-    <div class="tags ui pos">
-      <span class="tag"><i></i>Tortas enteras: 48 h de aviso</span>
-      <span class="tag"><i></i>Recojo en tienda</span>
-      <span class="tag"><i></i>Pago al confirmar</span>
+  <!-- ================= CÓMO PEDIR ================= -->
+  <section class="scene s-how" id="como-pedir" aria-labelledby="t-how">
+    <div class="col pos">
+      <h2 class="h2 disp split ui" id="t-how">Pedir es<br><em>así de fácil</em></h2>
+      <p class="para ui">Sin cuentas ni registros: el botón arma el mensaje con tu pedido y nos llega directo a WhatsApp. Te respondemos en el día.</p>
+      <div class="row ui">
+        <a class="pill" href="#carta">Empezar mi pedido<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" data-wa="duda" href="#visitanos" target="_blank" rel="noopener">Tengo una duda</a>
+      </div>
+      <ul class="tags ui">
+        <li class="tag">Tortas enteras: 48 h de aviso</li>
+        <li class="tag">Recojo en tienda</li>
+        <li class="tag">Pago al confirmar</li>
+      </ul>
     </div>
     <ol class="steps pos">
       <li class="stp ui">
-        <span class="big">01</span><h3>Elige en la carta</h3><p>Agrega tortas y dulces con el botón “Agregar”. Tu pedido se guarda abajo.</p>
-        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 15h24l-2 18H10z" stroke-linejoin="round"/><path d="M14 15v-3a6 6 0 0 1 12 0v3" stroke-linecap="round"/></svg>
+        <span class="big" aria-hidden="true">1</span><h3>Elige en la carta</h3><p>Toca “Agregar” en las tortas y dulces que quieras. Tu pedido se guarda abajo.</p>
+        <svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg>
       </li>
       <li class="stp ui">
-        <span class="big">02</span><h3>Envíalo por WhatsApp</h3><p>El mensaje sale listo con productos, cantidades y total. Solo agrega tu nombre y la fecha.</p>
+        <span class="big" aria-hidden="true">2</span><h3>Envíalo por WhatsApp</h3><p>El mensaje sale listo con productos y total. Si quieres, agrega tu nombre y el día de recojo.</p>
         <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
       </li>
       <li class="stp ui">
-        <span class="big">03</span><h3>Confirmamos y recoges</h3><p>Te confirmamos la fecha y el pago. Tu pedido te espera en el mostrador, en caja lista.</p>
-        <svg class="ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 16h26v16H7z" stroke-linejoin="round"/><path d="M7 16l4-7h18l4 7M20 9v23" stroke-linejoin="round"/></svg>
+        <span class="big" aria-hidden="true">3</span><h3>Confirmamos y recoges</h3><p>Te confirmamos la fecha y el pago. Tu pedido te espera en el mostrador, en caja lista.</p>
+        <svg class="ico" aria-hidden="true"><use href="#i-caja"/></svg>
       </li>
     </ol>
     <div class="ghost ui" aria-hidden="true">fácil</div>
   </section>
 
-  <!-- ================= 4 · EL OBRADOR ================= -->
-  <section class="scene s-obr" id="obrador" data-tint="#FFF5DC" aria-labelledby="t-obr">
+  <!-- ================= NOSOTROS ================= -->
+  <section class="scene s-obr" id="obrador" aria-labelledby="t-obr">
     <div class="vid-box">
-    <figure class="vid ui pos">
-        <video muted loop playsinline preload="metadata" aria-label="Video: decorando una torta con crema">
-          <source src="video/decorando-torta.webm" type="video/webm">
+      <figure class="vid ui pos">
+        <video muted loop playsinline preload="none" poster="img/mini/video-portada.webp" width="480" height="848" aria-label="Video: decorando una torta con crema">
+          <source src="video/decorando-torta.mp4" type="video/mp4">
         </video>
-        <button class="play" type="button" aria-label="Pausar video"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg><span>Pausa</span></button>
+        <button class="play" type="button" aria-label="Reproducir video"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>Ver</span></button>
       </figure>
       <p class="vid-cap ui pos" aria-hidden="true">así decoramos cada torta</p>
       <div class="badge ui pos" aria-hidden="true">
@@ -271,21 +303,20 @@
         </svg>
       </div>
     </div>
-    <div class="obr-text">
-      <p class="lbl ui pos">El obrador</p>
-      <h2 class="h2 disp split ui pos" id="t-obr">Todo sale de<br><em>nuestro horno</em></h2>
-      <p class="para ui pos">Horneamos en el mismo local, en tandas pequeñas y desde temprano. Lo que ves en la vitrina se hizo esa mañana.</p>
-      <div class="tiles pos">
+    <div class="col pos">
+      <h2 class="h2 disp split ui" id="t-obr">Todo sale de<br><em>nuestro horno</em></h2>
+      <p class="para ui">Horneamos en el mismo local, en tandas pequeñas y desde temprano. Lo que ves en la vitrina se hizo esa mañana.</p>
+      <div class="tiles">
         <article class="tile ui">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="14" width="24" height="14" rx="3"/><path d="M12 14v-3h16v3M8 21h24"/></svg>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="14" width="24" height="14" rx="3"/><path d="M12 14v-3h16v3M8 21h24"/></svg>
           <h3>Mantequilla de verdad</h3><p>Nada de margarina ni premezclas: harina, huevos y mantequilla.</p>
         </article>
         <article class="tile ui">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="22" r="11"/><path d="M20 15v7l4 3M16 6h8" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="20" cy="22" r="11"/><path d="M20 15v7l4 3M16 6h8" stroke-linecap="round"/></svg>
           <h3>Horneado del día</h3><p>Tandas pequeñas cada mañana; lo que sobra no vuelve a la vitrina.</p>
         </article>
         <article class="tile ui">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 33s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 31 19c0 7.4-11 14-11 14z" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 33s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 31 19c0 7.4-11 14-11 14z" stroke-linejoin="round"/></svg>
           <h3>A tu medida</h3><p>Cambiamos sabor, tamaño o mensaje de la torta. Pregúntanos.</p>
         </article>
       </div>
@@ -293,21 +324,26 @@
     <div class="ghost ui" aria-hidden="true">horno</div>
   </section>
 
-  <!-- ================= 5 · VISÍTANOS + PIE ================= -->
-  <section class="scene s-visit" id="visitanos" data-tint="#F3EEFB" aria-labelledby="t-visit">
-    <p class="lbl ui pos">Visítanos</p>
-    <h2 class="h2 disp split ui pos" id="t-visit">Ven a<br><em>vernos</em></h2>
-    <p class="addr ui pos"><span data-cfg="direccion">Av. Ejemplo 123, Miraflores</span><small data-cfg="referencia">Frente al parque, a media cuadra del mercado.</small></p>
-    <dl class="hours ui pos" id="horario">
-      <dt>Martes a viernes</dt><dd>8:30 – 19:30</dd>
-      <dt>Sábado y domingo</dt><dd>9:00 – 14:30</dd>
-      <dt>Lunes</dt><dd>Cerrado</dd>
-    </dl>
-    <div class="row ui pos">
-      <a class="pill" data-maps href="#" target="_blank" rel="noopener">Cómo llegar<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="more" data-wa="general" href="#" target="_blank" rel="noopener">Escríbenos</a>
+  <!-- ================= VISÍTANOS + PIE =================
+       Dirección y horario salen de js/negocio.js; lo escrito aquí solo se ve sin JavaScript. -->
+  <section class="scene s-visit" id="visitanos" aria-labelledby="t-visit">
+    <div class="col pos">
+      <h2 class="h2 disp split ui" id="t-visit">Ven a <em>vernos</em></h2>
+      <p class="addr ui"><span data-cfg="direccion">Av. Ejemplo 123, Miraflores</span><small data-cfg="referencia">Frente al parque, a media cuadra del mercado.</small></p>
+      <div class="horario ui" id="horario">
+        <p class="abierto" hidden></p>
+        <dl class="hours">
+          <div><dt>Martes a viernes</dt><dd>8:30 – 19:30</dd></div>
+          <div><dt>Sábado y domingo</dt><dd>9:00 – 14:30</dd></div>
+          <div><dt>Lunes</dt><dd>Cerrado</dd></div>
+        </dl>
+      </div>
+      <div class="row ui">
+        <a class="pill" data-maps href="#visitanos" target="_blank" rel="noopener">Cómo llegar<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="more" data-wa="general" href="#visitanos" target="_blank" rel="noopener">Escríbenos</a>
+      </div>
     </div>
-    <a class="map ui pos" data-maps href="#" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
+    <a class="map ui pos" data-maps href="#visitanos" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps">
       <svg class="map__art" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="600" height="360" fill="#E6F2E6"/>
         <path d="M0 0H118C92 70 138 140 104 214C78 272 112 322 94 360H0z" fill="#D7E4F6"/>
@@ -330,35 +366,35 @@
 
     <footer class="foot ui pos">
       <div class="foot__brand">
-        <a class="logo" href="#inicio" data-go="0">
+        <a class="logo" href="#inicio">
           <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F6C3D1"/><circle cx="20" cy="9.6" r="3" fill="#D96A8C"/><path d="M10.5 22.5c0-5.2 4.3-9.4 9.5-9.4s9.5 4.2 9.5 9.4z" fill="#3A1F2B"/><path d="M11.5 25.5h17l-1.6 6.4h-13.8z" fill="#3A1F2B"/></svg>
           <span class="brand-name">Velma</span>
         </a>
         <p>Tortas por encargo y dulces del día, <em>hechos a mano</em>.</p>
-        <a class="pill pill--wa foot__cta" data-wa="general" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir por WhatsApp</span></a>
+        <a class="pill pill--wa foot__cta" data-wa="general" data-pedido href="#visitanos" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="pill__t">Pedir por WhatsApp</span></a>
       </div>
       <div class="foot__grid">
         <nav aria-label="Secciones del pie">
-          <h5>Secciones</h5>
-          <ul><li><a href="#carta" data-go="1">La carta</a></li><li><a href="#temporada" data-go="2" data-temp-menu>Navidad</a></li><li><a href="#como-pedir" data-go="3">Cómo pedir</a></li><li><a href="#obrador" data-go="4">Nosotros</a></li></ul>
+          <h3>Secciones</h3>
+          <ul><li><a href="#carta">La carta</a></li><li data-temporada hidden><a href="#temporada" data-temp-menu>Temporada</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#obrador">Nosotros</a></li></ul>
         </nav>
         <div>
-          <h5>Contacto</h5>
-          <ul><li><a data-wa="general" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a data-cfg-href="correo" href="#">Correo</a></li><li><a href="#horario" data-go="5">Horario</a></li></ul>
+          <h3>Contacto</h3>
+          <ul><li><a data-wa="general" href="#visitanos" target="_blank" rel="noopener">WhatsApp</a></li><li><a data-cfg-href="correo" href="#visitanos">Correo</a></li><li><a href="#horario">Horario</a></li></ul>
         </div>
         <div class="foot__social">
-          <h5>Síguenos</h5>
+          <h3>Síguenos</h3>
           <div class="social">
-            <a data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-            <a data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
-            <a data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+            <a data-social="instagram" href="#visitanos" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+            <a data-social="facebook" href="#visitanos" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+            <a data-social="tiktok" href="#visitanos" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
           </div>
         </div>
       </div>
       <div class="legal">
         <span>&copy; 2026 <span class="brand-name">Velma</span> · Pastelería</span>
         <a href="creditos.html">Créditos de fotos y video</a>
-        <a class="totop" href="#inicio" data-go="0">Volver arriba<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <a class="totop" href="#inicio">Volver arriba<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
       </div>
       <div class="foot__mark" aria-hidden="true">Velma</div>
     </footer>
@@ -369,49 +405,64 @@
 </div>
 </div>
 
-<!-- bandeja del pedido -->
-<aside class="tray" aria-label="Tu pedido">
-  <div class="tray__panel" id="tray-panel">
-    <h4>Tu pedido</h4>
+<!-- bandeja del pedido: no existe para nadie (ni teclado ni lector) hasta que hay algo agregado -->
+<aside class="tray" aria-label="Tu pedido" inert>
+  <div class="tray__panel" id="tray-panel" inert>
+    <h2 class="tray__h">Tu pedido</h2>
     <ul class="tray__list"></ul>
+    <div class="tray__datos">
+      <label>¿A nombre de quién?<input id="p-nombre" type="text" autocomplete="name" maxlength="40" placeholder="Tu nombre"></label>
+      <label>¿Qué día lo recoges?<select id="p-dia"></select></label>
+      <p class="tray__nota" id="p-nota" hidden></p>
+    </div>
     <div class="tray__foot"><button type="button" data-clear>Vaciar pedido</button><span>Total referencial <b class="tray__total">S/ 0.00</b></span></div>
   </div>
   <div class="tray__bar">
     <button class="tray__toggle" type="button" aria-expanded="false" aria-controls="tray-panel">
       <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="tray__count">0</span>
-      <span class="tray__sum"><span class="xs-hide">productos · </span><b class="tray__total">S/ 0.00</b></span>
+      <span class="tray__sum"><b class="tray__total">S/ 0.00</b><span class="tray__ver">Ver pedido</span></span>
       <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
     </button>
-    <a class="pill pill--wa" data-send href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar<span class="xs-hide"> pedido</span></span></a>
+    <a class="pill pill--wa" data-send href="#visitanos" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Enviar<span class="xs-hide"> pedido</span></span></a>
   </div>
 </aside>
+
+<!-- avisos breves (con “Deshacer” cuando toca) y texto para lectores de pantalla -->
+<div class="toast" hidden><span role="status"></span><button type="button"></button></div>
+<p class="solo-lector" id="anuncio" role="status"></p>
 
 <!-- ventana de detalle del producto -->
 <div class="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
   <div class="pm__backdrop" data-close></div>
   <article class="pm__panel">
+    <span class="pm__asa" aria-hidden="true"></span>
     <button class="pm__close" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <div class="pm__media"><img class="pm__img" alt=""><span class="pm__badge"></span></div>
     <div class="pm__body">
-      <p class="lbl pm__cat pm-in"></p>
-      <h3 class="pm__title disp pm-in" id="pm-title"></h3>
+      <p class="pm__cat pm-in"></p>
+      <h2 class="pm__title disp pm-in" id="pm-title"></h2>
       <p class="pm__desc pm-in"></p>
       <dl class="pm__facts pm-in"></dl>
-      <h4 class="pm__h pm-in">Ingredientes</h4>
-      <ul class="pm__ing"></ul>
+      <h3 class="pm__h pm-in">Ingredientes</h3>
+      <ul class="pm__ing pm-in"></ul>
       <p class="pm__note pm-in"></p>
       <div class="pm__buy pm-in"><span class="price pm__price"></span><div class="qty pm__qty"></div></div>
-      <a class="more pm__wa pm-in" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" style="width:14px;height:14px"><use href="#i-wa"/></svg>Pedir solo esta por WhatsApp</a>
+      <a class="more pm__wa pm-in" href="#visitanos" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir solo esto por WhatsApp</a>
     </div>
   </article>
 </div>
 
-<a class="fab" data-wa="general" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<a class="fab" data-wa="general" href="#visitanos" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fab__tip">¿Dudas? Escríbenos</span>
 </a>
 
-<script src="js/supabase-config.js"></script>
-<script src="js/temporadas.js" defer></script>
-<script src="js/contenido.js" defer></script>
+<noscript><p class="nojs">Para ver la carta y armar tu pedido, activa JavaScript en tu navegador.</p></noscript>
+
+<!-- negocio.js deja funcionando los enlaces; contenido.js pide los datos cuanto antes; app.js no los espera -->
+<script src="js/negocio.js?v=11" defer></script>
+<script src="js/supabase-config.js?v=11" defer></script>
+<script src="js/temporadas.js?v=11" defer></script>
+<script src="js/contenido.js?v=11" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>
