@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Página no encontrada · Velma</title>
+<style>
+  /* Esta página puede aparecer en cualquier dirección: por eso no depende de ningún otro archivo */
+  body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(60vmax 60vmax at 80% 10%,#F6C3D1,transparent 70%),radial-gradient(50vmax 50vmax at 5% 95%,#CBE6CF,transparent 70%),#FFF6EF;color:#3A1F2B;font:17px/1.5 system-ui,sans-serif;text-align:center}
+  svg{width:112px;height:112px}
+  h1{margin:18px 0 8px;font:italic 400 clamp(34px,8vw,54px)/1.08 Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+  p{max-width:34em;margin:0 auto 26px;text-wrap:balance}
+  a{display:inline-block;padding:15px 30px;border-radius:99px;background:#3A1F2B;color:#FFF6EF;font-weight:500;text-decoration:none}
+  a:focus-visible{outline:3px solid #A93A60;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F6C3D1"/><circle cx="20" cy="9.6" r="3" fill="#D96A8C"/><path d="M20 6.8c.6-1.8 1.9-2.8 3.4-3.2" stroke="#3A1F2B" stroke-width="1.2" stroke-linecap="round"/><path d="M10.5 22.5c0-5.2 4.3-9.4 9.5-9.4s9.5 4.2 9.5 9.4z" fill="#3A1F2B"/><path d="M10.5 22.5c1.6 1.8 3.2 1.8 4.8 0s3.2-1.8 4.7 0 3.2 1.8 4.8 0 3.1-1.8 4.7 0" stroke="#FFF6EF" stroke-width="1.4" stroke-linecap="round"/><path d="M11.5 25.5h17l-1.6 6.4h-13.8z" fill="#3A1F2B"/></svg>
+  <h1>Esta página ya se terminó</h1>
+  <p>El enlace cambió o está mal escrito. La carta y los pedidos siguen donde siempre.</p>
+  <a id="volver" href="/">Ir a la pastelería</a>
+</main>
+<script>
+  /* En usuario.github.io/pasteleria/ el inicio es la primera carpeta; con dominio propio, la raíz */
+  if (/\.github\.io$/.test(location.hostname)) document.getElementById('volver').href = '/' + location.pathname.split('/')[1] + '/';
+</script>
+</body>
+</html>
