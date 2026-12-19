@@ -138,7 +138,15 @@ async function procesar(file, { caja, maxAncho = 1280, tipo = 'image/jpeg' } = {
   }
   const blob = await new Promise(r => c.toBlob(r, tipo, .86));
   if (!blob) throw new Error('No se pudo preparar la imagen.');
-  return { blob, tipo, ext: tipo === 'image/png' ? 'png' : 'jpg', w: c.width, h: c.height };
+  return { blob, tipo, ext: tipo === 'image/png' ? 'png' : 'jpg', w: c.width, h: c.height, mini: caja ? null : await reducir(c, 560) };
+}
+/* Las tarjetas de la carta usan una copia de 560 px, unas tres veces más liviana: la página abre
+   antes en el celular y la transferencia gratis de Supabase alcanza para muchas más visitas. */
+function reducir(c, ancho) {
+  const m = document.createElement('canvas'), k = Math.min(1, ancho / c.width), x = m.getContext('2d');
+  m.width = Math.round(c.width * k); m.height = Math.round(c.height * k);
+  x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, m.width, m.height);
+  return new Promise(r => m.toBlob(r, 'image/jpeg', .8));
 }
 const nombreArchivo = (base, ext) => `${base}-${Date.now().toString(36)}.${ext}`;
 
@@ -225,7 +233,7 @@ function pintarLista() {
     const items = delGrupo(seccion, g);
     const filas = items.map((p, i) => `
       <div class="fila${p.activo ? '' : ' off'}" data-id="${esc(p.id)}">
-        <img src="${esc(urlVisible(p.imagen_url))}" alt="" loading="lazy">
+        <img src="${esc(urlVisible(p.imagen_mini || p.imagen_url))}" alt="" loading="lazy">
         <div>
           <div class="nom">${esc(p.nombre)}${p.destacado ? '<span class="tag">Tarjeta grande</span>' : ''}${p.activo ? '' : '<span class="tag">Oculto</span>'}</div>
           <div class="sub">${soles(p.precio)} · ${esc(p.descripcion)}</div>
@@ -371,7 +379,11 @@ fp.addEventListener('submit', async e => {
     fila.orden = (editando && editando.seccion === sec && editando.grupo === grupo && editando.temporada_id === temp)
       ? editando.orden : delGrupo(sec, grupo, temp).reduce((m, x) => Math.max(m, x.orden), 0) + 1;
     if (fotoNueva) {
-      fila.imagen_url = await subirImagen(fotoNueva.blob, `productos/${nombreArchivo(id, fotoNueva.ext)}`, fotoNueva.tipo);
+      const archivo = nombreArchivo(id, fotoNueva.ext);
+      [fila.imagen_url, fila.imagen_mini] = await Promise.all([
+        subirImagen(fotoNueva.blob, `productos/${archivo}`, fotoNueva.tipo),
+        subirImagen(fotoNueva.mini, `productos/mini-${archivo}`, 'image/jpeg')
+      ]);
       fila.imagen_w = fotoNueva.w; fila.imagen_h = fotoNueva.h;
     }
     if (editando) Object.assign(editando, await guardarFila('productos', 'id=eq.' + encodeURIComponent(id), fila));

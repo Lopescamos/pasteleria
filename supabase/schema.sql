@@ -43,6 +43,7 @@ create table if not exists public.productos (
   descripcion       text not null default '',         -- texto corto de la tarjeta
   precio            numeric(10, 2) not null check (precio >= 0),
   imagen_url        text,
+  imagen_mini       text,                             -- copia de 560 px para las tarjetas; la crea el panel
   imagen_alt        text not null default '',
   imagen_pos        text,                             -- object-position, ej. '50% 80%'
   imagen_w          int,
@@ -95,7 +96,8 @@ create table if not exists public.temporadas (
 
 -- cada producto de temporada pertenece a una; al borrar la temporada se borran los suyos
 alter table public.productos
-  add column if not exists temporada_id text references public.temporadas (id) on delete cascade;
+  add column if not exists temporada_id text references public.temporadas (id) on delete cascade,
+  add column if not exists imagen_mini text;
 
 -- si ya habías ejecutado la versión anterior (una sola "temporada"), se pasa a la tabla nueva
 do $$
