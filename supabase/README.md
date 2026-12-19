@@ -19,7 +19,7 @@ Los nombres de los menús de Supabase cambian con el tiempo; si alguno no coinci
 3. Espera a que termine de crearse.
 
 ### 2. Crear las tablas, la seguridad y las fotos
-1. **SQL Editor → New query**, pega todo `supabase/schema.sql` y pulsa **Run**.
+1. **SQL Editor → New query**, pega todo `supabase/schema.sql` y pulsa **Run**. Si ya lo habías ejecutado antes, hazlo otra vez: agrega lo nuevo sin borrar nada.
 2. Otra consulta nueva: pega `supabase/seed.sql` y **Run**. Carga la carta y ocho temporadas con productos de ejemplo. Solo Navidad queda activada; las demás esperan a que ella revise sus productos.
 
 ### 3. Crear el usuario de la clienta
@@ -74,8 +74,8 @@ Cada fecha festiva trae hecho su diseño (colores, guirnalda, adorno, animación
 - Si cambias `contenido.json`, ejecuta `node supabase/generar-seed.mjs` para que `seed.sql` diga lo mismo.
 
 ## Cosas a tener en cuenta
-- **Copia de respaldo**: si Supabase no responde en 4,5 s, la página usa la última copia guardada en el navegador y, si no hay, `contenido.json` (el catálogo original). Ese archivo no se actualiza solo.
+- **Copia de respaldo**: si Supabase no responde, la página usa la última copia guardada en el navegador y, si no hay, `contenido.json` (el catálogo original). Espera 4,5 s cuando ya tiene una copia y 8 s en la primera visita. Ese archivo no se actualiza solo.
 - **Proyecto en pausa**: el plan gratuito puede pausar los proyectos sin actividad durante un tiempo (confirma la política vigente). Se reactiva con un clic en el panel de Supabase, y mientras tanto la página muestra el respaldo.
 - **Olvidó la contraseña**: ella puede cambiarla en la pestaña *Cuenta* del panel; si la perdió del todo, la restableces tú en *Authentication → Users*.
 - **Posicionamiento en Google**: al dibujarse con JavaScript, los productos se indexan peor. Para una pastelería local suele bastar.
-- **Fotos**: el panel las achica a 1280 px de ancho antes de subirlas. La guirnalda (1440×160) y el adorno (160×160) se ajustan solas a su medida.
+- **Fotos**: el panel las achica a 1280 px de ancho antes de subirlas y guarda además una copia de 560 px para las tarjetas, que pesa cerca de la tercera parte. La grande solo se descarga al ampliar el producto. La guirnalda (1440×160) y el adorno (160×160) se ajustan solas a su medida.
