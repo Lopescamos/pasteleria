@@ -641,14 +641,21 @@ function xmasScroll(quieto) {
   xmasSet(cubre > .35, 1, !quieto);
 }
 function trackScene() {
-  if (DESK.matches) return;
+  if (DESK.matches) return false;
   const y = H * .4, i = scenes.findIndex(sc => { const r = sc.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-  if (i >= 0 && i !== cur) { cur = i; mark(); }
+  if (i >= 0 && i !== cur) { cur = i; mark(); return true; }
+  return false;
 }
+/* La dirección sigue a la sección que se ve: al recargar o compartir el enlace se llega a lo mismo
+   que había en pantalla. Se reemplaza (no se agrega) para que Atrás no recorra cada sección. */
 let scrollTick = 0;
 addEventListener('scroll', () => {
   if (DESK.matches || scrollTick) return;
-  scrollTick = requestAnimationFrame(() => { scrollTick = 0; trackScene(); xmasScroll(); });
+  scrollTick = requestAnimationFrame(() => {
+    scrollTick = 0;
+    if (trackScene() && !seguir && !pm.id) recordar(false);
+    xmasScroll();
+  });
 }, { passive: true });
 
 /* ---------- cambio de dispositivo / tamaño de ventana ---------- */
@@ -709,9 +716,10 @@ function montar() {
   }
 }
 /* En celular, quien llega con un enlace a una sección sigue en ella aunque después aparezca la
-   temporada o cambien las letras. Se deja de corregir en cuanto toca algo, y no se hace al recargar:
-   ahí el navegador ya recuerda por dónde iba. */
-let seguir = location.hash.length > 1 && (performance.getEntriesByType('navigation')[0] || {}).type === 'navigate';
+   temporada o cambien las letras. También al recargar: la dirección ya dice qué sección se veía, y la
+   posición que recuerda el navegador caería en otro lado porque la carta todavía no llegó.
+   Se deja de corregir en cuanto la persona toca algo. */
+let seguir = location.hash.length > 1;
 if (seguir && 'ResizeObserver' in window) new ResizeObserver(() => {
   const d = seguir && !DESK.matches && document.getElementById(location.hash.slice(1));
   if (d) d.scrollIntoView({ behavior: 'instant', block: 'start' });
