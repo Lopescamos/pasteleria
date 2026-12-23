@@ -11,7 +11,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, N = window.VELMA_NEGOCIO;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DESK = matchMedia('(min-width:1000px) and (min-aspect-ratio:1/1) and (min-height:560px)'); // la misma condición que en estilos.css
+const DESK = matchMedia('(min-width:900px) and (min-aspect-ratio:1/1) and (min-height:540px)'); // la misma condición que en estilos.css
 let W = innerWidth, H = innerHeight; // guardados: leerlos en medio de un cambio obliga a recalcular la página
 addEventListener('resize', () => { W = innerWidth; H = innerHeight; });
 const QOUT = 'cubic-bezier(.25,1,.5,1)', COUT = 'cubic-bezier(.33,1,.68,1)', CIN = 'cubic-bezier(.32,0,.67,0)', SPR = 'cubic-bezier(.34,1.56,.64,1)';
@@ -62,17 +62,7 @@ $$('.split').forEach(h => { if (!h.closest('[hidden]')) splitText(h); });
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => $$('.split').forEach(juntar));
 $$('.word i').forEach((l, i) => l.style.setProperty('--hc', ['#F6C3D1', '#DCD0F4', '#CBE6CF', '#FBE7A6', '#FFD5BE'][i % 5]));
 
-/* ---------- avisos breves ---------- */
-const toast = $('.toast'), toastTxt = $('span', toast), toastBtn = $('button', toast);
-let toastT = 0, toastHacer = null;
-function avisar(texto, accion, hacer, ms = 8000) {
-  clearTimeout(toastT);
-  toast.hidden = false; toastTxt.textContent = texto; toastHacer = hacer || null;
-  toastBtn.hidden = !accion; toastBtn.textContent = accion || '';
-  const cerrar = () => { if (toast.matches(':hover, :focus-within')) toastT = setTimeout(cerrar, 2000); else toast.hidden = true; };
-  toastT = setTimeout(cerrar, ms);
-}
-toastBtn.addEventListener('click', () => { clearTimeout(toastT); toast.hidden = true; if (toastHacer) toastHacer(); });
+/* ---------- texto para lectores de pantalla ---------- */
 const anunciar = t => { $('#anuncio').textContent = t; };
 
 /* =========================================================
@@ -80,10 +70,7 @@ const anunciar = t => { $('#anuncio').textContent = t; };
    ========================================================= */
 let cards = [], catalog = {}, detalles = {};
 let order = store.get('velma-pedido') || {};
-const quien = Object.assign({ nombre: '', dia: '' }, store.get('velma-datos'));
 const tray = $('.tray'), trayPanel = $('.tray__panel'), trayList = $('.tray__list'), trayToggle = $('.tray__toggle');
-const pNombre = $('#p-nombre'), pDia = $('#p-dia'), pNota = $('#p-nota');
-const botones = new Map($$('[data-pedido] .pill__t').map(t => [t, t.innerHTML]));
 
 const count = () => Object.keys(order).reduce((a, id) => a + (catalog[id] ? order[id] : 0), 0);
 const total = () => Object.keys(order).reduce((a, id) => a + (catalog[id] ? catalog[id].precio * order[id] : 0), 0);
@@ -105,28 +92,8 @@ function renderQty(card, pop) {
   if (pop) box.firstElementChild.classList.add('pop');
 }
 function orderText() {
-  const lineas = Object.keys(order).map(id => `• ${order[id]} × ${catalog[id].nombre} (${soles(catalog[id].precio * order[id])})`);
-  const dia = pDia.value ? pDia.selectedOptions[0].textContent.replace(/^(Hoy|Mañana), /, '') : '';
-  return `¡Hola ${N.nombre}! Quiero hacer este pedido:\n${lineas.join('\n')}\nTotal referencial: ${soles(total())}\n\nNombre: ${quien.nombre}\nDía de recojo: ${dia}`;
-}
-/* con algo agregado, los botones verdes del menú y del pie también envían el pedido */
-function enlaces() {
-  const n = count(), href = N.waLink(n ? orderText() : N.mensajes.general);
-  $$('[data-send], [data-pedido]').forEach(a => { a.href = href; });
-  botones.forEach((original, t) => { t.innerHTML = n ? `Enviar<span class="xs-hide"> pedido</span> (${n})` : original; });
-}
-/* solo se ofrecen días en que la tienda abre y da tiempo a prepararlo todo */
-function renderDias() {
-  const aviso = Math.max(0, ...Object.keys(order).map(id => catalog[id] ? catalog[id].aviso : 0)), dias = N.dias(aviso, 14);
-  const html = '<option value="">Por coordinar</option>' + dias.map(d => `<option value="${d.valor}">${d.texto}</option>`).join('');
-  if (pDia.dataset.de !== aviso + (dias[0] || {}).valor) { pDia.innerHTML = html; pDia.dataset.de = aviso + (dias[0] || {}).valor; }
-  if (quien.dia && !dias.some(d => d.valor === quien.dia)) {
-    quien.dia = ''; store.set('velma-datos', quien);
-    if (count()) avisar(`El día que elegiste ya no alcanza: tu pedido necesita ${aviso} h de aviso.`);
-  }
-  pDia.value = quien.dia;
-  pNota.hidden = !aviso;
-  pNota.textContent = `Tu pedido se prepara con ${aviso} h de aviso.`;
+  const lineas = Object.keys(order).filter(id => catalog[id]).map(id => `• ${order[id]} × ${catalog[id].nombre} (${soles(catalog[id].precio * order[id])})`);
+  return `¡Hola ${N.nombre}! Quiero hacer este pedido:\n${lineas.join('\n')}\nTotal referencial: ${soles(total())}\n\nNombre:\nFecha de recojo:`;
 }
 function renderTray() {
   const n = count();
@@ -138,7 +105,7 @@ function renderTray() {
   $$('.tray__total').forEach(t => { t.textContent = soles(total()); });
   pintar(trayList, Object.keys(order).filter(id => catalog[id]).map(id =>
     `<li><span>${attr(catalog[id].nombre)}</span>${stepper(id, order[id])}<small>${soles(catalog[id].precio)} c/u</small></li>`).join(''));
-  renderDias(); enlaces();
+  $('[data-send]').href = N.waLink(n ? orderText() : N.mensajes.general);
   store.set('velma-pedido', order);
 }
 function repintar() { cards.forEach(c => renderQty(c)); if (pm.id) renderPmQty(); renderTray(); }
@@ -153,53 +120,32 @@ function change(id, d) {
   anunciar(q ? `${catalog[id].nombre}: ${q} en tu pedido. Total ${soles(total())}.` : `${catalog[id].nombre}: quitado de tu pedido.`);
   if (d > 0) { const c = $('.tray__count'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
 }
-function vaciar() {
-  const antes = order; order = {}; repintar();
-  avisar('Pedido vaciado.', 'Deshacer', () => { order = antes; repintar(); });
-  if (document.activeElement === document.body) toastBtn.focus({ preventScroll: true });
-}
 function setTrayOpen(open) {
   if (open === tray.classList.contains('open')) return;
   tray.classList.toggle('open', open); trayPanel.inert = !open;
   trayToggle.setAttribute('aria-expanded', String(open));
 }
-pNombre.value = quien.nombre;
-pNombre.addEventListener('input', () => { quien.nombre = pNombre.value.trim(); store.set('velma-datos', quien); enlaces(); });
-pDia.addEventListener('change', () => { quien.dia = pDia.value; store.set('velma-datos', quien); enlaces(); });
-
-/* al volver de WhatsApp, pregunta si ya lo envió: así no queda un pedido viejo para la próxima */
-let enviado = false;
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !enviado) return;
-  enviado = false;
-  if (count()) avisar('¿Ya enviaste tu pedido?', 'Sí, vaciarlo', vaciar, 14000);
-});
 
 document.addEventListener('click', e => {
   const t = e.target, inc = t.closest('[data-inc]'), dec = t.closest('[data-dec]');
-  if (t.closest('[data-send], [data-pedido]') && count()) enviado = true;
   if (inc) change(inc.dataset.inc, 1);
   else if (dec) change(dec.dataset.dec, -1);
-  else if (t.closest('[data-clear]')) vaciar();
+  else if (t.closest('[data-clear]')) { order = {}; repintar(); trayToggle.focus({ preventScroll: true }); }
   else if (t.closest('[data-close]')) closePm();
   else if (t.closest('.tray__toggle')) setTrayOpen(!tray.classList.contains('open'));
   else {
-    if (!t.closest('.tray, .toast')) setTrayOpen(false);
+    if (!t.closest('.tray')) setTrayOpen(false);
     const card = t.closest('.card');
     if (card && !t.closest('.qty')) openPm(card);
   }
 });
 
 /* =========================================================
-   VENTANA DE DETALLE: en computadora la foto crece desde la tarjeta;
-   en celular es una hoja que sube y se cierra arrastrándola
+   VENTANA DE DETALLE: la foto crece desde la tarjeta
    ========================================================= */
-const pm = { el: $('.pm'), id: null, card: null, opener: null, turno: 0 };
-const pmPanel = $('.pm__panel'), pmImg = $('.pm__img'), pmBack = $('.pm__backdrop'), pmClose = $('.pm__close'), pmBody = $('.pm__body');
-const VENTANA = matchMedia('(min-width:720px)');
+const pm = { el: $('.pm'), id: null, card: null, opener: null, busy: false };
+const pmPanel = $('.pm__panel'), pmImg = $('.pm__img'), pmBack = $('.pm__backdrop'), pmClose = $('.pm__close');
 const PM_EASE = 'cubic-bezier(.22,1,.36,1)';
-let pmAnim = [], vuelo = null;
-const mover = (el, kf, o) => { const a = el.animate(kf, Object.assign({ easing: PM_EASE, fill: 'backwards' }, o)); pmAnim.push(a); return a; };
 const fondo = quieto => $$('.stage, .tray, .fab, .skip').forEach(el => { el.inert = quieto || (el === tray && !count()); });
 
 function renderPmQty(pop) {
@@ -207,116 +153,109 @@ function renderPmQty(pop) {
   pintar(box, q ? stepper(id, q) : agregar(id, 'Agregar al pedido'));
   if (pop) box.firstElementChild.classList.add('pop');
   const n = Math.max(1, q);
-  $('.pm__wa').href = N.waLink(`¡Hola ${N.nombre}! Quiero pedir: ${n} × ${catalog[id].nombre} (${soles(catalog[id].precio * n)}).\n\nNombre: ${quien.nombre}\nDía de recojo:`);
+  $('.pm__wa').href = N.waLink(`¡Hola ${N.nombre}! Quiero pedir: ${n} × ${catalog[id].nombre} (${soles(catalog[id].precio * n)}).\n\nNombre:\nFecha de recojo:`);
 }
 function fillPm(card) {
   const id = card.dataset.id, d = detalles[id] || {}, img = $('.ph img', card), g = $('.ph', card).dataset.grande;
   pmImg.src = img.currentSrc || img.src; pmImg.alt = img.alt; pmImg.style.objectPosition = img.style.objectPosition || '';
-  if (g) { // primero la que ya está en pantalla; la grande entra cuando termina de bajar
+  if (g) { // la tarjeta usa una copia liviana: la foto grande entra cuando ya bajó
     const buena = new Image(); buena.src = g;
     buena.decode().then(() => { if (pm.id === id) pmImg.src = buena.src; }).catch(() => {});
   }
   $('.pm__badge').textContent = d.etiqueta || '';
   $('.pm__cat').textContent = $('h3', card.closest('.group')).textContent;
-  $('.pm__title').innerHTML = $('h4', card).innerHTML;
+  const t = $('.pm__title');
+  t.innerHTML = $('h4', card).innerHTML;
+  splitText(t);
   $('.pm__desc').textContent = d.descripcion || $('.desc', card).textContent;
-  const datos = d.datos || [], ing = d.ingredientes || [];
-  $('.pm__facts').innerHTML = datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  $('.pm__facts').hidden = !datos.length;
-  $('.pm__ing').innerHTML = ing.map(x => `<li>${x}</li>`).join('');
-  $('.pm__ing').hidden = $('.pm__h').hidden = !ing.length;
-  $('.pm__note').innerHTML = (d.alergenos ? `<b>Contiene:</b> ${d.alergenos}. ` : '') + (d.nota || '');
+  $('.pm__facts').innerHTML = (d.datos || []).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('.pm__ing').innerHTML = (d.ingredientes || []).map(x => `<li><i></i>${x}</li>`).join('');
+  $('.pm__h').hidden = !(d.ingredientes || []).length;
+  $('.pm__note').innerHTML = d.alergenos ? `<b>Contiene:</b> ${d.alergenos}.${d.nota ? ' ' + d.nota : ''}` : (d.nota || '');
   $('.pm__price').textContent = soles(catalog[id].precio);
   renderPmQty();
 }
-/* una copia de la foto vuela de un rectángulo a otro */
-function volar(de, a, radioDe, radioA, ms) {
+/* una copia de la foto vuela de un rectángulo a otro, desenfocándose un poco a medio camino */
+function flyImage(from, to, radiusFrom, radiusTo, src, objPos, reverse) {
   const g = document.createElement('img');
-  g.className = 'pm-ghost'; g.src = pmImg.src; g.alt = ''; g.style.objectPosition = pmImg.style.objectPosition;
-  document.body.appendChild(g); vuelo = g;
-  const caja = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
-  return mover(g, [{ ...caja(de), borderRadius: radioDe }, { ...caja(a), borderRadius: radioA }], { duration: ms, fill: 'both' });
+  g.className = 'pm-ghost'; g.src = src; g.alt = ''; g.style.objectPosition = objPos || '';
+  document.body.appendChild(g);
+  const box = r => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  g.animate([
+    Object.assign(box(from), { borderRadius: radiusFrom, filter: 'blur(0px) saturate(1)', opacity: 1 }),
+    Object.assign(box({ left: (from.left + to.left) / 2, top: (from.top + to.top) / 2 - 20, width: (from.width + to.width) / 2, height: (from.height + to.height) / 2 }),
+      { borderRadius: radiusTo, filter: 'blur(6px) saturate(1.15)', opacity: reverse ? .7 : .85, offset: .45 }),
+    Object.assign(box(to), { borderRadius: radiusTo, filter: 'blur(0px) saturate(1)', opacity: 1 })
+  ], { duration: reverse ? 560 : 820, easing: PM_EASE, fill: 'forwards' });
+  // un temporizador en vez de a.finished: ese aviso puede retrasarse si la pestaña no está pintando
+  return new Promise(res => setTimeout(() => res(g), (reverse ? 560 : 820) + 30));
 }
-function aterrizar() { if (vuelo) vuelo.remove(); vuelo = null; pmImg.style.opacity = ''; }
-const radio = el => getComputedStyle(el).borderRadius;
-
 function openPm(card) {
-  if (pm.id || !catalog[card.dataset.id]) return;
-  const turno = ++pm.turno;
-  pmAnim.forEach(a => a.cancel()); pmAnim = []; aterrizar(); $$('.card.lifted').forEach(c => c.classList.remove('lifted'));
-  Object.assign(pm, { id: card.dataset.id, card, opener: document.activeElement });
+  if (pm.busy || pm.id || !catalog[card.dataset.id]) return;
+  pm.busy = true; pm.id = card.dataset.id; pm.card = card; pm.opener = document.activeElement;
   pm.el.classList.toggle('pm--xmas', !!card.closest('.s-xmas'));
   fillPm(card);
-  pm.el.hidden = false; root.classList.add('pm-open'); setTrayOpen(false); fondo(true);
-  pmPanel.style.transform = ''; pmPanel.scrollTop = pmBody.scrollTop = 0;
+  pm.el.hidden = false;
+  root.classList.add('pm-open'); setTrayOpen(false); fondo(true);
   history.pushState({ pm: pm.id }, ''); // el botón Atrás del teléfono cierra la ventana en vez de salir de la página
+  const phImg = $('.ph img', card), from = phImg.getBoundingClientRect(), to = pmImg.getBoundingClientRect();
+  const ins = $$('.pm-in', pm.el).filter(x => !x.hidden), chips = $$('.pm__ing li', pm.el), chars = $$('.pm__title .ch', pm.el);
   pmClose.focus({ preventScroll: true });
-  if (RM) return;
-  mover(pmBack, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-  if (!VENTANA.matches) { mover(pmPanel, [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 440 }); return; }
-  const foto = $('.ph img', card), de = foto.getBoundingClientRect(), a = pmImg.getBoundingClientRect();
-  card.classList.add('lifted'); pmImg.style.opacity = 0;
-  mover(pmPanel, [{ opacity: 0, transform: 'translateY(16px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 420 });
-  $$('.pm-in', pm.el).filter(x => !x.hidden).forEach((x, i) => mover(x, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 110 + i * 32 }));
-  volar(de, a, radio(foto.closest('.ph')), radio(pmImg), 480).onfinish = () => { if (pm.turno === turno) aterrizar(); };
+  if (RM) { pm.busy = false; return; }
+  card.classList.add('lifted');
+  pmImg.style.opacity = 0;
+  pmBack.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+  pmPanel.animate([{ opacity: 0, transform: 'translateY(24px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: PM_EASE });
+  ins.forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 320 + i * 60, easing: PM_EASE, fill: 'backwards' }));
+  chars.forEach((c, j) => c.animate([{ opacity: 0, transform: 'translateY(.5em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 380 + Math.min(j, 24) * 26, easing: SPR, fill: 'backwards' }));
+  chips.forEach((c, j) => c.animate([{ opacity: 0, transform: 'translateY(10px) scale(.85)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 620 + j * 55, easing: SPR, fill: 'backwards' }));
+  flyImage(from, to, getComputedStyle(phImg.closest('.ph')).borderRadius, getComputedStyle(pmImg).borderRadius, pmImg.src, pmImg.style.objectPosition)
+    .then(g => {
+      pmImg.style.opacity = '';
+      pmImg.animate([{ filter: 'blur(4px)' }, { filter: 'blur(0px)' }], { duration: 300 });
+      g.remove(); pm.busy = false;
+    });
 }
-function closePm() { if (!pm.id) return; if (history.state && history.state.pm) history.back(); else cerrarPm(); }
+function closePm() { if (!pm.id || pm.busy) return; if (history.state && history.state.pm) history.back(); else cerrarPm(); }
 function cerrarPm() {
   if (!pm.id) return;
-  const { card, opener } = pm, turno = ++pm.turno, desde = pmImg.getBoundingClientRect(), enVuelo = !!vuelo;
-  pmAnim.forEach(a => a.cancel()); pmAnim = []; aterrizar();
-  pm.id = pm.card = null;
-  root.classList.remove('pm-open'); fondo(false);
-  // se vuelve a la tarjeta de donde salió; un instante después, porque al retroceder el navegador suelta el foco
-  const volver = opener && opener.isConnected && opener.closest('.card') ? opener : $('.ph', card);
-  setTimeout(() => { if (!pm.id) volver.focus({ preventScroll: true }); }, 0);
-  const fin = () => {
-    if (pm.turno !== turno) return; // ya se abrió otra
-    pmAnim.forEach(a => a.cancel()); pmAnim = []; aterrizar();
-    pm.el.hidden = true; pmPanel.style.transform = ''; card.classList.remove('lifted');
+  const card = pm.card;
+  const done = () => {
+    pm.el.hidden = true; pm.id = null; pm.card = null; pm.busy = false;
+    card.classList.remove('lifted');
+    root.classList.remove('pm-open'); fondo(false);
+    const back = pm.opener && pm.opener.isConnected && pm.opener.closest && pm.opener.closest('.card') ? pm.opener : $('.ph', card);
+    if (back) setTimeout(() => { if (!pm.id) back.focus({ preventScroll: true }); }, 0);
   };
-  if (RM) { fin(); return; }
-  mover(pmBack, [{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-in', fill: 'both' });
-  if (!VENTANA.matches) {
-    mover(pmPanel, [{ transform: pmPanel.style.transform || 'none' }, { transform: 'translateY(100%)' }], { duration: 260, easing: CIN, fill: 'both' }).onfinish = fin;
-    return;
-  }
-  const foto = $('.ph img', card), hasta = foto.getBoundingClientRect(), seVe = hasta.width > 0 && hasta.bottom > 0 && hasta.top < H;
-  const sale = mover(pmPanel, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(10px) scale(.985)' }], { duration: 220, easing: CIN, fill: 'both' });
-  if (!seVe || enVuelo) { sale.onfinish = fin; return; }
-  pmImg.style.opacity = 0; card.classList.add('lifted');
-  volar(desde, hasta, radio(pmImg), radio(foto.closest('.ph')), 360).onfinish = fin;
+  if (RM) { done(); return; }
+  pm.busy = true;
+  const phImg = $('.ph img', card), to = phImg.getBoundingClientRect(), from = pmImg.getBoundingClientRect();
+  const visible = to.bottom > 0 && to.top < H && to.width > 0;
+  pmBack.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'ease-in', fill: 'forwards' });
+  pmPanel.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(16px) scale(.98)' }], { duration: 320, easing: CIN, fill: 'forwards' });
+  if (!visible) { setTimeout(() => { pm.el.getAnimations({ subtree: true }).forEach(a => a.cancel()); done(); }, 480); return; }
+  pmImg.style.opacity = 0;
+  flyImage(from, to, getComputedStyle(pmImg).borderRadius, getComputedStyle(phImg.closest('.ph')).borderRadius, pmImg.src, pmImg.style.objectPosition, true)
+    .then(g => {
+      pm.el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      pmImg.style.opacity = '';
+      done();
+      requestAnimationFrame(() => g.remove());
+    });
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (pm.id) closePm(); else if (tray.classList.contains('open')) { setTrayOpen(false); trayToggle.focus(); } } });
+pm.el.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); closePm(); return; }
+  if (e.key !== 'Tab') return;
+  const f = $$('button, a[href], [tabindex]:not([tabindex="-1"])', pmPanel).filter(x => x.offsetParent !== null);
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.id && tray.classList.contains('open')) { setTrayOpen(false); trayToggle.focus(); } });
 
-/* arrastrar la hoja hacia abajo para cerrarla (celular) */
-let asaY = null, asaD = 0, asaT = 0;
-pmPanel.addEventListener('touchstart', e => {
-  asaY = VENTANA.matches || pmPanel.scrollTop > 0 || e.touches.length > 1 ? null : e.touches[0].clientY; asaD = 0; asaT = e.timeStamp;
-}, { passive: true });
-pmPanel.addEventListener('touchmove', e => {
-  if (asaY === null) return;
-  const d = e.touches[0].clientY - asaY;
-  if (d <= 0 && !asaD) { asaY = null; return; } // está leyendo hacia abajo: es scroll normal
-  if (e.cancelable) e.preventDefault();
-  asaD = Math.max(1, d); pmPanel.style.transform = `translateY(${asaD}px)`;
-}, { passive: false });
-const suelta = e => {
-  if (asaY === null || !asaD) { asaY = null; return; }
-  asaY = null;
-  if (asaD > 130 || asaD / Math.max(1, e.timeStamp - asaT) > .55) { closePm(); return; }
-  const de = pmPanel.style.transform; pmPanel.style.transform = '';
-  if (!RM) mover(pmPanel, [{ transform: de }, { transform: 'none' }], { duration: 320 });
-};
-pmPanel.addEventListener('touchend', suelta); pmPanel.addEventListener('touchcancel', suelta);
-
-/* el globo del botón flotante aparece una sola vez por visita */
+/* el globo del botón flotante aparece una vez */
 const fab = $('.fab');
-if (!sessionStorage.getItem('velma-globo')) setTimeout(() => {
-  if (count() || pm.id) return;
-  try { sessionStorage.setItem('velma-globo', '1'); } catch (e) {}
-  fab.classList.add('tip'); setTimeout(() => fab.classList.remove('tip'), 3500);
-}, 6000);
+setTimeout(() => { fab.classList.add('tip'); setTimeout(() => fab.classList.remove('tip'), 3500); }, 5000);
 
 /* ---------- video: se descarga recién cuando se va a ver ---------- */
 const video = $('.vid video'), playBtn = $('.vid .play');
@@ -369,10 +308,11 @@ function stopSnow() { flakesOn = false; clearInterval(snowTimer); snowLayer.text
    como un audio común porque crear un AudioContext congela la página mientras arranca el sonido del
    equipo. Suena una sola vez por visita y solo si entró con un clic: un sonido que aparece al
    desplazarse asusta más de lo que alegra. */
+let sonido = '';
 function campanita() {
-  if (RM || !TEMP.campana || sessionStorage.getItem('velma-campana')) return;
+  if (RM || !TEMP.campana) return;
   try {
-    sessionStorage.setItem('velma-campana', '1');
+    if (sonido) { const b = new Audio(sonido); b.play().catch(() => {}); return; }
     const hz = 22050, n = Math.round(hz * 1.3), notas = [987.77, 1318.51, 1567.98], wav = new DataView(new ArrayBuffer(44 + n * 2));
     const texto = (i, s) => [...s].forEach((c, k) => wav.setUint8(i + k, c.charCodeAt(0)));
     texto(0, 'RIFF'); texto(8, 'WAVEfmt '); texto(36, 'data');
@@ -386,15 +326,17 @@ function campanita() {
       }
       wav.setInt16(44 + i * 2, s * 2000, true);
     }
-    const a = new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' })));
-    a.onended = () => URL.revokeObjectURL(a.src);
-    a.play().catch(() => {});
+    sonido = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+    new Audio(sonido).play().catch(() => {});
   } catch (e) {}
 }
 /* activa = la temporada es lo que se está viendo; todo lo demás se deriva de aquí.
    El color llega desde el mismo lado que el contenido y se retira hacia donde este se va. */
-function xmasSet(activa, dir = 1) {
-  if (activa !== xmasOn) root.classList.toggle('desde-arriba', activa ? dir < 0 : dir > 0);
+function xmasSet(activa, dir = 1, suena = true) {
+  if (activa !== xmasOn) {
+    root.classList.toggle('desde-arriba', activa ? dir < 0 : dir > 0);
+    if (activa && suena) setTimeout(campanita, 60); // un instante después: el clic se pinta primero
+  }
   xmasOn = activa;
   root.classList.toggle('en-temporada', activa);
   if (activa) { requestAnimationFrame(() => xmasOn && xmasScene.classList.add('xmas-live')); startSnow(); }
@@ -438,40 +380,42 @@ const arch = $('.arch'), circle = $('.circle'), badge0 = $('.badge', hero);
 const caps = $$('.caps .mi'), letters = $$('.word i'), word = $('.word');
 function heroIn(base) {
   const A = (el, kf, d, dur, ease) => anim(el, kf, { delay: base + d, duration: dur, easing: ease }, true);
-  lines.forEach((l, i) => A(l, [{ transform: 'translateY(105%)' }, { transform: 'none' }], i * 70, 760, COUT));
-  A(script, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)' }], 380, 700, COUT);
-  A(intro, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 160, 600, COUT);
-  A(arch, [{ opacity: 0, transform: 'translateY(60px) scale(.92)' }, { opacity: 1, transform: 'none' }], 0, 950, QOUT);
-  A(circle, [{ opacity: 0, transform: 'scale(.4) rotate(-40deg)' }, { opacity: 1, transform: 'none' }], 180, 800, SPR);
-  A(badge0, [{ opacity: 0, transform: 'scale(.3) rotate(90deg)' }, { opacity: 1, transform: 'none' }], 300, 700, SPR);
-  caps.forEach((c, i) => A(c, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 260 + i * 60, 500, COUT));
-  [0, 50, 120, 90, 160].forEach((d, i) =>
-    A(letters[i], [{ opacity: 0, transform: 'translateY(.32em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], 120 + d, 800, SPR));
+  lines.forEach((l, i) => A(l, [{ transform: 'translateY(105%)' }, { transform: 'none' }], 260 + i * 110, 1000, COUT));
+  A(script, [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)' }], 900, 900, COUT);
+  A(intro, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 520, 800, COUT);
+  A(arch, [{ opacity: 0, transform: 'translateY(60px) scale(.92)' }, { opacity: 1, transform: 'none' }], 200, 1300, QOUT);
+  A(circle, [{ opacity: 0, transform: 'scale(.4) rotate(-40deg)' }, { opacity: 1, transform: 'none' }], 560, 1000, SPR);
+  A(badge0, [{ opacity: 0, transform: 'scale(.3) rotate(90deg)' }, { opacity: 1, transform: 'none' }], 760, 900, SPR);
+  caps.forEach((c, i) => A(c, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 820 + i * 110, 600, COUT));
+  [0, 90, 210, 160, 290].forEach((d, i) =>
+    A(letters[i], [{ opacity: 0, transform: 'translateY(.32em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], 520 + d, 1000, SPR));
 }
 function heroOut(caida) {
   const A = (el, kf, d, dur) => anim(el, kf, { delay: d, duration: dur, easing: CIN });
-  lines.forEach((l, i) => A(l, { transform: 'translateY(-105%)' }, i * 35, 320));
-  A(script, { opacity: 0, clipPath: 'inset(0 0 0 100%)' }, 0, 240);
-  A(intro, { opacity: 0, transform: 'translateY(-14px)' }, 20, 240);
-  caps.forEach((c, i) => A(c, { opacity: 0, transform: 'translateY(14px)' }, i * 20, 220));
-  A(badge0, { opacity: 0, transform: 'scale(.3) rotate(-120deg)' }, 30, 340);
-  A(circle, { transform: `translate(${W * .3}px, -40px) rotate(40deg)` }, 50, 460);
-  A(arch, { transform: `translateY(${-H}px) rotate(-6deg)` }, 60, 520);
-  letters.forEach((l, i) => A(l, { transform: `translateY(${caida}px) rotate(${i % 2 ? 10 : -10}deg)` }, i * 32, 420));
+  lines.forEach((l, i) => A(l, { transform: 'translateY(-105%)' }, i * 50, 380));
+  A(script, { opacity: 0, clipPath: 'inset(0 0 0 100%)' }, 0, 300);
+  A(intro, { opacity: 0, transform: 'translateY(-14px)' }, 40, 300);
+  caps.forEach((c, i) => A(c, { opacity: 0, transform: 'translateY(14px)' }, i * 30, 260));
+  A(badge0, { opacity: 0, transform: 'scale(.3) rotate(-120deg)' }, 60, 420);
+  A(circle, { transform: `translate(${W * .3}px, -40px) rotate(40deg)` }, 120, 620);
+  A(arch, { transform: `translateY(${-H}px) rotate(-6deg)` }, 160, 700);
+  letters.forEach((l, i) => A(l, { transform: `translateY(${caida}px) rotate(${i % 2 ? 10 : -10}deg)` }, i * 60, 520));
 }
 /* ---------- resto de escenas: els son los elementos que se ven, ya medidos ---------- */
 function sceneIn(sc, dir, base, els) {
   const llegada = curve(dir * H * .9);
   els.forEach((el, i) => {
-    anim(el, llegada, { delay: base + Math.min(i, 8) * 42, duration: 1250, easing: 'linear' }, true);
+    anim(el, llegada, { delay: base + Math.min(i, 8) * 70, duration: 1700, easing: 'linear' }, true);
     if (el.classList.contains('card')) el.classList.add('seen');
   });
-  $$('.split .ch', sc).forEach((c, j) => anim(c, [{ opacity: 0, transform: `translateY(${dir * .7}em) rotate(${dir * 10}deg)` }, { opacity: 1, transform: 'none' }],
-    { delay: base + 110 + Math.min(j, 20) * 18, duration: 700, easing: SPR }, true));
+  $$('.split', sc).forEach(t => $$('.ch', t).forEach((c, j) => anim(c, [{ opacity: 0, transform: `translateY(${dir * .7}em) rotate(${dir * 10}deg)` }, { opacity: 1, transform: 'none' }],
+    { delay: base + 180 + Math.min(j, 20) * 28, duration: 900, easing: SPR }, true)));
 }
-function sceneOut(dir, els) {
+function sceneOut(sc, dir, els) {
   els.forEach((el, i) => anim(el, { transform: `translateY(${-dir * H * .28}px)`, opacity: 0 },
-    { delay: Math.min(i, 8) * 22, duration: 380, easing: CIN }));
+    { delay: Math.min(i, 8) * 35, duration: 520, easing: CIN }));
+  $$('.split', sc).forEach(t => $$('.ch', t).forEach((c, j) => anim(c, { opacity: 0, transform: `translateY(${-dir * .6}em) rotate(${-dir * 12}deg)` },
+    { delay: Math.min(j, 20) * 14, duration: 380, easing: CIN })));
 }
 function cleanScene(sc) {
   const els = [sc, ...$$('.ui, .ch, .mask > span, .word i, .mi', sc)], suyos = new Set(els);
@@ -498,12 +442,9 @@ const curScroller = () => scrollers.get(scenes[cur]);
 const tinte = sc => getComputedStyle(sc).getPropertyValue('--tinte').trim();
 const escenaDe = hash => { const el = hash && hash.length > 1 && document.getElementById(hash.slice(1)); return el ? scenes.indexOf(el.closest('.scene')) : -1; };
 
-const menu = $('.links');
 function mark() {
   const h = '#' + scenes[cur].id;
   $$('.dots a, .links a').forEach(a => { if (a.getAttribute('href') === h) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  const a = $('[aria-current]', menu);
-  if (a && !DESK.matches) menu.scrollTo({ left: a.offsetLeft - (menu.clientWidth - a.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' });
 }
 /* Con un clic se puede volver con el botón Atrás; con la rueda o las flechas no se llena el historial */
 function recordar(nueva) {
@@ -538,18 +479,17 @@ function go(to, como, alLlegar = () => {}) {
   if (como !== 'atras') recordar(como === 'clic');
   if (RM) { A.classList.remove('on'); B.classList.add('on'); onEnter(dir); tint.style.background = colorB; alLlegar(); return; }
   lock = true;
-  if (from === 0) heroOut(caida); else sceneOut(dir, salen);
+  if (from === 0) heroOut(caida); else sceneOut(A, dir, salen);
   B.classList.add('on');
   onEnter(dir);
-  if (to === 0) heroIn(260); else sceneIn(B, dir, 150, entran);
-  if (como === 'clic' && B === xmasScene) setTimeout(campanita, 60);
-  anim(tint, [{ background: colorA }, { background: colorB }], { delay: 80, duration: 800, easing: COUT });
-  anim(blobs, [{ transform: BLOB_POSE[from % 6] }, { transform: BLOB_POSE[to % 6] }], { duration: 1300, easing: QOUT });
-  setTimeout(() => { if (scenes[cur] !== A) A.classList.remove('on'); cleanScene(A); }, 620);
+  if (to === 0) heroIn(520); else sceneIn(B, dir, 300, entran);
+  anim(tint, [{ background: colorA }, { background: colorB }], { delay: 150, duration: 1100, easing: COUT });
+  anim(blobs, [{ transform: BLOB_POSE[from % 6] }, { transform: BLOB_POSE[to % 6] }], { delay: 100, duration: 1800, easing: QOUT });
+  setTimeout(() => { if (scenes[cur] !== A) A.classList.remove('on'); cleanScene(A); }, 900);
   setTimeout(() => {
     lock = false;
     if (pendiente) { const p = pendiente; pendiente = null; go(scenes.indexOf(p.escena), p.como, p.alLlegar); }
-  }, 900);
+  }, 1500);
   alLlegar();
 }
 
@@ -662,8 +602,8 @@ function setupCardIO() {
       en.target.classList.add('seen'); obs.unobserve(en.target);
       if (RM) return;
       const i = [...en.target.parentElement.children].indexOf(en.target);
-      anim(en.target, [{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }], { delay: (i % 4) * 60, duration: 650, easing: COUT }, true);
-    }), { root: sc, threshold: .12 });
+      anim(en.target, [{ opacity: 0, transform: 'translateY(50px) rotate(2deg)' }, { opacity: 1, transform: 'none' }], { delay: i * 90, duration: 900, easing: COUT }, true);
+    }), { root: sc, threshold: .2 });
     cardIOs.push(io);
     $$('.card:not(.seen)', scene).forEach(c => io.observe(c));
   });
@@ -681,20 +621,25 @@ function setupMobile() {
   cards.forEach(c => c.classList.add('seen'));
   if (!('IntersectionObserver' in window)) return;
   const vio = new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? playVideo() : stopVideo()), { threshold: .4 });
-  const tio = new IntersectionObserver(es => es.forEach(en => xmasSet(en.isIntersecting)), { rootMargin: '-12% 0px' });
-  vio.observe(video); tio.observe(xmasScene);
-  mobileObs = [vio, tio];
+  vio.observe(video);
+  mobileObs = [vio];
   if (RM) return;
-  // aparecen títulos y textos; las tarjetas no, para que la carta se pueda recorrer rápido
   const reveal = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
     reveal.unobserve(en.target); en.target.classList.add('visto');
-    anim(en.target, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: COUT }, true);
-  }), { threshold: .12 });
-  $$('.scene:not(.s-hero) .ui:not(.card):not(.visto)').forEach(el => { if (inView(el)) { el.classList.add('visto'); return; } el.style.opacity = 0; reveal.observe(el); });
+    anim(en.target, [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: COUT }, true);
+    $$('.ch', en.target).forEach((c, j) => anim(c, [{ opacity: 0, transform: 'translateY(.5em) rotate(8deg)' }, { opacity: 1, transform: 'none' }], { delay: 120 + Math.min(j, 20) * 28, duration: 800, easing: SPR }, true));
+  }), { threshold: .15 });
+  // lo que ya está a la vista al llegar (por ejemplo con un enlace directo) no se esconde
+  $$('.scene:not(.s-hero) .ui:not(.visto)').forEach(el => { if (inView(el)) { el.classList.add('visto'); return; } el.style.opacity = 0; reveal.observe(el); });
   mobileObs.push(reveal);
 }
 /* qué sección se está viendo: se marca en el menú */
+function xmasScroll(quieto) {
+  if (DESK.matches || xmasScene.hidden) return;
+  const r = xmasScene.getBoundingClientRect(), cubre = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / H;
+  xmasSet(cubre > .35, 1, !quieto);
+}
 function trackScene() {
   if (DESK.matches) return;
   const y = H * .4, i = scenes.findIndex(sc => { const r = sc.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
@@ -703,7 +648,7 @@ function trackScene() {
 let scrollTick = 0;
 addEventListener('scroll', () => {
   if (DESK.matches || scrollTick) return;
-  scrollTick = requestAnimationFrame(() => { scrollTick = 0; trackScene(); });
+  scrollTick = requestAnimationFrame(() => { scrollTick = 0; trackScene(); xmasScroll(); });
 }, { passive: true });
 
 /* ---------- cambio de dispositivo / tamaño de ventana ---------- */
@@ -722,7 +667,7 @@ function onModeChange() {
   } else {
     document.body.classList.remove('at-foot');
     setupMobile(); mark();
-    requestAnimationFrame(() => scenes[cur].scrollIntoView({ behavior: 'instant', block: 'start' }));
+    requestAnimationFrame(() => { scenes[cur].scrollIntoView({ behavior: 'instant', block: 'start' }); xmasScroll(true); });
   }
 }
 DESK.addEventListener('change', onModeChange);
@@ -752,7 +697,6 @@ function montar() {
   const fuera = Object.keys(order).filter(k => !catalog[k] || !(order[k] > 0));
   fuera.forEach(k => delete order[k]);
   repintar();
-  if (fuera.length) avisar('Quitamos de tu pedido lo que ya no está en la carta.');
 
   const titulo = $('#t-xmas');
   if (!xmasScene.hidden && !$('.ch', titulo)) splitText(titulo);
@@ -761,7 +705,7 @@ function montar() {
     setupCardIO(); alFinal();
     if (location.hash === '#temporada' && cur === 0) go(escenaDe('#temporada'), 'atras');
   } else {
-    setupMobile();
+    setupMobile(); xmasScroll(true);
   }
 }
 /* En celular, quien llega con un enlace a una sección sigue en ella aunque después aparezca la
