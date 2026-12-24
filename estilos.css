@@ -455,6 +455,17 @@ body.has-order .fab{bottom:80px}
   .tray.show{transform:translateX(-50%)}
   body.has-order .fab{bottom:14px}
 }
+/* tablet (de 700 px en adelante, sin llegar a las escenas de computadora): en Visítanos el mapa va a la
+   derecha del texto, así no queda un espacio vacío al costado */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1) and (min-height:540px){
+  @media (min-width:700px){
+    .s-visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:36px;align-items:start}
+    .s-visit>*{grid-column:1}
+    .s-visit .h2{font-size:clamp(52px,9.4vw,96px)}
+    .s-visit .map{grid-column:2;grid-row:1 / span 5;align-self:stretch;height:auto;min-height:300px;margin-top:0}
+    .s-visit .foot{grid-column:1 / -1}
+  }
+}
 
 /* =========================================================
    ESCRITORIO: pantalla única, cinco escenas
