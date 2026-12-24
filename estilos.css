@@ -276,7 +276,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* --xmas (0→1) lo mueve app.js: sube con la escena (escritorio) o con el scroll (móvil).
    Fondo, círculos, nav y textos se mezclan con esa variable, así nada cambia de golpe. */
 .s-xmas{
-  position:relative;padding-top:150px;
+  position:relative;padding-top:max(150px,calc(36px + 32.2vw)); /* espacio para la guirnalda y la estrella que cuelga de ella */
   --rose:var(--xm-c1,#EADFC2);--rose-deep:var(--xm-main,#2F6B4F);--pistachio:var(--xm-c2,#BCD3BE);--butter:var(--xm-c3,#F2E2B5);--lavender:var(--xm-c4,#D3E4E1);--peach:#FBF6EE;
   --xline:var(--line);
   color:var(--fg);transition:color .8s
@@ -332,7 +332,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* decoración intercambiable */
 .xmas-garland{position:absolute;top:12px;left:-40%;width:180%;max-width:none;height:auto;pointer-events:none;z-index:2;opacity:0;transform:translateY(-120%);transition:transform 1.2s var(--ease-out),opacity .6s linear;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28))}
 .s-xmas.xmas-live .xmas-garland{opacity:1;transform:none}
-.xmas-ornament{position:absolute;top:76px;right:20px;width:62px;height:62px;pointer-events:none;z-index:3;opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity .5s linear,transform 1s var(--spring);filter:drop-shadow(0 6px 16px rgba(229,185,107,.35))}
+/* la estrella cuelga del centro de la guirnalda (la guirnalda mide 180 % de ancho: su centro es el de la pantalla
+   y su alto es un 20 % del ancho), del mismo tamaño relativo que en computadora */
+.xmas-ornament{position:absolute;top:calc(12px + 19.2vw);left:calc(50% - clamp(48px,13vw,96px) / 2);width:clamp(48px,13vw,96px);height:clamp(48px,13vw,96px);pointer-events:none;z-index:3;opacity:0;transform:scale(.4) rotate(-90deg);transition:opacity .5s linear,transform 1s var(--spring);filter:drop-shadow(0 6px 16px rgba(229,185,107,.35))}
 .s-xmas.xmas-live .xmas-ornament{opacity:1;transform:none}
 .s-xmas.xmas-scrolled .xmas-ornament{opacity:0;transform:scale(.85)}
 
@@ -606,7 +608,7 @@ body.has-order .fab{bottom:80px}
   .s-xmas .h2{font-size:calc(100 * var(--u))}
   .s-xmas .scroller::-webkit-scrollbar-thumb{background:var(--xm-accent,#E5B96B)}
   .xmas-garland{top:calc(60 * var(--u));left:0;width:100%;height:auto}
-  .xmas-ornament{top:calc(214 * var(--u));left:calc(716 * var(--u));right:auto;width:calc(104 * var(--u));height:calc(104 * var(--u))}
+  .xmas-ornament{top:calc(214 * var(--u));left:calc(668 * var(--u));right:auto;width:calc(104 * var(--u));height:calc(104 * var(--u))} /* centrada bajo la esfera del medio */
   .snow{position:absolute}
   .card--feature{grid-template-columns:calc(420 * var(--u)) 1fr;column-gap:calc(40 * var(--u));padding:calc(16 * var(--u));border-radius:calc(42 * var(--u))}
   .card--feature .ph{aspect-ratio:auto;height:calc(330 * var(--u))}

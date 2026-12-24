@@ -634,32 +634,11 @@ function setupMobile() {
   $$('.scene:not(.s-hero) .ui:not(.visto)').forEach(el => { if (inView(el)) { el.classList.add('visto'); return; } el.style.opacity = 0; reveal.observe(el); });
   mobileObs.push(reveal);
 }
-/* Al entrar a la temporada desplazándose, cuando cambia el color la vista termina de acomodarse sola y
-   suave: así no queda medio pantalla con el color de la sección de al lado. Espera a que la persona
-   suelte el dedo y deje de desplazarse; si vuelve a tocar, manda ella. */
-let ultimoY = scrollY, acomodo = null, acomodoT = 0, dedo = false;
-function acomodar() {
-  clearTimeout(acomodoT);
-  if (!acomodo || dedo) return;
-  acomodoT = setTimeout(() => {
-    const desde = acomodo; acomodo = null;
-    if (!xmasOn || DESK.matches || pm.id) return;
-    const r = xmasScene.getBoundingClientRect(), arriba = $('.nav').getBoundingClientRect().bottom;
-    const dy = desde === 'arriba' ? r.top - arriba : r.bottom - H; // entra bajando: se ve su comienzo; subiendo: su final
-    if (Math.abs(dy) > 4) scrollBy({ top: dy, behavior: RM ? 'auto' : 'smooth' });
-  }, 180);
-}
-addEventListener('touchstart', () => { dedo = true; acomodo = null; clearTimeout(acomodoT); }, { passive: true });
-addEventListener('touchend', () => { dedo = false; acomodar(); }, { passive: true });
-addEventListener('touchcancel', () => { dedo = false; acomodar(); }, { passive: true });
+/* qué sección se está viendo: se marca en el menú */
 function xmasScroll(quieto) {
-  const bajando = scrollY >= ultimoY; ultimoY = scrollY;
   if (DESK.matches || xmasScene.hidden) return;
   const r = xmasScene.getBoundingClientRect(), cubre = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / H;
-  const antes = xmasOn, activa = cubre > .35;
-  xmasSet(activa, 1, !quieto);
-  if (activa && !antes && !quieto) acomodo = bajando ? 'arriba' : 'abajo';
-  acomodar();
+  xmasSet(cubre > .35, 1, !quieto);
 }
 function trackScene() {
   if (DESK.matches) return false;
